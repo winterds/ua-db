@@ -26,6 +26,15 @@
         "en": "data/EX14BT_MCR-2_EN.csv",
         "th": "data/EX14BT_MCR-2_TH.csv"
       }
+    },
+    {
+      "id": "UA56BT_TTG-1",
+      "name": "UA56BT: Tengen Toppa Gurren Lagann",
+      "files": {
+        "jp": "data/UA56BT_TTG-1_JP.csv",
+        "en": "data/UA56BT_TTG-1_EN.csv",
+        "th": "data/UA56BT_TTG-1_TH.csv"
+      }
     }
   ]
 }
