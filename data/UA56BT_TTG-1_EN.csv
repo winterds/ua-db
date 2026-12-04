@@ -9,7 +9,7 @@ Kittan,UA56BT/TTG-1-005,C,Green,Character,[Impact Cancel] (A Character that batt
 Kittan,UA56BT/TTG-1-006,U,Green,Character,"[Your Turn] If your Energy is 6 or more, this Character is BP+1000.",2,1,3000+,Team Dai-Gurren,G,-,https://www.unionarena-tcg.com/jp/images/cardlist/card/UA56BT_TTG-1-006.png?v8
 Gimmy,UA56BT/TTG-1-007,C,Green,Character,"If <Darry> is in your area, this Character is BP+1000.
 [On Play] If this Character was played from your hand, you may pay 1 AP. If you do, play up to 1 <Darry> whose Energy Cost is met from your Outside Area to your area Rested.",-,1,1500+,Team Dai-Gurren,G,[Active],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA56BT_TTG-1-007.png?v8
-Grapearl,UA56BT/TTG-1-008,U,Green,Character,"[Raid] [Trait: Team Dai-Gurren] can be made Active and moved to the Front Line
+Grapearl,UA56BT/TTG-1-008,U,Green,Character,"[Raid] [Trait: Team Dai-Gurren]
 [On Play] Draw 1 card. The following effect activates:
 • If this Character's Raid source is <Gimmy>, this Character gains [Impact (1)] (When this Character attacks and wins the battle, deal 1 damage to your opponent.) this turn.
 • If this Character's Raid source is <Darry>, this Character gains ""When this Character's attack is not blocked, draw 1 card."" this turn.",4,1,4000,Team Dai-Gurren,G,[Get],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA56BT_TTG-1-008.png?v8
@@ -49,26 +49,26 @@ Rossiu,UA56BT/TTG-1-026,C,Green,Character,"[On Play] Choose 1 of the following:
 • Look at the top 7 cards of your Deck, reveal up to 1 <Arc-Gurren> and add it to your hand. Place the rest on the bottom of your Deck in any order.
 • Add up to 1 <Arc-Gurren> from your Outside Area to your hand.",2,1,2000,Team Dai-Gurren,G,[Draw],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA56BT_TTG-1-026.png?v8
 Arc-Gurren Lagann,UA56BT/TTG-1-027,SR,Green,Character,"This card can place the top card of a Raided <Gurren Lagann> face-down under its Raid source, and Raid that Raid source.
-[Raid] <Simon>/<Viral>: can be made Active and moved to the Front Line
+[Raid] <Simon>/<Viral>
 This Character gains BP+1000 and [Impact (1)].
 [On Play] Depending on the number of face-down cards under this Character, all of the following effects activate:
 • 1 or more: Choose up to 1 Character in your opponent's Front Line with BP 5000 or less and retire it.
 • 3 or more: Make 1 of your AP cards Active.
 [Attacking] You may place 2 face-down cards from under this Character in the Outside Area. If you do, this Character gains [Damage (2)] this turn.",7,1,4000+,Team Dai-Gurren/Gunmen,G,[Raid],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA56BT_TTG-1-027.png?v8
-Gurren Lagann,UA56BT/TTG-1-028,U,Green,Character,"[Raid] <Simon>/<Viral>: can be made Active and moved to the Front Line
+Gurren Lagann,UA56BT/TTG-1-028,U,Green,Character,"[Raid] <Simon>/<Viral>
 [On Play] Draw 1 card. If it is your turn, choose up to 1 Character in your opponent's Front Line and give it ""This Character cannot attack."" until the start of your next turn.",4,1,4000,Team Dai-Gurren/Gunmen,G,[Raid],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA56BT_TTG-1-028.png?v8
-Gurren Lagann,UA56BT/TTG-1-029,R,Green,Character,"[Raid] <Simon>/<Viral>: can be made Active and moved to the Front Line
+Gurren Lagann,UA56BT/TTG-1-029,R,Green,Character,"[Raid] <Simon>/<Viral>
 [On Play][Front Line] From your Outside Area, ""add to hand"" up to 1 Green [Trait: Team Dai-Gurren] card with Energy Cost 3 or less and AP Cost 1. If your Energy is 6 or more, you may instead ""play it to your area Rested.""",5,1,4000,Team Dai-Gurren/Gunmen,G,[Raid],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA56BT_TTG-1-029.png?v8
-Space King Kittan,UA56BT/TTG-1-030,U,Green,Character,"[Raid] <Kittan>: can be made Active and moved to the Front Line
+Space King Kittan,UA56BT/TTG-1-030,U,Green,Character,"[Raid] <Kittan>
 [Impact Cancel] (A Character that battled this Character loses Impact during this battle.)
 [On Leave] Play up to 1 of this Character's Raid source(s) to your area 'Rested.' If your Energy is 6 or more, this changes to 'Active.'",4,1,4000,Team Dai-Gurren/Gunmen,G,[Get],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA56BT_TTG-1-030.png?v8
 Super Galaxy Gurren Lagann,UA56BT/TTG-1-031,R,Green,Character,"This card can place the top card of a Raided <Arc-Gurren Lagann> face-down under its Raid source, and Raid that Raid source.
-[Raid] <Simon>/<Viral>: can be made Active and moved to the Front Line
+[Raid] <Simon>/<Viral>
 This Character gains BP+1000 and [Damage (2)].
 [On Play] Until the start of your next turn, this Character gains BP+5000 and ""This Character cannot be chosen by your opponent's effects."" If your Energy is 20 or more, make 1 of your AP cards Active. If it is 50 or more, draw 2 cards. This effect of <Super Galaxy Gurren Lagann> only activates once per turn.",10,1,4000+,Team Dai-Gurren/Gunmen,G,[Raid],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA56BT_TTG-1-031.png?v8
 Tengen Toppa Gurren Lagann,UA56BT/TTG-1-032,SR,Green,Character,"This card can place the top card of a Raided <Super Galaxy Gurren Lagann> that has not Raided this turn face-down under its Raid source, and Raid that Raid source; this is the only way it can be played.
 If you have a <Tengen Toppa Gurren Lagann> in your area, this card cannot Raid.
-[Raid] <Simon>/<Viral>: can be made Active and moved to the Front Line
+[Raid] <Simon>/<Viral>
 This Character cannot be chosen by your opponent's effects.
 [Your Turn] This Character gains [Impact (4)] and [Damage (7)].
 [On Play] Place any number of other Characters in your Front Line face-down under this Character.
@@ -139,22 +139,22 @@ Yoko,UA56BT/TTG-1-068,SR,Red,Character,"[Your Turn] This Character's BP is incre
 [Activate: Main][Energy Line][Discard 1] This Character gains ""This Character can attack from the Energy Line."" this turn. You gain ""Can only attack a total of 4 times."" this turn. This effect of <Yoko> can only activate once per turn.",3,1,2000+,Team Dai-Gurren,RR,[Draw],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA56BT_TTG-1-068.png?v8
 Leeron,UA56BT/TTG-1-069,C,Red,Character,[Activate: Main][Rest this card][Retire this card] Add 1 [Trait: Gunmen] card from your Outside Area to your hand.,-,1,1000,Team Dai-Gurren,R,-,https://www.unionarena-tcg.com/jp/images/cardlist/card/UA56BT_TTG-1-069.png?v8
 Rossiu,UA56BT/TTG-1-070,C,Red,Character,"If you do not have <Kamina> in your area, your [Raid]-having <Gurren> and <Gurren Lagann> can Raid this Character.",1,1,2000,Team Dai-Gurren,R,[Draw],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA56BT_TTG-1-070.png?v8
-King Kittan DX,UA56BT/TTG-1-071,U,Red,Character,"[Raid] <Kittan>: can be made Active and moved to the Front Line
+King Kittan DX,UA56BT/TTG-1-071,U,Red,Character,"[Raid] <Kittan>
 [Impact Cancel] (A Character that battled this Character loses Impact during this battle.)
 [Attacking] If this is the first attack by your Character this turn, choose up to 1 other Character in your area and it is BP+2000 this turn.",4,1,4000,Team Dai-Gurren/Gunmen,R,[Raid],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA56BT_TTG-1-071.png?v8
-Gurren,UA56BT/TTG-1-072,R,Red,Character,"[Raid] <Kamina>: can be made Active and moved to the Front Line
+Gurren,UA56BT/TTG-1-072,R,Red,Character,"[Raid] <Kamina>
 [Your Turn] This Character is BP+500.
 [On Play] Draw 1 card. Choose up to 1 Character in your opponent's Front Line with BP 3000 or less and make it Rested.",3,1,3500+,Team Dai-Gurren/Gunmen,R,[Raid],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA56BT_TTG-1-072.png?v8
 Gurren Lagann,UA56BT/TTG-1-073,SR,Red,Character,"This card can only Raid if you have both <Simon> and <Kamina> in your area or as Raid sources of your Characters.
 This card can place the top card of a Raided <Lagann> or <Gurren> face-down under its Raid source, and Raid that Raid source.
-[Raid] <Simon>/<Kamina>: can be made Active and moved to the Front Line
+[Raid] <Simon>/<Kamina>
 If there is a face-down card under this Character, this Character gains all of the following effects:
 • BP+1000 and [Impact (1)]
 • [On Play] Choose up to 1 Character in your opponent's Front Line with BP 5000 or less and retire it.
 • If this Character with BP 500 or more would leave your area, you may instead place 1 face-down card from under this Character in the Outside Area.",4,1,4000+,Team Dai-Gurren/Gunmen,R,[Raid],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA56BT_TTG-1-073.png?v8
 Gurren Lagann,UA56BT/TTG-1-074,SR,Red,Character,"This card can only Raid if you have <Nia> in your area.
 This card can place the top card of a Raided <Lagann> or <Gurren> face-down under its Raid source, and Raid that Raid source.
-[Raid] <Simon>: can be made Active and moved to the Front Line
+[Raid] <Simon>
 [Impact (1)] (When this Character attacks and wins the battle, deal 1 damage to your opponent.)
 [On Play] Draw 1 card. All of the following effects activate:
 • If there is a face-down card under this Character, draw 1 card.
@@ -163,7 +163,7 @@ Team Dai-Gurren Gunmen,UA56BT/TTG-1-075,U,Red,Character,"[Activate: Main] [1/Tur
 • This Character is BP+1000 this turn.
 • This Character gains [Impact Cancel] (A Character that battled this Character loses Impact during this battle.) until the start of your next turn.
 • This Character gains [Double Block] (When this Character blocks for the first time this turn, make it Active.) until the start of your next turn.",4,1,4000+,Team Dai-Gurren/Gunmen,R,[Draw],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA56BT_TTG-1-075.png?v8
-Lagann,UA56BT/TTG-1-076,R,Red,Character,"[Raid] <Simon>: can be made Active and moved to the Front Line
+Lagann,UA56BT/TTG-1-076,R,Red,Character,"[Raid] <Simon>
 [On Play] Look at the top 2 cards of your Deck, add 1 to your hand, and place the rest in the Outside Area.
 [Activate: Main][Rest this card] Draw 1 card, then place 1 card from your hand in the Outside Area.",2,1,3000,Team Dai-Gurren/Gunmen,R,[Raid],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA56BT_TTG-1-076.png?v8
 Dai-Gurren,UA56BT/TTG-1-077,C,Red,Field,[On Play] Add up to 1 [Trait: Gunmen] card from your Outside Area to your hand.,4,1,-,Team Dai-Gurren/Gunmen,RR,-,https://www.unionarena-tcg.com/jp/images/cardlist/card/UA56BT_TTG-1-077.png?v8
