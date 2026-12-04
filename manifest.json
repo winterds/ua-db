@@ -1,14 +1,6 @@
 {
   "sets": [
     {
-      "id": "UA59ST_UPD-1",
-      "name": "UA59ST: Umamusume: Pretty Derby",
-      "files": {
-        "jp": "data/UA59ST_UPD-1_JP.csv",
-        "en": "data/UA59ST_UPD-1_EN.csv"
-      }
-    },
-    {
       "id": "UA59BT_UPD-1",
       "name": "UA59BT: Umamusume: Pretty Derby",
       "files": {
