@@ -1,0 +1,180 @@
+﻿Card Name,Card Number,Rarity,Color,Type,Effect,Energy Cost,AP Cost,Power,Attributes,Generate Energy,Trigger,Image
+イナリワン,UA59BT/UPD-1-001,U,Yellow,キャラクター,"[インパクト無効]（このキャラとバトルをしたキャラはこのバトル中、インパクトを失う）
+[エナジーLにある場合]自分のアタックフェイズ終了時、このキャラをフロントLに移動させてもよい。
+[退場時]自分の場のキャラを1枚まで選び、このターン中、[インパクト無効]を与える。",2,1,2500,-,Y,[Active],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-001.png?v9
+オグリキャップ,UA59BT/UPD-1-002,C,Yellow,キャラクター,-,-,1,2000,-,Y,[Active],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-002.png?v9
+オグリキャップ,UA59BT/UPD-1-003,C,Yellow,キャラクター,"このキャラがレイドされた時、自分の場のキャラを1枚まで選び、別のラインに移動させる。（レイドしたキャラの[登場時]とこの効果は望む順で処理する）
+[起動メイン][レストにする] [手札を1枚場外に置く]自分の場のキャラを1枚選び、別のラインに移動させる。",1,1,1500,-,Y,[Draw],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-003.png?v9
+オグリキャップ,UA59BT/UPD-1-004,U,Yellow,キャラクター,このキャラがアクティブの場合、このキャラの発生エナジー+[黄]。,2,1,2500,-,Y+,-,https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-004.png?v9
+オグリキャップ,UA59BT/UPD-1-005,R,Yellow,キャラクター,"[ステップ]（自分の移動フェイズにフロントLからエナジーLへ移動できる）
+[自分のターン中]自分の場に〈タマモクロス〉がある場合、このキャラは[インパクト（1）]を得る。",4,1,4000,-,Y,-,https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-005.png?v9
+オグリキャップ,UA59BT/UPD-1-006,SR,Yellow,キャラクター,"[レイド]〈オグリキャップ〉アクティブにし、フロントLに移動できる
+[フロントLにある場合]自分のアタックフェイズ終了時、自分のエナジーLのキャラと[ステップ]を持つ自分のフロントLのキャラを望む枚数選び、別のラインに移動させる。〈オグリキャップ〉のこの効果は1ターンに1回のみ発動できる。
+[登場時]自分のAPカードを1枚アクティブにする。",4,1,4000,-,Y,[Raid],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-006.png?v9
+ゴールドシップ,UA59BT/UPD-1-007,U,Yellow,キャラクター,[登場時]必要エナジーが1以下の自分の場の他のキャラを1枚手札に戻す。戻せない場合、このキャラを手札に戻す。,1,1,1500,-,YY,-,https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-007.png?v9
+サクラチヨノオー,UA59BT/UPD-1-008,C,Yellow,キャラクター,[退場時]カードを1枚引く。,-,1,500,-,Y,[Draw],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-008.png?v9
+サクラバクシンオー,UA59BT/UPD-1-009,C,Yellow,キャラクター,[登場時][エナジーLにある場合]自分の手札を1枚場外に置く。,-,1,3000,-,Y,[Active],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-009.png?v9
+スーパークリーク,UA59BT/UPD-1-010,R,Yellow,キャラクター,"[インパクト無効]（このキャラとバトルをしたキャラはこのバトル中、インパクトを失う）
+[フロントLにある場合]BP3000以下の自分のフロントLのキャラは、相手のキャラの効果で選ばれない。
+[登場時]自分の山札の上から7枚見て、[レイド]を持つキャラカードを1枚まで公開し手札に加える。残りを望む順で山札の下に置く。手札に加えた場合、自分の手札を1枚場外に置く。",3,1,2000,-,YY,-,https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-010.png?v9
+タマモクロス,UA59BT/UPD-1-011,C,Yellow,キャラクター,このキャラが移動した時、このキャラはこのターン中、BP+1000と「このキャラはBP4000以上のキャラにブロックされない。」を得る。,-,1,1000+,-,Y,[Active],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-011.png?v9
+タマモクロス,UA59BT/UPD-1-012,U,Yellow,キャラクター,"[ステップ]（自分の移動フェイズにフロントLからエナジーLへ移動できる）
+このキャラはBP4000以上のキャラにブロックされない。",2,1,2000,-,Y,-,https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-012.png?v9
+タマモクロス,UA59BT/UPD-1-013,U,Yellow,キャラクター,"[ステップ]（自分の移動フェイズにフロントLからエナジーLへ移動できる）
+[登場時]自分の場のキャラを1枚まで選び、別のラインに移動させる。",3,1,2500,-,YY,[Color],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-013.png?v9
+タマモクロス,UA59BT/UPD-1-014,R,Yellow,キャラクター,"[レイド]〈タマモクロス〉アクティブにし、フロントLに移動できる
+[ステップ]（自分の移動フェイズにフロントLからエナジーLへ移動できる）
+このキャラがエナジーLからフロントLに移動した時、相手のフロントLのレストのキャラが1枚以下の場合、相手のフロントLのキャラを1枚まで選び、レストにする。
+このキャラがフロントLからエナジーLに移動した時、カードを1枚引く。",4,1,4000,-,Y,[Raid],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-014.png?v9
+ニシノフラワー,UA59BT/UPD-1-015,U,Yellow,キャラクター,[登場時]カードを1枚引き、自分の手札を1枚場外に置く。,-,1,1500,-,Y,[Draw],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-015.png?v9
+ハルウララ,UA59BT/UPD-1-016,C,Yellow,キャラクター,"このカードが自分の黄のカードの効果で手札から場外に置かれた時、カードを1枚引く。
+[インパクト（1）]（アタックしてバトルに勝利した時、相手に1ダメージ）",2,1,500,-,Y,-,https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-016.png?v9
+ハルウララ,UA59BT/UPD-1-017,SR,Yellow,キャラクター,"このカードが自分の手札から場外に置かれた時、このカードの[退場時]を発動する。
+このキャラは相手のキャラの効果で選ばれない。
+[退場時]自分の黄のエナジーが3以上の場合、自分の手札を1～2枚場外に置いてもよい。そうした場合、このカードを自分のフロントLに『レスト』で登場させる。手札を2枚場外に置いた場合、『アクティブ』に代わる。〈ハルウララ〉のこの効果は1ターンに113回まで発動できる。",3,1,500,-,YY,[Get],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-017.png?v9
+ヒシアケボノ,UA59BT/UPD-1-018,U,Yellow,キャラクター,"[インパクト無効]（このキャラとバトルをしたキャラはこのバトル中、インパクトを失う）
+[起動メイン][フロントLにある場合] [ターン1]自分の場の他のキャラを1枚まで選び、そのキャラとこのキャラは、このターン中、BP+3000。",6,2,4500+,-,Y,[Active],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-018.png?v9
+ミホノブルボン,UA59BT/UPD-1-019,C,Yellow,キャラクター,[登場時]自分の手札を2枚場外に置いてもよい。そうした場合、自分の場外から〈ライスシャワー〉を1枚まで手札に加える。,5,1,4000,-,Y,[Draw],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-019.png?v9
+ミホノブルボン,UA59BT/UPD-1-020,U,Yellow,キャラクター,[登場時]自分の手札が3枚以下の場合、「カードを1枚引く。その後、APを1支払ってもよい。そうした場合、さらにカードを2枚引く。」をする。,3,1,3000,-,YY,-,https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-020.png?v9
+ミホノブルボン,UA59BT/UPD-1-021,R,Yellow,キャラクター,"[登場時]自分の手札が3枚以下の場合、カードを1枚引く。
+[起動メイン][レストにする] [ターン1]自分の手札が3枚以下の場合のみ発動できる。自分の場の他のキャラを1枚まで選び、このターン中、BP+1000。",2,1,2000,-,Y,[Active],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-021.png?v9
+ミホノブルボン,UA59BT/UPD-1-022,SR,Yellow,キャラクター,"[インパクト無効]（このキャラとバトルをしたキャラはこのバトル中、インパクトを失う）
+[登場時]自分の手札を2枚場外に置いてもよい。そうした場合、このキャラをアクティブにする。
+[アタック時]このターン中に自分の効果で自分の手札を2枚以上場外に置いている場合、自分の場のキャラを1枚まで選び、このターン中、BP+1000し、自分の手札が3枚以下なら、カードを1枚引く。",4,1,4000+,-,Y,[Get],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-022.png?v9
+ヤエノムテキ,UA59BT/UPD-1-023,R,Yellow,キャラクター,"[ステップ]（自分の移動フェイズにフロントLからエナジーLへ移動できる）
+このキャラがエナジーLからフロントLに移動した時、このキャラはこのターン中、BP+1000。
+このキャラがフロントLからエナジーLに移動した時、カードを1枚引く。",3,1,3000+,-,Y,[Active],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-023.png?v9
+ライスシャワー,UA59BT/UPD-1-024,C,Yellow,キャラクター,[自分のターン中]このターン中に自分の効果で自分の手札を2枚以上場外に置いている場合、このキャラはBP+1500。,-,1,1500+,-,Y,[Active],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-024.png?v9
+ライスシャワー,UA59BT/UPD-1-025,U,Yellow,キャラクター,[起動メイン][レストにする] [手札を2枚場外に置く]自分の場の他のキャラを1枚まで選び、アクティブにする。自分の場の他のキャラを1枚まで選び、このターン中、BP+1000。,1,1,2000,-,Y,[Color],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-025.png?v9
+ライスシャワー,UA59BT/UPD-1-026,R,Yellow,キャラクター,[登場時]カードを1枚引き、自分の手札を1枚場外に置く。その後、APを1支払ってもよい。そうした場合、カードを4枚引き、自分の手札を1枚場外に置き、このターンのメインフェイズ終了時、自分の手札を全て場外に置く。,3,1,3000,-,YY,[Draw],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-026.png?v9
+ライスシャワー,UA59BT/UPD-1-027,SR,Yellow,キャラクター,"[レイド]〈ライスシャワー〉アクティブにし、フロントLに移動できる
+[アタック時][ブロック時]自分の手札の枚数が相手より2枚以上少ないか、このターン中に自分の効果で自分の手札を2枚以上場外に置いている場合、このキャラはこのターン中、BP+1000と[インパクト（1）]を得る。
+[起動メイン][ターン1]このキャラが登場したターン中で、このターン中に自分の効果で自分の手札を2枚以上場外に置いている場合のみ発動できる。このキャラはこのターン中、[狙い撃ち]を得る。",5,1,3500+,-,Y,[Raid],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-027.png?v9
+メジロアルダン,UA59BT/UPD-1-028,C,Yellow,キャラクター,[起動メイン][レストにする] [ターン1]このキャラはこのターン中、発生エナジー+[黄]と「メインフェイズ終了時、このキャラを退場させる。」を得る。,-,1,1000,メジロ家,Y+,-,https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-028.png?v9
+秋川 やよい,UA59BT/UPD-1-029,U,Yellow,イベント,自分のAPカードを2枚まで選び、アクティブにする。,3,1,-,-,-,[Final],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-029.png?v9
+あんし～ん笹針師、参☆上,UA59BT/UPD-1-030,C,Yellow,イベント,自分の場のキャラを1枚選ぶ。自分の山札の上から2枚を公開し、望む順で山札の下に置く。公開したカードの必要エナジーの合計が、4以上の場合、選んだキャラにこのターン中、[インパクト（2）]と「[アタック時]カードを1枚まで引く。」を与える。9以上の場合、選んだキャラにさらにこのターン中、[ダメージ（2）]と「[アタック時]カードを1枚まで引く。」を与える。10以上の場合、選んだキャラを退場させる。,6,1,-,-,-,[Get],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-030.png?v9
+駆けよ、駆けよ、駆けよ！！,UA59BT/UPD-1-031,U,Yellow,イベント,BP5000以下の相手のフロントLのキャラを1枚選び、『レストにする。それは次の1回アクティブにならない』。自分の場に〈オグリキャップ〉がある場合、『退場させる』に代えてもよい。,4,1,-,-,-,[Special],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-031.png?v9
+『幸せ』が舞う時,UA59BT/UPD-1-032,U,Yellow,イベント,"このカードは自分の場に〈ライスシャワー〉がある場合のみ使用できる。
+BP5000以下の相手のフロントLのキャラを1枚まで選び、退場させる。自分の他の手札が3枚以下の場合、APを1支払ってもよい。そうした場合、カードを2枚引く。",5,1,-,-,-,[Special],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-032.png?v9
+一粒の安らぎ,UA59BT/UPD-1-033,C,Yellow,イベント,自分の場のキャラを1枚まで選び、このターン中、BP+2000。自分のライフが6以下の場合、自分の山札の上から1枚を表向きで自分のライフエリアに置く。,5,1,-,-,-,[Draw],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-033.png?v9
+ゴールドシップ,UA59BT/UPD-1-034,U,Blue,キャラクター,"[エナジーLにある場合]自分のアタックフェイズ終了時、このキャラをフロントLに移動させてもよい。
+[退場時]自分の場外から[ファイナルトリガー]を持つカードを1枚まで手札に加える。",2,1,2500,-,B,[Draw],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-034.png?v9
+ゴールドシップ,UA59BT/UPD-1-035,SR,Blue,キャラクター,"このキャラのBPが6000以上の場合、このキャラは[インパクト（1）]を得る。
+[起動メイン][手札を1枚場外に置く] [ターン1]自分の手札1枚につき、このキャラは『このターン中』、BP+500。このキャラがエナジーLにある場合、『次の自分のターン開始時まで』に代わり、このキャラをフロントLに移動させる。",3,1,1500+,-,BB,[Active],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-035.png?v9
+トウカイテイオー,UA59BT/UPD-1-036,C,Blue,キャラクター,[登場時]カードを1枚引き、自分の手札を1枚場外に置く。,-,1,1500,-,B,[Draw],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-036.png?v9
+トウカイテイオー,UA59BT/UPD-1-037,U,Blue,キャラクター,[登場時]自分の場に〈シンボリルドルフ〉がある場合、カードを1枚引く。,5,1,4000,-,B,-,https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-037.png?v9
+トウカイテイオー,UA59BT/UPD-1-038,R,Blue,キャラクター,"[登場時]カードを1枚引き、自分の手札を1枚場外に置く。
+[起動メイン][レストにする] [このカードを退場させる]元々の必要エナジーが7の自分の場のキャラを1枚選び、このターン中、BP+1000と〔[インパクト（1）]か[ダメージ（2）]〕を与える。",3,1,3000,-,BB,[Active],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-038.png?v9
+トウカイテイオー,UA59BT/UPD-1-039,SR,Blue,キャラクター,"[ステップ]（自分の移動フェイズにフロントLからエナジーLへ移動できる）
+自分の他の手札が6枚以上ある場合、全ての場所でこのカードの必要エナジーを[青×3]減らす。
+[登場時]このキャラをアクティブにする。このキャラが自分の効果で登場していた場合、このキャラはこのターン中、[インパクト（1）]を得る。
+[退場時]カードを1枚引く。その後、自分の手札を1枚場外に置いてもよい。そうした場合、このカードを自分の山札の下に置く。",7,1,4000,-,B,[Get],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-039.png?v9
+ナイスネイチャ,UA59BT/UPD-1-040,C,Blue,キャラクター,自分の場にカードが1枚もない場合、手札にあるこのカードの必要エナジーを[青×3]減らす。,3,1,3000,-,B,[Active],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-040.png?v9
+ヒシアマゾン,UA59BT/UPD-1-041,U,Blue,キャラクター,このキャラがアクティブの場合、このキャラの発生エナジー+[青]。,2,1,2500,-,B+,-,https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-041.png?v9
+マヤノトップガン,UA59BT/UPD-1-042,U,Blue,キャラクター,"[相手のターン中]このキャラはBP+2000。
+[登場時]BP1500以上の相手の場のキャラを1枚まで選び、このターン中、BP-1000。",3,1,2000+,-,BB,[Draw],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-042.png?v9
+エアグルーヴ,UA59BT/UPD-1-043,R,Blue,キャラクター,"[インパクト無効]（このキャラとバトルをしたキャラはこのバトル中、インパクトを失う）
+[起動メイン][ターン1]このキャラが登場したターン中のみ発動できる。必要エナジーが3以下の自分の場のキャラを1枚自分の山札の下に置く。そうした場合、自分の山札の上から4枚見て、キャラカードを2枚まで公開し手札に加える。残りを場外に置く。",5,1,4000,生徒会,B,-,https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-043.png?v9
+シンボリルドルフ,UA59BT/UPD-1-044,C,Blue,キャラクター,-,-,1,2000,生徒会,B,[Active],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-044.png?v9
+シンボリルドルフ,UA59BT/UPD-1-045,C,Blue,キャラクター,[登場時]カードを1枚引き、自分の手札を1枚場外に置く。,2,1,3000,生徒会,B,[Draw],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-045.png?v9
+シンボリルドルフ,UA59BT/UPD-1-046,U,Blue,キャラクター,[登場時]必要エナジーが1以下の自分の場の他のキャラを1枚手札に戻す。戻せない場合、このキャラを手札に戻す。,1,1,1500,生徒会,BB,-,https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-046.png?v9
+シンボリルドルフ,UA59BT/UPD-1-047,R,Blue,キャラクター,[起動メイン][レストにする]必要エナジーが3以下の自分の場のキャラを1枚自分の山札の下に置く。そうした場合、カードを1枚引き、このキャラはこのターン中、発生エナジー+[青]。,3,1,3000,生徒会,BB+,[Color],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-047.png?v9
+シンボリルドルフ,UA59BT/UPD-1-048,SR,Blue,キャラクター,"[レイド]〈シンボリルドルフ〉アクティブにし、フロントLに移動できる
+[登場時]自分の手札から、元々の必要エナジーがそれぞれ異なり、消費APが1で[レイド]を持たない青のキャラカードを、自分の場のキャラが合計7枚以下になるように望む枚数、自分の場の空いている箇所にレストで登場させる。自分の場のキャラを1枚まで選び、アクティブにする。",7,1,5000,生徒会,B,[Raid],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-048.png?v9
+ナリタブライアン,UA59BT/UPD-1-049,R,Blue,キャラクター,"[2回ブロック]（このキャラがこのターン初めてブロックした時、アクティブにする）
+[アタック時]BP3000以下の相手のフロントLのキャラを1枚選んでもよい。そうした場合、相手は選ばれたキャラをエナジーLに移動させるか、選ばれたキャラより高いBPのエナジーLのキャラ1枚と選ばれたキャラの位置を入れ替える。〈ナリタブライアン〉のこの効果は1ターンに1回のみ発動できる。",6,1,4000,生徒会,B,[Active],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-049.png?v9
+ウイニングチケット,UA59BT/UPD-1-050,C,Blue,キャラクター,"このキャラと同じラインに〈ビワハヤヒデ〉と〈ナリタタイシン〉がある場合、このキャラは「このキャラはBP3000以下のキャラにブロックされない。」と「このキャラはBP4000以上のキャラにブロックされない。」を得る。
+[起動メイン][エナジーLにある場合] [ターン1]このキャラをフロントLに移動させる。",3,1,2500,BNW,BB,[Active],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-050.png?v9
+ナリタタイシン,UA59BT/UPD-1-051,C,Blue,キャラクター,"このキャラはBP4000以上のキャラにブロックされない。
+[起動メイン][エナジーLにある場合] [ターン1]このキャラをフロントLに移動させる。",2,1,2000,BNW,B,-,https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-051.png?v9
+ビワハヤヒデ,UA59BT/UPD-1-052,U,Blue,キャラクター,[自分のターン中]このターン中に移動フェイズ以外で自分か相手の場のキャラが移動している場合、このキャラは「このキャラはBP3000以下のキャラにブロックされない。」を得る。,4,1,4000,BNW,B,[Draw],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-052.png?v9
+メジロアルダン,UA59BT/UPD-1-053,R,Blue,キャラクター,[登場時]自分の山札の上から3枚見て、［特徴：メジロ家］を1枚まで公開し手札に加える。残りを場外に置くか、望む順で山札の下に置く。手札に加えた場合、自分の手札を1枚場外に置く。,1,1,2000,メジロ家,B,[Color],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-053.png?v9
+メジロドーベル,UA59BT/UPD-1-054,C,Blue,キャラクター,[退場時]自分の場のカードに「メジロ家」以外の特徴がない場合、カードを1枚引く。,2,1,3000,メジロ家,B,[Draw],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-054.png?v9
+メジロパーマー,UA59BT/UPD-1-055,C,Blue,キャラクター,[登場時]このキャラを退場させてもよい。そうした場合、カードを2枚引く。,-,1,2000,メジロ家,B,-,https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-055.png?v9
+メジロブライト,UA59BT/UPD-1-056,U,Blue,キャラクター,"自分の手札が5枚以下の場合、このキャラはBP-2000。
+[登場時]APを1支払ってもよい。そうした場合、このキャラをアクティブにし、カードを2枚引き、自分の手札を1枚場外か、自分の山札の下に置く。
+[アタック時]このキャラは次の自分のターン開始時まで、[インパクト無効]を得る。自分の場のキャラを1枚まで選び、このターン中、BP+1000。",4,1,4000±,メジロ家,B,[Get],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-056.png?v9
+メジロマックイーン,UA59BT/UPD-1-057,C,Blue,キャラクター,-,-,1,1500,メジロ家,B,[Get],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-057.png?v9
+メジロマックイーン,UA59BT/UPD-1-058,U,Blue,キャラクター,"自分の手札が5枚以下の場合、このキャラはBP-2000。
+[起動メイン][レストにする]自分の手札が6枚以上ある場合のみ発動できる。自分の場の他のキャラを1枚選び、このターン中、BP+1000。",1,1,2500-,メジロ家,B,[Active],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-058.png?v9
+メジロマックイーン,UA59BT/UPD-1-059,R,Blue,キャラクター,"自分の手札が5枚以下の場合、このキャラはBP-2000。
+[登場時]自分の場のカードに「メジロ家」以外の特徴がない場合、自分の山札の下から3枚見て、1枚まで手札に加える。残りを望む順で山札の下に置く。",4,1,4000-,メジロ家,B,-,https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-059.png?v9
+メジロマックイーン,UA59BT/UPD-1-060,SR,Blue,キャラクター,"自分の手札が5枚以下の場合、このキャラはアタックもブロックもできない。
+[レイド]〈メジロマックイーン〉アクティブにし、フロントLに移動できる
+[登場時]自分の山札の下から2枚見て、必要エナジーが4以下で消費APが1の青のキャラカードを1枚まで自分の場にレストで登場させる。残りを望む順で山札の下に置く。",4,1,4000,メジロ家,B,[Raid],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-060.png?v9
+メジロライアン,UA59BT/UPD-1-061,C,Blue,キャラクター,[起動メイン][レストにする] [ターン1]このキャラはこのターン中、発生エナジー+[青]と「メインフェイズ終了時、このキャラを退場させる。」を得る。,-,1,1000,メジロ家,B+,-,https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-061.png?v9
+三女神像,UA59BT/UPD-1-062,C,Blue,フィールド,[登場時]カードを1枚引く。,-,1,-,-,B,[Draw],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-062.png?v9
+受け継がれた想い,UA59BT/UPD-1-063,C,Blue,イベント,カードを2枚引き、自分の手札を1枚自分の山札の下に置く。自分の場のキャラを2枚まで選び、このターン中、BP+1000。,3,1,-,-,-,[Draw],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-063.png?v9
+乙名史 悦子,UA59BT/UPD-1-064,U,Blue,イベント,自分のAPカードを2枚まで選び、アクティブにする。,3,1,-,-,-,[Final],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-064.png?v9
+絶対皇帝,UA59BT/UPD-1-065,U,Blue,イベント,"自分の場に〈シンボリルドルフ〉がある場合、手札にあるこのカードの消費APを-1する。
+相手のフロントLのキャラを1枚まで選び、相手の山札の下に置く。",5,2,-,-,-,[Special],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-065.png?v9
+チームのエース,UA59BT/UPD-1-066,U,Blue,イベント,BP5000以下の相手のフロントLのキャラを1枚選び、『手札に戻す』。自分の場に〈メジロマックイーン〉がある場合、『退場させる』に代えてもよい。,4,1,-,-,-,[Special],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-066.png?v9
+夢は掲げるものなのだっ！,UA59BT/UPD-1-067,C,Blue,イベント,自分の山札の下から1枚を公開し『手札に加える』。公開したカードが消費APが1の青の〈トウカイテイオー〉の場合、『自分の場にレストで登場させ、そのキャラはこのターン中、BP+1000』に代えてもよい。,4,1,-,-,-,[Active],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-067.png?v9
+アグネスタキオン,UA59BT/UPD-1-068,R,Green,キャラクター,"[登場時]このキャラを退場させてもよい。そうした場合、カードを1枚引く。
+[退場時]自分の山札の上から4枚見て、[レイド]を持つ緑のカードを1枚まで公開し手札に加える。残りを望む順で山札の下に置く。",-,1,1000,-,G,[Draw],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-068.png?v9
+ウオッカ,UA59BT/UPD-1-069,C,Green,キャラクター,[自分のターン中]自分の場に〈ダイワスカーレット〉がある場合、このキャラはBP+2000。,-,1,1000+,-,G,-,https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-069.png?v9
+ウオッカ,UA59BT/UPD-1-070,C,Green,キャラクター,自分の場に〈ダイワスカーレット〉がある場合、このキャラはレイド状態のキャラにブロックされない。,1,1,2000,-,G,[Active],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-070.png?v9
+ウオッカ,UA59BT/UPD-1-071,U,Green,キャラクター,"[レイド]〈ウオッカ〉アクティブにし、フロントLに移動できる
+[登場時]自分の山札の上から5枚見て、キャラカードを1枚まで公開し手札に加える。残りを望む順で山札の下に置く。自分の手札から必要エナジーが2以下で消費APが1の緑のキャラカードを1枚まで自分の場にレストで登場させる。",3,1,3000,-,GG,[Get],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-071.png?v9
+ウオッカ,UA59BT/UPD-1-072,R,Green,キャラクター,このターン中に自分が直前に手札から使用したカードが必要エナジーが3以上の〈ダイワスカーレット〉の場合、手札にあるこのカードの消費APを-1する。,2,1,3000,-,G,[Color],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-072.png?v9
+ウオッカ,UA59BT/UPD-1-073,SR,Green,キャラクター,"このターン中に自分が直前に手札から使用したカードが〈ダイワスカーレット〉の場合、手札にあるこのカードの消費APを『-1』する。その〈ダイワスカーレット〉がレイドしていた場合、『-2』に代わる。
+[レイド]〈ウオッカ〉アクティブにし、フロントLに移動できる
+[自分のターン中]このキャラはBP+1000と[インパクト（1）]を得る。
+[登場時]自分の場のキャラを1枚まで選び、このターン中、「このキャラはBP3000以下のキャラにブロックされない。」を与える。",3,2,4000+,-,G,[Raid],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-073.png?v9
+エルコンドルパサー,UA59BT/UPD-1-074,R,Green,キャラクター,自分のフロントLにキャラが4枚以上ある場合、このキャラは[インパクト（1）]を得る。,4,1,4000,-,G,[Draw],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-074.png?v9
+キングヘイロー,UA59BT/UPD-1-075,C,Green,キャラクター,"[エナジーLにある場合]自分のアタックフェイズ終了時、このキャラをフロントLに移動させてもよい。
+[退場時]相手のフロントLのキャラを1枚まで選び、レストにする。",2,1,2500,-,G,-,https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-075.png?v9
+グラスワンダー,UA59BT/UPD-1-076,C,Green,キャラクター,[起動メイン][レストにする] [ターン1]このキャラはこのターン中、発生エナジー+[緑]と「メインフェイズ終了時、このキャラを退場させる。」を得る。,-,1,1000,-,G+,-,https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-076.png?v9
+ゴールドシップ,UA59BT/UPD-1-077,U,Green,キャラクター,"[登場時]カードを1枚引き、自分の手札を1枚場外に置く。
+[起動メイン][エナジーLにある場合] [レストにする] [手札を1枚場外に置く] [ターン1]自分のエナジーLの他のキャラを望む枚数フロントLに移動させる。",3,1,2500,-,GG,[Active],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-077.png?v9
+サイレンススズカ,UA59BT/UPD-1-078,C,Green,キャラクター,自分の場にカードが1枚もない場合、手札にあるこのカードの必要エナジーを[緑×2]減らす。,2,1,2500,-,G,[Active],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-078.png?v9
+サイレンススズカ,UA59BT/UPD-1-079,U,Green,キャラクター,-,2,1,4000,-,-,[Draw],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-079.png?v9
+サイレンススズカ,UA59BT/UPD-1-080,R,Green,キャラクター,自分のフロントLに〈サイレンススズカ〉以外のカードがない場合、このキャラは発生エナジー+[緑]と「このキャラはフロントLでもエナジーを発生させる。」を得る。,1,1,2500,-,+,[Color],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-080.png?v9
+サイレンススズカ,UA59BT/UPD-1-081,SR,Green,キャラクター,"[レイド]〈サイレンススズカ〉アクティブにし、フロントLに移動できる
+[フロントLにある場合]元々の発生エナジーが0の自分の場のカード全ては、発生エナジー+[緑]と「このキャラはフロントLでもエナジーを発生させる。」を得る。
+[退場時]このキャラのレイド元を1枚まで自分の場にレストで登場させる。",3,1,4000,-,+,[Raid],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-081.png?v9
+スペシャルウィーク,UA59BT/UPD-1-082,C,Green,キャラクター,-,-,1,1500,-,G,[Get],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-082.png?v9
+スペシャルウィーク,UA59BT/UPD-1-083,U,Green,キャラクター,このキャラがアクティブの場合、このキャラの発生エナジー+[緑]。,2,1,2500,-,G+,-,https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-083.png?v9
+スペシャルウィーク,UA59BT/UPD-1-084,R,Green,キャラクター,"このキャラが移動した時、自分の場のキャラを1枚まで選び、このターン中、BP+1500。
+[起動メイン][手札を1枚場外に置く] [ターン1]このキャラがアクティブの場合のみ発動できる。このキャラを別のラインに移動させる。",2,1,2500+,-,G,-,https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-084.png?v9
+スペシャルウィーク,UA59BT/UPD-1-085,SR,Green,キャラクター,"このキャラはエナジーLからアタックできる。
+[登場時][エナジーLにある場合]自分のエナジーが7以上ある場合、このキャラをアクティブにする。
+[アタック時][エナジーLにある場合]必要エナジーが3以下の自分のフロントLのキャラを1枚選び、このキャラと位置を入れ替えてもよい。入れ替えない場合、このキャラをフロントLに移動させる。",4,1,4000,-,G,[Get],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-085.png?v9
+セイウンスカイ,UA59BT/UPD-1-086,U,Green,キャラクター,[登場時]カードを1枚引き、自分の手札を1枚場外に置く。,-,1,1500,-,G,[Draw],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-086.png?v9
+タイキシャトル,UA59BT/UPD-1-087,U,Green,キャラクター,"[ステップ]（自分の移動フェイズにフロントLからエナジーLへ移動できる）
+[登場時]自分の場のキャラを1枚まで選び、『このターン中』、BP+2000。このキャラがフロントLにある場合、『次の自分のターン開始時まで』に代わる。",3,1,2500+,-,G,[Active],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-087.png?v9
+ダイワスカーレット,UA59BT/UPD-1-088,C,Green,キャラクター,-,-,1,2000,-,G,[Draw],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-088.png?v9
+ダイワスカーレット,UA59BT/UPD-1-089,C,Green,キャラクター,[登場時]自分の場の他のキャラを1枚まで選び、このターン中、BP+1000。,1,1,1500,-,G,[Active],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-089.png?v9
+ダイワスカーレット,UA59BT/UPD-1-090,U,Green,キャラクター,"[レイド]〈ダイワスカーレット〉アクティブにし、フロントLに移動できる
+[インパクト無効]（このキャラとバトルをしたキャラはこのバトル中、インパクトを失う）
+[登場時]このターン中に自分がこのカードの直前に手札から使用したカードが〈ウオッカ〉の場合、カードを1枚引く。
+[アタック時]自分の場のキャラ全ては、このターン中、BP+1000。",4,1,3000+,-,G,[Get],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-090.png?v9
+ダイワスカーレット,UA59BT/UPD-1-091,R,Green,キャラクター,[登場時]このターン中に自分がこのカードの直前に手札から使用したカードが〈ウオッカ〉の場合、カードを1枚引く。,3,1,3000,-,GG,[Draw],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-091.png?v9
+ダイワスカーレット,UA59BT/UPD-1-092,SR,Green,キャラクター,"このターン中に自分が直前に手札から使用したカードが〈ウオッカ〉の場合、手札にあるこのカードの消費APを『-1』する。その〈ウオッカ〉がレイドしていた場合、『-2』に代わる。
+[レイド]〈ダイワスカーレット〉アクティブにし、フロントLに移動できる
+[登場時]カードを2枚引き、自分の手札を1枚場外に置く。自分の場のキャラを1枚まで選び、このターン中、「このキャラはBP4000以上のキャラにブロックされない。」を与える。",3,2,4000,-,G,[Raid],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-092.png?v9
+タニノギムレット,UA59BT/UPD-1-093,U,Green,キャラクター,"[インパクト無効]（このキャラとバトルをしたキャラはこのバトル中、インパクトを失う）
+[自分のターン中]自分のフロントLに必要エナジーが3以下の他のキャラが2枚以上ある場合、このキャラはBP+1500。",1,1,1500+,-,G,[Active],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-093.png?v9
+マチカネフクキタル,UA59BT/UPD-1-094,C,Green,キャラクター,[登場時]自分の山札の上から3枚見て、山札の上と下に望む枚数ずつ望む順で置く。その後、自分のエナジーが7以上ある場合、カードを1枚引く。,4,1,2500,-,GG,[Draw],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-094.png?v9
+エアグルーヴ,UA59BT/UPD-1-095,C,Green,キャラクター,"[インパクト無効]（このキャラとバトルをしたキャラはこのバトル中、インパクトを失う）
+[起動メイン][ターン1]自分のエナジーが7以上ある場合のみ発動できる。自分の場のキャラを1枚選び、このターン中、BP+1500。",4,1,4000+,生徒会,G,-,https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-095.png?v9
+異次元の逃亡者,UA59BT/UPD-1-096,C,Green,イベント,『カードを1枚引く。自分の場のキャラを1枚まで選び』、このターン中、「このキャラはBP4000以上のキャラにブロックされない。」を与える。自分のエナジーが7以上の場合、『カードを2枚引く。自分の場のキャラを2枚まで選び』に代わる。,3,1,-,-,-,[Draw],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-096.png?v9
+先頭の景色は譲らない…！,UA59BT/UPD-1-097,U,Green,イベント,自分のフロントLのキャラを1枚まで選び、エナジーLに移動させる。自分の場外から必要エナジーが3以下で消費APが1の緑の〈サイレンススズカ〉を1枚まで、自分の場にアクティブで登場させるかレイドさせる。自分のフロントLに〈サイレンススズカ〉以外のキャラがない場合、自分の場のキャラを1枚まで選び、このターン中、「このキャラはBP4000以上のキャラにブロックされない。」を与える。,4,1,-,-,-,[Special],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-097.png?v9
+努力は裏切らない！,UA59BT/UPD-1-098,U,Green,イベント,"このカードは自分の場に〈ダイワスカーレット〉がある場合のみ使用できる。
+このターン中に自分が直前に手札から使用したカードが〈ウオッカ〉の場合、手札にあるこのカードの消費APを『-1』する。その〈ウオッカ〉がレイドしていた場合、『-2』に代わる。
+BP5000以下の相手のフロントLのキャラを1枚選び、退場させる。",3,2,-,-,-,[Special],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-098.png?v9
+駿川 たづな,UA59BT/UPD-1-099,U,Green,イベント,自分のAPカードを2枚まで選び、アクティブにする。,3,1,-,-,-,[Final],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-099.png?v9
+ロード・オブ・ウオッカ,UA59BT/UPD-1-100,U,Green,イベント,自分はこのターン中、「自分のキャラがレイドした時、カードを1枚引き、レイドしたそのキャラはこのターン中、BP+1000。」を得る。自分の場に〈ウオッカ〉がある場合、カードを1枚引く。,3,1,-,-,-,[Draw],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA59BT_UPD-1-100.png?v9
+-,-,-,-,-,-,-,-,-,-,-,-,-
+-,-,-,-,-,-,-,-,-,-,-,-,-
+-,-,-,-,-,-,-,-,-,-,-,-,-
+-,-,-,-,-,-,-,-,-,-,-,-,-
+-,-,-,-,-,-,-,-,-,-,-,-,-
+-,-,-,-,-,-,-,-,-,-,-,-,-
+-,-,-,-,-,-,-,-,-,-,-,-,-
+-,-,-,-,-,-,-,-,-,-,-,-,-
+-,-,-,-,-,-,-,-,-,-,-,-,-
+-,-,-,-,-,-,-,-,-,-,-,-,-
+-,-,-,-,-,-,-,-,-,-,-,-,-
+-,-,-,-,-,-,-,-,-,-,-,-,-
+-,-,-,-,-,-,-,-,-,-,-,-,-

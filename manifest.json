@@ -35,6 +35,14 @@
         "en": "data/UA56BT_TTG-1_EN.csv",
         "th": "data/UA56BT_TTG-1_TH.csv"
       }
+    },
+    {
+      "id": "UA59BT_UPD-1",
+      "name": "UA56BT: Umamusume: Pretty Derby",
+      "files": {
+        "jp": "data/UA59BT_TTG-1_JP.csv",
+        "en": "data/UA59BT_TTG-1_EN.csv"
+      }
     }
   ]
 }
