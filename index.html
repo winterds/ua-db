@@ -8,6 +8,7 @@
 <link rel="icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+Thai:wght@400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <style>
   :root {
     --bg: #181818;
@@ -235,6 +236,7 @@
   body.jp-mode .detail-img-trigger,
   body.jp-mode .sr-stack { display: none; }
   body.jp-mode #overlay-options-group { display: none; }
+  body.jp-mode #opt-bulk-export { display: none; }
   .sr-stack {
     position: absolute;
     bottom: 10.7270%;
@@ -479,6 +481,12 @@
           <div class="options-row">
             <button class="opt-btn" id="opt-overlay-show" onclick="setCardOverlay(true)">Show</button>
             <button class="opt-btn" id="opt-overlay-hide" onclick="setCardOverlay(false)">Hide</button>
+          </div>
+        </div>
+        <div class="options-group">
+          <h4>Bulk Export</h4>
+          <div class="options-row">
+            <button class="opt-btn" id="opt-bulk-export" onclick="downloadSetWithOverlay()">⬇ Download Set (ZIP)</button>
           </div>
         </div>
       </div>
@@ -1412,6 +1420,446 @@ function showToast(msg) {
   t.textContent = msg;
   t.classList.add('show');
   setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// ── BULK EXPORT WITH OVERLAY (canvas composite) ──
+const OVERLAY_FONT = `"Barlow","Noto Sans Thai","Noto Sans JP",sans-serif`;
+const KW_COLORS = {
+  'kw-timing':   { bg: 'rgb(0,118,204)',  fg: '#fff' },
+  'kw-freq':     { bg: '#ffffff',         fg: '#000' },
+  'kw-action':   { bg: 'rgb(232,3,95)',   fg: '#fff' },
+  'kw-mechanic': { bg: 'rgb(253,234,6)',  fg: '#000' },
+  'kw-raid':     { bg: 'rgb(232,1,13)',   fg: '#fff' },
+  'kw-trigger':  { bg: '#000000',         fg: '#fff' },
+};
+
+function pathRoundRect(ctx, x, y, w, h, r) {
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.arcTo(x + w, y, x + w, y + r, r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+  ctx.lineTo(x + r, y + h);
+  ctx.arcTo(x, y + h, x, y + h - r, r);
+  ctx.lineTo(x, y + r);
+  ctx.arcTo(x, y, x + r, y, r);
+  ctx.closePath();
+}
+
+function tokenizeKw(rawLine) {
+  let segments = [{ text: rawLine, cls: null }];
+  for (const { re, cls } of KW_STYLES) {
+    const next = [];
+    for (const seg of segments) {
+      if (seg.cls) { next.push(seg); continue; }
+      const regex = new RegExp(re.source, re.flags);
+      let last = 0, m;
+      while ((m = regex.exec(seg.text))) {
+        if (m.index > last) next.push({ text: seg.text.slice(last, m.index), cls: null });
+        next.push({ text: m[0].slice(1, -1), cls });
+        last = m.index + m[0].length;
+      }
+      if (last < seg.text.length) next.push({ text: seg.text.slice(last), cls: null });
+    }
+    segments = next;
+  }
+  return segments.filter(s => s.text.length);
+}
+
+function tokenizeTrigger(text) {
+  if (!text || text === '-') return [];
+  const out = [];
+  let last = 0, m;
+  const re = /\[([^\]]+)\]/g;
+  while ((m = re.exec(text))) {
+    if (m.index > last) out.push({ text: text.slice(last, m.index), cls: null });
+    out.push({ text: m[1], cls: 'kw-trigger' });
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) out.push({ text: text.slice(last), cls: null });
+  return out;
+}
+
+function loadImageElement(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error('image failed to load (likely blocked by CORS): ' + src));
+    img.src = src;
+  });
+}
+
+function drawBlurredBackdrop(ctx, img, W, H, blurPx) {
+  ctx.save();
+  ctx.filter = `blur(${blurPx}px)`;
+  ctx.drawImage(img, 0, 0, W, H);
+  ctx.filter = 'none';
+  ctx.restore();
+}
+
+// Draws (or measures, when measure=true) a single colored keyword chip at baseline (x,y). Returns new x cursor.
+function drawChip(ctx, x, y, text, chipFontPx, cls, scale, measure) {
+  const padX = 5 * scale, padY = 1 * scale;
+  ctx.font = `700 ${chipFontPx}px ${OVERLAY_FONT}`;
+  const textW = ctx.measureText(text).width;
+  const chipW = textW + padX * 2;
+  if (!measure) {
+    const chipH = chipFontPx + padY * 2 + 2 * scale;
+    const chipTop = y - chipFontPx * 0.95;
+    pathRoundRect(ctx, x, chipTop, chipW, chipH, 3 * scale);
+    ctx.fillStyle = KW_COLORS[cls].bg;
+    ctx.fill();
+    ctx.fillStyle = KW_COLORS[cls].fg;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, x + chipW / 2, chipTop + chipH / 2);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  }
+  return x + chipW + 4 * scale;
+}
+
+// Wraps + draws (or just measures) one logical line of tokens; returns the baseline y for the next logical line.
+function drawWrappedTokenLine(ctx, tokens, x0, baselineY, maxWidth, fontPx, chipFontPx, lineH, scale, measure) {
+  const subtokens = [];
+  for (const t of tokens) {
+    if (t.cls) { subtokens.push({ type: 'chip', text: t.text, cls: t.cls }); continue; }
+    t.text.split(/(\s+)/).filter(Boolean).forEach(w => subtokens.push({ type: 'text', text: w }));
+  }
+  const visualLines = [[]];
+  let curW = 0;
+  for (const st of subtokens) {
+    let stW;
+    if (st.type === 'chip') {
+      ctx.font = `700 ${chipFontPx}px ${OVERLAY_FONT}`;
+      stW = ctx.measureText(st.text).width + 10 * scale;
+    } else {
+      ctx.font = `700 ${fontPx}px ${OVERLAY_FONT}`;
+      stW = ctx.measureText(st.text).width;
+    }
+    if (curW + stW > maxWidth && visualLines[visualLines.length - 1].length > 0) {
+      visualLines.push([]);
+      curW = 0;
+      if (st.type === 'text' && /^\s+$/.test(st.text)) continue;
+    }
+    visualLines[visualLines.length - 1].push(st);
+    curW += stW;
+  }
+  let y = baselineY;
+  for (const vline of visualLines) {
+    let x = x0;
+    for (const st of vline) {
+      if (st.type === 'chip') {
+        x = drawChip(ctx, x, y, st.text, chipFontPx, st.cls, scale, measure);
+      } else {
+        ctx.font = `700 ${fontPx}px ${OVERLAY_FONT}`;
+        if (!measure && st.text.trim().length) {
+          ctx.fillStyle = '#fff'; ctx.strokeStyle = '#000';
+          ctx.lineWidth = Math.max(1, 0.9 * scale); ctx.lineJoin = 'round';
+          ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+          ctx.strokeText(st.text, x, y);
+          ctx.fillText(st.text, x, y);
+        }
+        x += ctx.measureText(st.text).width;
+      }
+    }
+    y += lineH;
+  }
+  return y;
+}
+
+// Special "[Raid] <Name>: ..." line — [Raid] chip followed by a dark bar filling the rest of the line width.
+function drawRaidLine(ctx, beforeText, restText, x0, baselineY, maxWidth, fontPx, chipFontPx, lineH, scale, measure) {
+  const beforeTokens = tokenizeKw(beforeText);
+  let x = x0;
+  for (const t of beforeTokens) {
+    if (t.cls) {
+      x = drawChip(ctx, x, baselineY, t.text, chipFontPx, t.cls, scale, measure);
+    } else {
+      ctx.font = `700 ${fontPx}px ${OVERLAY_FONT}`;
+      x += ctx.measureText(t.text).width;
+    }
+  }
+  const restX = x;
+  const restW = Math.max(maxWidth - (restX - x0), 0);
+  if (!measure) {
+    const chipTop = baselineY - fontPx * 0.95;
+    const chipH = fontPx * 1.3;
+    pathRoundRect(ctx, restX, chipTop, restW, chipH, 2 * scale);
+    ctx.fillStyle = 'rgb(31,22,17)';
+    ctx.fill();
+    let rx = restX + 3 * scale;
+    const restTokens = tokenizeKw(restText);
+    for (const t of restTokens) {
+      if (t.cls) {
+        rx = drawChip(ctx, rx, baselineY, t.text, chipFontPx, t.cls, scale, false);
+      } else {
+        ctx.font = `700 ${fontPx}px ${OVERLAY_FONT}`;
+        ctx.fillStyle = '#fff';
+        ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+        ctx.fillText(t.text, rx, baselineY);
+        rx += ctx.measureText(t.text).width;
+      }
+    }
+  }
+  return baselineY + lineH;
+}
+
+// Draws (or measures) the full effect/trigger body text block starting at (startX,startY). Returns the ending baseline y.
+function drawEffectLines(ctx, rawText, startX, startY, maxWidth, scale, measure) {
+  if (!rawText || rawText === '-') return startY;
+  const text = preprocessEffect(rawText);
+  const lines = text.split('\n');
+  const fontPx = 10 * scale;
+  const chipFontPx = fontPx * 0.9;
+  const lineH = fontPx * 1.3;
+  let cy = startY + fontPx;
+  for (const line of lines) {
+    const raidMatch = line.match(/^(\[Raid\] )(<[^>]+>.*)$/);
+    if (raidMatch) {
+      cy = drawRaidLine(ctx, raidMatch[1], raidMatch[2], startX, cy, maxWidth, fontPx, chipFontPx, lineH, scale, measure);
+    } else {
+      const tokens = tokenizeKw(line);
+      cy = drawWrappedTokenLine(ctx, tokens, startX, cy, maxWidth, fontPx, chipFontPx, lineH, scale, measure);
+    }
+  }
+  return cy;
+}
+
+function wrapPlainText(ctx, text, maxWidth) {
+  const words = (text || '').split(/\s+/).filter(Boolean);
+  const lines = [];
+  let cur = '';
+  for (const w of words) {
+    const trial = cur ? cur + ' ' + w : w;
+    if (cur && ctx.measureText(trial).width > maxWidth) { lines.push(cur); cur = w; }
+    else cur = trial;
+  }
+  if (cur) lines.push(cur);
+  return lines.slice(0, 3);
+}
+
+function drawNameBox(ctx, img, W, H, scale, card, hasAttr) {
+  const boxX = W * 0.166667;
+  const boxW = W - boxX - W * 0.058333;
+  const topEdgeY = H * 0.053635;
+  const bottomFrac = hasAttr ? 0.873659 : 0.886770;
+  const bottomEdgeY = H * (1 - bottomFrac);
+  const boxH = bottomEdgeY - topEdgeY;
+
+  ctx.save();
+  pathRoundRect(ctx, boxX, topEdgeY, boxW, boxH, 4 * scale);
+  ctx.clip();
+  drawBlurredBackdrop(ctx, img, W, H, 20 * scale);
+  ctx.fillStyle = 'rgba(0,0,0,0.20)';
+  ctx.fillRect(boxX, topEdgeY, boxW, boxH);
+
+  const fontPx = 11 * scale;
+  const padX = 6 * scale;
+  ctx.font = `700 ${fontPx}px ${OVERLAY_FONT}`;
+  const maxTextW = boxW - padX * 2;
+  const nameLines = wrapPlainText(ctx, card['Card Name'] || '', maxTextW);
+  const lineH = fontPx * 1.2;
+  const attrFontPx = 9 * scale;
+  const totalTextH = nameLines.length * lineH + (hasAttr ? attrFontPx * 1.2 + 1 * scale : 0);
+  let cy = topEdgeY + boxH / 2 - totalTextH / 2 + lineH * 0.8;
+
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.strokeStyle = '#000'; ctx.lineJoin = 'round';
+  for (const line of nameLines) {
+    ctx.font = `700 ${fontPx}px ${OVERLAY_FONT}`;
+    ctx.lineWidth = Math.max(1, 1.1 * scale);
+    ctx.fillStyle = '#fff';
+    ctx.strokeText(line, boxX + boxW / 2, cy);
+    ctx.fillText(line, boxX + boxW / 2, cy);
+    cy += lineH;
+  }
+  if (hasAttr) {
+    ctx.font = `500 ${attrFontPx}px ${OVERLAY_FONT}`;
+    ctx.lineWidth = Math.max(1, 0.9 * scale);
+    ctx.globalAlpha = 0.85;
+    ctx.strokeText(card['Attributes'], boxX + boxW / 2, cy);
+    ctx.fillText(card['Attributes'], boxX + boxW / 2, cy);
+    ctx.globalAlpha = 1;
+  }
+  ctx.restore();
+}
+
+function drawTypeBadge(ctx, W, H, scale, typeText) {
+  const x = W * 0.058333, w = W * 0.213333, y = H * 0.564958, h = H * 0.025030;
+  ctx.save();
+  pathRoundRect(ctx, x, y, w, h, 3 * scale);
+  ctx.fillStyle = '#000'; ctx.fill();
+  ctx.font = `700 ${10 * scale}px ${OVERLAY_FONT}`;
+  ctx.fillStyle = '#fff';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(typeText || '', x + w / 2, y + h / 2);
+  ctx.restore();
+}
+
+function drawTypeBadgeAuto(ctx, scale, x, y, h, typeText) {
+  const fontPx = 10 * scale, padX = 6 * scale;
+  ctx.font = `700 ${fontPx}px ${OVERLAY_FONT}`;
+  const textW = ctx.measureText(typeText || '').width;
+  const w = textW + padX * 2;
+  pathRoundRect(ctx, x, y, w, h, 3 * scale);
+  ctx.fillStyle = '#000'; ctx.fill();
+  ctx.fillStyle = '#fff';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(typeText || '', x + w / 2, y + h / 2);
+  return w;
+}
+
+function drawEffectOverlayBox(ctx, img, W, H, scale, effectText, hasTrigger) {
+  const left = W * 0.058333, right = W * 0.058333;
+  const topEdgeY = H * 0.589988;
+  const bottomFrac = hasTrigger ? 0.143027 : 0.107270;
+  const bottomEdgeY = H * (1 - bottomFrac);
+  const x = left, w = W - left - right, y = topEdgeY, h = bottomEdgeY - topEdgeY;
+
+  ctx.save();
+  pathRoundRect(ctx, x, y, w, h, 4 * scale);
+  ctx.clip();
+  drawBlurredBackdrop(ctx, img, W, H, 6 * scale);
+  ctx.fillStyle = 'rgba(0,0,0,0.45)';
+  ctx.fillRect(x, y, w, h);
+  drawEffectLines(ctx, effectText, x + 6 * scale, y + 4 * scale, w - 12 * scale, scale, false);
+  ctx.restore();
+}
+
+function drawTriggerBar(ctx, W, H, scale, triggerText) {
+  const left = W * 0.058333, right = W * 0.058333;
+  const y = H * 0.856973, h = H * 0.035757;
+  const x = left, w = W - left - right;
+  ctx.save();
+  pathRoundRect(ctx, x, y, w, h, 4 * scale);
+  ctx.clip();
+  const grad = ctx.createLinearGradient(0, y, 0, y + h);
+  grad.addColorStop(0, 'rgb(184,180,195)');
+  grad.addColorStop(1, 'rgb(255,255,255)');
+  ctx.fillStyle = grad; ctx.fillRect(x, y, w, h);
+
+  const fontPx = 10 * scale, chipFontPx = fontPx * 0.9;
+  const tokens = tokenizeTrigger(triggerText);
+  let tx = x + 6 * scale;
+  const baselineY = y + h / 2 + fontPx * 0.35;
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  for (const t of tokens) {
+    if (t.cls) {
+      tx = drawChip(ctx, tx, baselineY, t.text, chipFontPx, t.cls, scale, false);
+    } else {
+      ctx.font = `700 ${fontPx}px ${OVERLAY_FONT}`;
+      ctx.fillStyle = '#000';
+      ctx.fillText(t.text, tx, baselineY);
+      tx += ctx.measureText(t.text).width;
+    }
+  }
+  ctx.restore();
+}
+
+function drawSrStack(ctx, img, W, H, scale, card, hasTrigger) {
+  const leftX = W * 0.058333, rightX = W * 0.058333;
+  const boxW = W - leftX - rightX;
+  const bottomFrac = hasTrigger ? 0.143027 : 0.107270;
+  const stackBottomY = H * (1 - bottomFrac);
+  const typeH = H * 0.025030;
+  const scratchCanvas = document.createElement('canvas');
+  const mctx = scratchCanvas.getContext('2d');
+  const endY = drawEffectLines(mctx, card['Effect'], 0, 0, boxW - 12 * scale, scale, true);
+  const fontPx = 10 * scale;
+  const effContentH = endY - (fontPx); // endY already includes one fontPx offset from start
+  const effPadV = 4 * scale;
+  const effBoxH = Math.max(effContentH, fontPx * 1.3) + effPadV * 2 + 26 * scale;
+  const totalStackH = typeH + effBoxH;
+  const stackTopY = stackBottomY - totalStackH;
+
+  drawTypeBadgeAuto(ctx, scale, leftX, stackTopY, typeH, card['Type']);
+
+  const effBoxY = stackTopY + typeH;
+  ctx.save();
+  pathRoundRect(ctx, leftX, effBoxY, boxW, effBoxH, 4 * scale);
+  ctx.clip();
+  drawBlurredBackdrop(ctx, img, W, H, 6 * scale);
+  ctx.fillStyle = 'rgba(0,0,0,0.45)';
+  ctx.fillRect(leftX, effBoxY, boxW, effBoxH);
+  drawEffectLines(ctx, card['Effect'], leftX + 6 * scale, effBoxY + effPadV, boxW - 12 * scale, scale, false);
+  ctx.restore();
+}
+
+async function renderCardCanvas(card) {
+  const img = await loadImageElement(card['Image']);
+  const W = img.naturalWidth, H = img.naturalHeight;
+  const canvas = document.createElement('canvas');
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(img, 0, 0, W, H);
+
+  const scale = W / 320;
+  const hasAttr = card['Attributes'] && card['Attributes'] !== '-';
+  const hasTrigger = card['Trigger'] && card['Trigger'] !== '-';
+  const isSR = card['Rarity'] === 'SR';
+
+  drawNameBox(ctx, img, W, H, scale, card, hasAttr);
+  if (isSR) {
+    drawSrStack(ctx, img, W, H, scale, card, hasTrigger);
+  } else {
+    drawTypeBadge(ctx, W, H, scale, card['Type']);
+    drawEffectOverlayBox(ctx, img, W, H, scale, card['Effect'], hasTrigger);
+  }
+  if (hasTrigger) drawTriggerBar(ctx, W, H, scale, card['Trigger']);
+
+  return new Promise((resolve, reject) => {
+    canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('toBlob failed (canvas likely tainted by a cross-origin image)')), 'image/png');
+  });
+}
+
+async function downloadSetWithOverlay() {
+  if (typeof JSZip === 'undefined') { showToast('ZIP library failed to load'); return; }
+  if (!cards.length) { showToast('No cards loaded'); return; }
+  const btn = document.getElementById('opt-bulk-export');
+  const origText = btn.textContent;
+  btn.disabled = true;
+  await document.fonts.ready;
+
+  const zip = new JSZip();
+  let done = 0;
+  const skipped = [];
+  for (const card of cards) {
+    btn.textContent = `Exporting ${done + 1}/${cards.length}...`;
+    try {
+      const blob = await renderCardCanvas(card);
+      const safeName = (card['Card Number'] || 'card').replace(/[\\/:*?"<>|]/g, '_');
+      zip.file(`${safeName}.png`, blob);
+    } catch (e) {
+      skipped.push(card['Card Number']);
+    }
+    done++;
+  }
+
+  if (done === skipped.length) {
+    btn.disabled = false;
+    btn.textContent = origText;
+    showToast('All images blocked by CORS — nothing to export (only locally-hosted image sets can be exported)');
+    return;
+  }
+
+  btn.textContent = 'Zipping...';
+  const content = await zip.generateAsync({ type: 'blob' });
+  const url = URL.createObjectURL(content);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${currentSetId || 'cards'}_overlay.zip`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+
+  btn.disabled = false;
+  btn.textContent = origText;
+  showToast(skipped.length
+    ? `Exported ${done - skipped.length}/${done} (${skipped.length} skipped, likely CORS-blocked)`
+    : `Exported ${done} cards to ZIP`);
 }
 
 // init option button active states
