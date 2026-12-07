@@ -218,13 +218,14 @@
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
     background: rgba(0,0,0,.45);
-    border-radius: 4px;
+    border-radius: 0;
     padding: 4px 6px;
   }
   .detail-img-overlay .overlay-line { display: block; white-space: pre-wrap; word-wrap: break-word; }
   .detail-img-overlay .overlay-line-char { display: flex; align-items: baseline; white-space: normal; }
-  .overlay-char-rest { background: rgb(31,22,17); color: #fff; flex: 1; padding: 0 3px; text-shadow: none; -webkit-text-stroke: 0; border-radius: 2px; }
+  .overlay-char-rest { background: rgb(31,22,17); color: #fff; flex: 1; padding: 0 3px; text-shadow: none; -webkit-text-stroke: 0; border-radius: 0; }
   .detail-img-overlay.has-trigger { bottom: 14.3027%; }
+  .detail-img-overlay.has-trigger.trigger-2line { bottom: 17.8784%; }
   .overlays-hidden .detail-img-name,
   .overlays-hidden .detail-img-type,
   .overlays-hidden .detail-img-overlay,
@@ -244,6 +245,12 @@
     display: flex; flex-direction: column;
   }
   .sr-stack.has-trigger { bottom: 14.3027%; }
+  .sr-stack.has-trigger.trigger-2line { bottom: 17.8784%; }
+  .detail-img-trigger.trigger-2line { top: 82.1216%; height: 7.1514%; }
+  .detail-img-trigger.trigger-2line .trigger-desc {
+    white-space: normal; text-overflow: clip; line-height: 1.25;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  }
   .sr-stack .detail-img-type {
     position: relative; top: auto; left: auto;
     width: auto; align-self: flex-start; flex-shrink: 0;
@@ -266,7 +273,7 @@
     pointer-events: none;
     backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
     background: rgba(0,0,0,.20);
-    border-radius: 4px; padding: 2px 6px;
+    border-radius: 0; padding: 2px 6px;
   }
   .detail-img-name .name-attr { font-size: 9px; font-weight: 500; opacity: 0.85; margin-top: 1px; }
   .detail-img-name.has-attr { bottom: 87.3659%; }
@@ -279,21 +286,29 @@
     font-weight: 700; font-size: 10px; line-height: 1;
     white-space: nowrap;
     pointer-events: none;
-    border-radius: 3px; padding: 0 6px;
+    border-radius: 0; padding: 0 6px;
   }
   .detail-img-trigger {
     position: absolute;
     left: 5.8333%; right: 5.8333%;
     top: 85.6973%; height: 3.5757%;
-    display: flex; align-items: center; overflow: hidden;
+    display: flex; align-items: center; gap: 4px; overflow: hidden;
     background: linear-gradient(to bottom, rgb(184,180,195), rgb(255,255,255)); color: #000;
     font-weight: 500; font-size: 10px; line-height: 1.3;
-    white-space: nowrap;
+    white-space: normal;
     text-align: left;
     pointer-events: none;
-    border-radius: 4px;
-    padding: 4px 6px;
+    border-radius: 0;
+    padding: 2px 6px;
   }
+  .detail-img-trigger .kw-trigger { flex-shrink: 0; }
+  .trigger-desc {
+    font-size: .9em; font-weight: 600; min-width: 0;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  /* .detail-img-wrap prefix beats the generic `.detail-img-wrap img { width:100%; height:100% }` rule */
+  .detail-img-wrap .trigger-icon, .trigger-icon { height: 14px; width: auto; flex-shrink: 0; display: block; object-fit: initial; }
+  .detail-img-wrap .kw-icon, .kw-icon { height: 1.2em; width: auto; vertical-align: -0.25em; display: inline-block; object-fit: initial; }
   .kw-timing   { background: rgb(0,118,204);  color: #fff; border-radius: 3px; padding: 1px 5px; font-weight: 700; font-size: .9em; white-space: nowrap; text-shadow: none; -webkit-text-stroke: 0; }
   .kw-freq     { background: #ffffff;         color: #000; border-radius: 3px; padding: 1px 5px; font-weight: 700; font-size: .9em; white-space: nowrap; text-shadow: none; -webkit-text-stroke: 0; }
   .kw-action   { background: rgb(232,3,95);   color: #fff; border-radius: 3px; padding: 1px 5px; font-weight: 700; font-size: .9em; white-space: nowrap; text-shadow: none; -webkit-text-stroke: 0; }
@@ -319,6 +334,8 @@
   .detail-extra { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
   .detail-extra-chip { background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; font-size: 11px; }
   .detail-extra-chip span { color: var(--text-muted); margin-right: 4px; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; }
+  .detail-extra-chip .trigger-chip-icon { height: 16px; width: auto; vertical-align: middle; margin: -3px 0; }
+  .detail-extra-chip .energy-icon { height: 20px; width: auto; vertical-align: middle; margin: -4px 0; }
 
   .detail-add-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
   .qty-control { display: flex; align-items: center; gap: 10px; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; flex: 1; justify-content: center; }
@@ -981,7 +998,7 @@ const KW_STYLES = [
   { re: /\[On Attack\]/g,       cls: 'kw-timing' },
   { re: /\[Attacking\]/g,       cls: 'kw-timing' },
   { re: /\[Blocking\]/g,        cls: 'kw-timing' },
-  { re: /\[On Leave\]/g,        cls: 'kw-timing' },
+  { re: /\[On Retire\]/g,       cls: 'kw-timing' },
   { re: /\[1\/Turn\]/g,         cls: 'kw-freq' },
   { re: /\[Your Turn\]/g,       cls: 'kw-timing' },
   { re: /\[Opponent's Turn\]/g, cls: 'kw-timing' },
@@ -993,6 +1010,7 @@ const KW_STYLES = [
   { re: /\[Rest this card\]/g,   cls: 'kw-action' },
   { re: /\[Retire this card\]/g, cls: 'kw-action' },
   { re: /\[Double Attack\]/g,   cls: 'kw-mechanic' },
+  { re: /\[Double Block\]/g,    cls: 'kw-mechanic' },
   { re: /\[Impact Null\]/g,     cls: 'kw-mechanic' },
   { re: /\[Impact Cancel\]/g,   cls: 'kw-mechanic' },
   { re: /\[Impact \(1\)\]/g,    cls: 'kw-mechanic' },
@@ -1001,11 +1019,11 @@ const KW_STYLES = [
   { re: /\[Active\]/g,          cls: 'kw-mechanic' },
   { re: /\[Snipe\]/g,           cls: 'kw-mechanic' },
   { re: /\[Step\]/g,            cls: 'kw-mechanic' },
-  { re: /\[Final\]/g,           cls: 'kw-mechanic' },
-  { re: /\[Special\]/g,         cls: 'kw-mechanic' },
+  { re: /\[Final\]/g,           cls: 'icon:Final' },
+  { re: /\[Special\]/g,         cls: 'icon:Special' },
   { re: /\[Raid\]/g,            cls: 'kw-raid' },
-  { re: /\[Color Trigger\]/g,   cls: 'kw-trigger' },
-  { re: /\[Color\]/g,           cls: 'kw-trigger' },
+  { re: /\[Color Trigger\]/g,   cls: 'icon:Color' },
+  { re: /\[Color\]/g,           cls: 'icon:Color' },
   { re: /\[Draw\]/g,            cls: 'kw-trigger' },
   { re: /\[Get\]/g,             cls: 'kw-trigger' },
   // TH equivalents
@@ -1019,16 +1037,48 @@ const KW_STYLES = [
   { re: /\[รีไทร์การ์ดใบนี้\]/g,  cls: 'kw-action' },
   { re: /\[ทิ้งการ์ด 1 ใบ\]/g,   cls: 'kw-action' },
 ];
+// Color cost markers → icons. [Blue] → circle, [Blue x3] / [Blue ×3] → hexa with number.
+// No hexa exists for 1, so x1 uses the circle. Counts without an icon file stay as text.
+const COLOR_ICON_NAMES = {
+  red:    ['Red', 'แดง'],
+  blue:   ['Blue', 'น้ำเงิน'],
+  yellow: ['Yellow', 'เหลือง'],
+  green:  ['Green', 'เขียว'],
+  purple: ['Purple', 'ม่วง'],
+};
+const HEXA_ICON_NUMS = {
+  red: [2, 3, 4], blue: [2, 3, 5, 7], yellow: [2, 3, 4, 5, 6], green: [2, 3, 4, 6], purple: [2, 3, 7],
+};
+const COLOR_ICON_SRC = {};
+for (const [c, names] of Object.entries(COLOR_ICON_NAMES)) {
+  COLOR_ICON_SRC[`circle_${c}`] = `icons/ico_circle_${c}.png`;
+  for (const n of HEXA_ICON_NUMS[c]) COLOR_ICON_SRC[`hexa_${c}${n}`] = `icons/ico_hexa_${c}${n}.png`;
+  for (const name of names) {
+    KW_STYLES.push({ re: new RegExp(`\\[${name} ?[x×]1\\]`, 'g'), cls: `icon:circle_${c}` });
+    for (const n of HEXA_ICON_NUMS[c]) {
+      KW_STYLES.push({ re: new RegExp(`\\[${name} ?[x×]${n}\\]`, 'g'), cls: `icon:hexa_${c}${n}` });
+    }
+    KW_STYLES.push({ re: new RegExp(`\\[${name}\\]`, 'g'), cls: `icon:circle_${c}` });
+  }
+}
 function preprocessEffect(rawText) {
   return rawText
+    .replace(/\r\n?/g, '\n')
     .replace(/\] \([^)]+\)/g, ']')
     .replace(/\[Raid\] Set (<[^>]+>) to Active;[^.\n]*\./g, '[Raid] $1')
     .replace(/\[Raid\] ตั้ง (<[^>]+>) เป็นแอคทีฟ[^\n]*/g, '[Raid] $1');
 }
+function kwHtml(cls, inner) {
+  if (cls.startsWith('icon:')) {
+    const key = cls.slice(5);
+    return `<img class="kw-icon" src="${ICON_SRC[key]}" alt="${inner}">`;
+  }
+  return `<span class="${cls}">${inner}</span>`;
+}
 function colorizeLineKw(rawLine) {
   let html = escHtml(rawLine);
   for (const { re, cls } of KW_STYLES) {
-    html = html.replace(re, m => `<span class="${cls}">${m.slice(1, -1)}</span>`);
+    html = html.replace(re, m => kwHtml(cls, m.slice(1, -1)));
   }
   return html;
 }
@@ -1036,7 +1086,7 @@ function colorizeEffect(rawText) {
   if (!rawText) return '—';
   let html = escHtml(preprocessEffect(rawText));
   for (const { re, cls } of KW_STYLES) {
-    html = html.replace(re, m => `<span class="${cls}">${m.slice(1, -1)}</span>`);
+    html = html.replace(re, m => kwHtml(cls, m.slice(1, -1)));
   }
   return html;
 }
@@ -1056,6 +1106,92 @@ function colorizeTrigger(rawText) {
   if (!rawText) return '—';
   return escHtml(rawText).replace(/\[([^\]]+)\]/g, (_, inner) => `<span class="kw-trigger">${inner}</span>`);
 }
+const TRIGGER_DESC = {
+  Get:     'Add this card to your hand.',
+  Draw:    'Draw 1 card.',
+  Active:  'Switch 1 character on your area to active. It gains BP+3000 until the end of the turn.',
+  Raid:    'Add this card to your hand, or if you have the required energy, perform Raid with it.',
+  Special: "Retire 1 front line character on opponent's area.",
+  Final:   'If you have 0 life, place the top card of your deck into your life area.',
+};
+const COLOR_TRIGGER_DESC = {
+  Red:    "Retire 1 front line character with BP 2500 or less on opponent's area.",
+  Blue:   "Return 1 front line character with BP 3500 or less on opponent's area to their hand.",
+  Yellow: "Rest 1 front line character on opponent's area. It stays rested the next time it would switch to active.",
+  Purple: 'Play 1 purple character with 2 or less energy cost and 1 AP cost from your outside area to your front line as active.',
+  Green:  'Play 1 green character with 2 or less energy cost and 1 AP cost from your hand to your area as active.',
+};
+const TRIGGER_ICONS = {
+  Get:     'icons/ico_get_trigger.png',
+  Draw:    'icons/ico_draw_trigger.png',
+  Active:  'icons/ico_active_trigger.png',
+  Raid:    'icons/ico_raid_trigger.png',
+  Color:   'icons/ico_color_trigger.png',
+  Final:   'icons/ico_final_trigger.png',
+  Special: 'icons/ico_special_trigger.png',
+};
+const ICON_SRC = { ...TRIGGER_ICONS, ...COLOR_ICON_SRC };
+function triggerKey(card) {
+  return (card['Trigger'] || '').trim().replace(/^\[|\]$/g, '');
+}
+function triggerDesc(card) {
+  const key = triggerKey(card);
+  if (key === 'Color') return COLOR_TRIGGER_DESC[card['Color']] || '';
+  return TRIGGER_DESC[key] || '';
+}
+// Bottom edge of the effect box / SR stack, as a fraction of card height.
+// The trigger bar is 1 line tall, or 2 when its description doesn't fit on one line.
+function effectBottomFrac(card, twoLine) {
+  if (!card['Trigger'] || card['Trigger'] === '-') return 0.107270;
+  return twoLine ? 0.178784 : 0.143027;
+}
+// On-screen: start the trigger bar at 1 line; switch it (and the effect box above) to 2 lines if the description overflows.
+function fitTriggerBar(root) {
+  const bar = root && root.querySelector('.detail-img-trigger');
+  if (!bar) return;
+  const linked = [bar, root.querySelector('.detail-img-overlay.has-trigger'), root.querySelector('.sr-stack.has-trigger')].filter(Boolean);
+  const icon = bar.querySelector('img.trigger-icon');
+  if (icon && !icon.complete) { icon.addEventListener('load', () => fitTriggerBar(root), { once: true }); }
+  linked.forEach(el => el.classList.remove('trigger-2line'));
+  const d = bar.querySelector('.trigger-desc');
+  if (d && d.scrollWidth > d.clientWidth + 1) linked.forEach(el => el.classList.add('trigger-2line'));
+}
+let fitTriggerTimer = null;
+window.addEventListener('resize', () => {
+  clearTimeout(fitTriggerTimer);
+  fitTriggerTimer = setTimeout(() => fitTriggerBar(document.getElementById('detail-panel')), 100);
+});
+function triggerIconHtml(card) {
+  const key = triggerKey(card);
+  return TRIGGER_ICONS[key]
+    ? `<img class="trigger-chip-icon" src="${TRIGGER_ICONS[key]}" alt="${escHtml(key)}" title="${escHtml(key)}">`
+    : escHtml(card['Trigger']);
+}
+function triggerBarHtml(card) {
+  const key = triggerKey(card);
+  const desc = triggerDesc(card);
+  const head = TRIGGER_ICONS[key]
+    ? `<img class="trigger-icon" src="${TRIGGER_ICONS[key]}" alt="${escHtml(key)}">`
+    : colorizeTrigger(card['Trigger']);
+  return head + (desc ? `<span class="trigger-desc">${escHtml(desc)}</span>` : '');
+}
+
+// Generate Energy value → resource icon. B=1, B+=2, BB=3, BB+=4, BBB=5; a lone "+" = colorless1.
+const ENERGY_LETTER_COLOR = { R: 'red', B: 'blue', Y: 'yellow', G: 'green', P: 'purple' };
+function energyIconHtml(raw) {
+  const v = String(raw || '').trim();
+  let file = null;
+  if (v === '+') file = 'colorless1';
+  else {
+    const m = v.match(/^([RBYGP])\1*(\+?)$/);
+    if (m) {
+      const letters = v.replace('+', '').length;
+      file = ENERGY_LETTER_COLOR[m[1]] + (letters * 2 - 1 + (m[2] ? 1 : 0));
+    }
+  }
+  if (!file) return `⚡ ${escHtml(v)}`;
+  return `<img class="energy-icon" src="icons/ico_resource_energy_${file}.png" alt="${escHtml(v)}" title="${escHtml(v)}" onerror="this.replaceWith(document.createTextNode('⚡ ' + this.alt))">`;
+}
 
 // ── SELECT / DETAIL ──
 function selectCard(cardNumber) {
@@ -1073,13 +1209,14 @@ function renderDetail() {
   }
   const c = selectedCard;
   const extras = [];
-  if (c['Trigger'] && c['Trigger'] !== '-') extras.push(`<div class="detail-extra-chip"><span>Trigger</span>${escHtml(c['Trigger'])}</div>`);
-  if (c['Generate Energy'] && c['Generate Energy'] !== '-') extras.push(`<div class="detail-extra-chip"><span>Generate</span>⚡ ${escHtml(c['Generate Energy'])}</div>`);
+  if (c['Trigger'] && c['Trigger'] !== '-') extras.push(`<div class="detail-extra-chip"><span>Trigger</span>${triggerIconHtml(c)}</div>`);
+  if (c['Generate Energy'] && c['Generate Energy'] !== '-') extras.push(`<div class="detail-extra-chip"><span>Generate</span>${energyIconHtml(c['Generate Energy'])}</div>`);
   if (c['Attributes'] && c['Attributes'] !== '-') extras.push(`<div class="detail-extra-chip"><span>Attr</span>${escHtml(c['Attributes'])}</div>`);
 
   const qty = deckQty(c);
   const totalInDeck = deckTotal();
   const hasTrigger = c['Trigger'] && c['Trigger'] !== '-';
+  const trig2 = ''; // fitTriggerBar() adds trigger-2line after render if the description overflows
 
   panel.innerHTML = `
     <div class="detail-img-wrap${cardOverlayVisible ? '' : ' overlays-hidden'}">
@@ -1089,13 +1226,13 @@ function renderDetail() {
         : `<div class="card-img-placeholder" style="height:100%">🃏</div>`}
       <div class="detail-img-name${c['Attributes'] && c['Attributes'] !== '-' ? ' has-attr' : ''}">${escHtml(c['Card Name'])}${c['Attributes'] && c['Attributes'] !== '-' ? `<span class="name-attr">${escHtml(c['Attributes'])}</span>` : ''}</div>
       ${c['Rarity'] === 'SR'
-        ? `<div class="sr-stack${hasTrigger ? ' has-trigger' : ''}">
+        ? `<div class="sr-stack${hasTrigger ? ' has-trigger' : ''}${trig2}">
              <div class="detail-img-type">${escHtml(c['Type'])}</div>
              <div class="detail-img-overlay">${colorizeOverlayEffect(c['Effect'])}</div>
            </div>`
         : `<div class="detail-img-type">${escHtml(c['Type'])}</div>
-           <div class="detail-img-overlay${hasTrigger ? ' has-trigger' : ''}">${colorizeOverlayEffect(c['Effect'])}</div>`}
-      ${hasTrigger ? `<div class="detail-img-trigger">${colorizeTrigger(c['Trigger'])}</div>` : ''}
+           <div class="detail-img-overlay${hasTrigger ? ' has-trigger' : ''}${trig2}">${colorizeOverlayEffect(c['Effect'])}</div>`}
+      ${hasTrigger ? `<div class="detail-img-trigger${trig2}">${triggerBarHtml(c)}</div>` : ''}
     </div>
     <div class="detail-add-row">
       <div class="qty-control">
@@ -1120,6 +1257,7 @@ function renderDetail() {
     <div class="detail-effect">${colorizeEffect(c['Effect'])}</div>
     ${extras.length ? `<div class="detail-extra">${extras.join('')}</div>` : ''}
   `;
+  fitTriggerBar(panel);
 }
 
 // ── DECK LOGIC ──
@@ -1503,6 +1641,17 @@ function drawBlurredBackdrop(ctx, img, W, H, blurPx) {
 // Draws (or measures, when measure=true) a single colored keyword chip at baseline (x,y). Returns new x cursor.
 function drawChip(ctx, x, y, text, chipFontPx, cls, scale, measure) {
   const padX = 5 * scale, padY = 1 * scale;
+  if (cls.startsWith('icon:')) {
+    const icon = triggerIconImgs[cls.slice(5)];
+    if (icon) {
+      const chipH = chipFontPx + padY * 2 + 2 * scale;
+      const chipTop = y - chipFontPx * 0.95;
+      const ih = 12 * scale, iw = ih * icon.naturalWidth / icon.naturalHeight;
+      if (!measure) ctx.drawImage(icon, x, chipTop + (chipH - ih) / 2, iw, ih);
+      return x + iw + 4 * scale;
+    }
+    cls = 'kw-trigger';
+  }
   ctx.font = `700 ${chipFontPx}px ${OVERLAY_FONT}`;
   const textW = ctx.measureText(text).width;
   const chipW = textW + padX * 2;
@@ -1532,8 +1681,7 @@ function drawWrappedTokenLine(ctx, tokens, x0, baselineY, maxWidth, fontPx, chip
   for (const st of subtokens) {
     let stW;
     if (st.type === 'chip') {
-      ctx.font = `700 ${chipFontPx}px ${OVERLAY_FONT}`;
-      stW = ctx.measureText(st.text).width + 10 * scale;
+      stW = drawChip(ctx, 0, 0, st.text, chipFontPx, st.cls, scale, true) - 4 * scale;
     } else {
       ctx.font = `700 ${fontPx}px ${OVERLAY_FONT}`;
       stW = ctx.measureText(st.text).width;
@@ -1586,7 +1734,7 @@ function drawRaidLine(ctx, beforeText, restText, x0, baselineY, maxWidth, fontPx
   if (!measure) {
     const chipTop = baselineY - fontPx * 0.95;
     const chipH = fontPx * 1.3;
-    pathRoundRect(ctx, restX, chipTop, restW, chipH, 2 * scale);
+    pathRoundRect(ctx, restX, chipTop, restW, chipH, 0);
     ctx.fillStyle = 'rgb(31,22,17)';
     ctx.fill();
     let rx = restX + 3 * scale;
@@ -1649,7 +1797,7 @@ function drawNameBox(ctx, img, W, H, scale, card, hasAttr) {
   const boxH = bottomEdgeY - topEdgeY;
 
   ctx.save();
-  pathRoundRect(ctx, boxX, topEdgeY, boxW, boxH, 4 * scale);
+  pathRoundRect(ctx, boxX, topEdgeY, boxW, boxH, 0);
   ctx.clip();
   drawBlurredBackdrop(ctx, img, W, H, 20 * scale);
   ctx.fillStyle = 'rgba(0,0,0,0.20)';
@@ -1689,7 +1837,7 @@ function drawNameBox(ctx, img, W, H, scale, card, hasAttr) {
 function drawTypeBadge(ctx, W, H, scale, typeText) {
   const x = W * 0.058333, w = W * 0.213333, y = H * 0.564958, h = H * 0.025030;
   ctx.save();
-  pathRoundRect(ctx, x, y, w, h, 3 * scale);
+  pathRoundRect(ctx, x, y, w, h, 0);
   ctx.fillStyle = '#000'; ctx.fill();
   ctx.font = `700 ${10 * scale}px ${OVERLAY_FONT}`;
   ctx.fillStyle = '#fff';
@@ -1703,7 +1851,7 @@ function drawTypeBadgeAuto(ctx, scale, x, y, h, typeText) {
   ctx.font = `700 ${fontPx}px ${OVERLAY_FONT}`;
   const textW = ctx.measureText(typeText || '').width;
   const w = textW + padX * 2;
-  pathRoundRect(ctx, x, y, w, h, 3 * scale);
+  pathRoundRect(ctx, x, y, w, h, 0);
   ctx.fillStyle = '#000'; ctx.fill();
   ctx.fillStyle = '#fff';
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -1711,15 +1859,14 @@ function drawTypeBadgeAuto(ctx, scale, x, y, h, typeText) {
   return w;
 }
 
-function drawEffectOverlayBox(ctx, img, W, H, scale, effectText, hasTrigger) {
+function drawEffectOverlayBox(ctx, img, W, H, scale, effectText, bottomFrac) {
   const left = W * 0.058333, right = W * 0.058333;
   const topEdgeY = H * 0.589988;
-  const bottomFrac = hasTrigger ? 0.143027 : 0.107270;
   const bottomEdgeY = H * (1 - bottomFrac);
   const x = left, w = W - left - right, y = topEdgeY, h = bottomEdgeY - topEdgeY;
 
   ctx.save();
-  pathRoundRect(ctx, x, y, w, h, 4 * scale);
+  pathRoundRect(ctx, x, y, w, h, 0);
   ctx.clip();
   drawBlurredBackdrop(ctx, img, W, H, 6 * scale);
   ctx.fillStyle = 'rgba(0,0,0,0.45)';
@@ -1728,12 +1875,38 @@ function drawEffectOverlayBox(ctx, img, W, H, scale, effectText, hasTrigger) {
   ctx.restore();
 }
 
-function drawTriggerBar(ctx, W, H, scale, triggerText) {
+const triggerIconCache = {};
+const triggerIconImgs = {};
+async function preloadTriggerIcons() {
+  await Promise.all(Object.keys(ICON_SRC).map(async k => { triggerIconImgs[k] = await loadTriggerIcon(k); }));
+}
+function loadTriggerIcon(key) {
+  const src = ICON_SRC[key];
+  if (!src) return Promise.resolve(null);
+  if (!triggerIconCache[key]) triggerIconCache[key] = loadImageElement(src).catch(() => null);
+  return triggerIconCache[key];
+}
+
+// Export: true when the description doesn't fit on one line next to the icon.
+function triggerNeedsTwoLines(ctx, W, scale, card, icon) {
+  const desc = triggerDesc(card);
+  if (!desc) return false;
+  const w = W - 2 * W * 0.058333;
+  const iconW = icon ? 14 * scale * icon.naturalWidth / icon.naturalHeight + 4 * scale : 0;
+  ctx.save();
+  ctx.font = `600 ${9 * scale}px ${OVERLAY_FONT}`;
+  const fits = ctx.measureText(desc).width <= w - 12 * scale - iconW;
+  ctx.restore();
+  return !fits;
+}
+
+function drawTriggerBar(ctx, W, H, scale, card, icon, twoLine) {
+  const triggerText = icon ? '' : card['Trigger'];
   const left = W * 0.058333, right = W * 0.058333;
-  const y = H * 0.856973, h = H * 0.035757;
+  const y = H * (twoLine ? 0.821216 : 0.856973), h = H * (twoLine ? 0.071514 : 0.035757);
   const x = left, w = W - left - right;
   ctx.save();
-  pathRoundRect(ctx, x, y, w, h, 4 * scale);
+  pathRoundRect(ctx, x, y, w, h, 0);
   ctx.clip();
   const grad = ctx.createLinearGradient(0, y, 0, y + h);
   grad.addColorStop(0, 'rgb(184,180,195)');
@@ -1745,6 +1918,11 @@ function drawTriggerBar(ctx, W, H, scale, triggerText) {
   let tx = x + 6 * scale;
   const baselineY = y + h / 2 + fontPx * 0.35;
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  if (icon) {
+    const ih = 14 * scale, iw = ih * icon.naturalWidth / icon.naturalHeight;
+    ctx.drawImage(icon, tx, y + (h - ih) / 2, iw, ih);
+    tx += iw + 4 * scale;
+  }
   for (const t of tokens) {
     if (t.cls) {
       tx = drawChip(ctx, tx, baselineY, t.text, chipFontPx, t.cls, scale, false);
@@ -1755,13 +1933,35 @@ function drawTriggerBar(ctx, W, H, scale, triggerText) {
       tx += ctx.measureText(t.text).width;
     }
   }
+  const desc = triggerDesc(card);
+  if (desc) {
+    ctx.font = `600 ${chipFontPx}px ${OVERLAY_FONT}`;
+    const maxW = x + w - 6 * scale - tx;
+    const maxLines = twoLine ? 2 : 1;
+    const ellipsize = s => {
+      if (ctx.measureText(s).width <= maxW) return s;
+      while (s && ctx.measureText(s + '…').width > maxW) s = s.slice(0, -1);
+      return s.trimEnd() + '…';
+    };
+    let lines = maxLines > 1 ? wrapPlainText(ctx, desc, maxW) : [desc];
+    if (lines.length > maxLines) {
+      // Merge the overflow into the last line so ellipsize() cuts it with a single "…".
+      lines = [...lines.slice(0, maxLines - 1), lines.slice(maxLines - 1).join(' ')];
+    }
+    lines = lines.map(ellipsize);
+    const lineH = chipFontPx * 1.25;
+    const firstY = y + h / 2 - (lines.length - 1) * lineH / 2;
+    ctx.fillStyle = '#000';
+    ctx.textBaseline = 'middle';
+    lines.forEach((ln, i) => ctx.fillText(ln, tx, firstY + i * lineH));
+    ctx.textBaseline = 'alphabetic';
+  }
   ctx.restore();
 }
 
-function drawSrStack(ctx, img, W, H, scale, card, hasTrigger) {
+function drawSrStack(ctx, img, W, H, scale, card, bottomFrac) {
   const leftX = W * 0.058333, rightX = W * 0.058333;
   const boxW = W - leftX - rightX;
-  const bottomFrac = hasTrigger ? 0.143027 : 0.107270;
   const stackBottomY = H * (1 - bottomFrac);
   const typeH = H * 0.025030;
   const scratchCanvas = document.createElement('canvas');
@@ -1778,7 +1978,7 @@ function drawSrStack(ctx, img, W, H, scale, card, hasTrigger) {
 
   const effBoxY = stackTopY + typeH;
   ctx.save();
-  pathRoundRect(ctx, leftX, effBoxY, boxW, effBoxH, 4 * scale);
+  pathRoundRect(ctx, leftX, effBoxY, boxW, effBoxH, 0);
   ctx.clip();
   drawBlurredBackdrop(ctx, img, W, H, 6 * scale);
   ctx.fillStyle = 'rgba(0,0,0,0.45)';
@@ -1789,6 +1989,7 @@ function drawSrStack(ctx, img, W, H, scale, card, hasTrigger) {
 
 async function renderCardCanvas(card) {
   const img = await loadImageElement(card['Image']);
+  await preloadTriggerIcons();
   const W = img.naturalWidth, H = img.naturalHeight;
   const canvas = document.createElement('canvas');
   canvas.width = W; canvas.height = H;
@@ -1800,14 +2001,17 @@ async function renderCardCanvas(card) {
   const hasTrigger = card['Trigger'] && card['Trigger'] !== '-';
   const isSR = card['Rarity'] === 'SR';
 
+  const trigIcon = hasTrigger ? await loadTriggerIcon(triggerKey(card)) : null;
+  const twoLine = hasTrigger && triggerNeedsTwoLines(ctx, W, scale, card, trigIcon);
+
   drawNameBox(ctx, img, W, H, scale, card, hasAttr);
   if (isSR) {
-    drawSrStack(ctx, img, W, H, scale, card, hasTrigger);
+    drawSrStack(ctx, img, W, H, scale, card, effectBottomFrac(card, twoLine));
   } else {
     drawTypeBadge(ctx, W, H, scale, card['Type']);
-    drawEffectOverlayBox(ctx, img, W, H, scale, card['Effect'], hasTrigger);
+    drawEffectOverlayBox(ctx, img, W, H, scale, card['Effect'], effectBottomFrac(card, twoLine));
   }
-  if (hasTrigger) drawTriggerBar(ctx, W, H, scale, card['Trigger']);
+  if (hasTrigger) drawTriggerBar(ctx, W, H, scale, card, trigIcon, twoLine);
 
   return new Promise((resolve, reject) => {
     canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('toBlob failed (canvas likely tainted by a cross-origin image)')), 'image/png');

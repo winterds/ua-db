@@ -22,7 +22,7 @@ Eris,UA54BT/MST-1-009,SR,Blue,Character,"[Raid] Set <Eris> to Active; it can mov
 Kishirika Kishirisu,UA54BT/MST-1-010,U,Blue,Character,[On Play] Look at the top 3 cards of your Deck and place them on top of your Deck in any order.,3,1,3000,-,BB,[Draw],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA54BT_MST-1-010.png?v8
 Gilreyne,UA54BT/MST-1-011,U,Blue,Character,"[Activate: Main] [Front Line] [1/Turn] Choose 1 <Eris> on your area; this turn, BP +1000.",4,1,4000,-,B,-,https://www.unionarena-tcg.com/jp/images/cardlist/card/UA54BT_MST-1-011.png?v8
 Sylphiette,UA54BT/MST-1-012,C,Blue,Character,"[Attacking] Draw 1 card, then discard 1 card from your hand.",0,1,1000,-,B,[Draw],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA54BT_MST-1-012.png?v8
-Sylphiette,UA54BT/MST-1-013,U,Blue,Character,[On Leave] Draw 1 card.,1,1,2000,-,B,-,https://www.unionarena-tcg.com/jp/images/cardlist/card/UA54BT_MST-1-013.png?v8
+Sylphiette,UA54BT/MST-1-013,U,Blue,Character,[On Retire] Draw 1 card.,1,1,2000,-,B,-,https://www.unionarena-tcg.com/jp/images/cardlist/card/UA54BT_MST-1-013.png?v8
 Sylphiette,UA54BT/MST-1-014,SR,Blue,Character,"If there are no cards on your area, reduce the Energy Cost of this card in your hand by [Blue ×2].
 [Your Turn] If you have used an Event card this turn and <Rudeus> is in the same Line, this Character gains BP +1500.
 [On Play] Look at the top 2 cards of your Deck, place up to 1 in Outside Area, and place the rest on top of your Deck in any order.",2,1,1500+,-,B,[Draw],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA54BT_MST-1-014.png?v8
@@ -93,7 +93,7 @@ Paul,UA54BT/MST-1-048,R,Green,Character,"[On Play] You may retire 1 Field on you
 Rudeus,UA54BT/MST-1-049,SR,Green,Character,"[On Play] You may retire 1 Field on your area. If you do, set this Character to Active, then look at the top 4 cards of your Deck, reveal up to 1 [Character card or Field card] with no Trait and add it to your hand. Place the rest at the bottom of your Deck in any order.",4,1,4000,-,G,[Get],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA54BT_MST-1-049.png?v8
 Roxy,UA54BT/MST-1-050,C,Green,Character,-,0,1,1500,-,G,[Get],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA54BT_MST-1-050.png?v8
 Roxy,UA54BT/MST-1-051,C,Green,Character,"[On Play] Draw 1 card, then discard 1 card from your hand.",3,1,3000,-,GG,[Draw],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA54BT_MST-1-051.png?v8
-Roxy,UA54BT/MST-1-052,U,Green,Character,"[On Leave] If a Field is on your area, draw 1 card.",0,1,2000,-,G,-,https://www.unionarena-tcg.com/jp/images/cardlist/card/UA54BT_MST-1-052.png?v8
+Roxy,UA54BT/MST-1-052,U,Green,Character,"[On Retire] If a Field is on your area, draw 1 card.",0,1,2000,-,G,-,https://www.unionarena-tcg.com/jp/images/cardlist/card/UA54BT_MST-1-052.png?v8
 Roxy,UA54BT/MST-1-053,SR,Green,Character,"[Opponent's Turn] You may replace ""Character card"" written in the effect of your Green [Color] with ""Field card"".
 [On Play] Draw 1 card, then discard 1 card from your hand.
 [Activate: Main] [Front Line] [1/Turn] You may retire 1 Field on your area. If you do, draw 1 card.",1,1,2500,-,G,[Color],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA54BT_MST-1-053.png?v8
@@ -115,7 +115,7 @@ Nanahoshi,UA54BT/MST-1-062,SR,Green,Character,"[On Play] Choose one of the follo
 • Draw 1 card.",3,1,2000,Ranoa University of Magic,GG,[Color],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA54BT_MST-1-062.png?v8
 Norm,UA54BT/MST-1-063,C,Green,Character,"[On Play] If your Generate Energy is 7 or more, draw 1 card.",2,1,2000,Ranoa University of Magic,G,[Draw],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA54BT_MST-1-063.png?v8
 Badigadi,UA54BT/MST-1-064,C,Green,Character,"This Character enters play Active.
-[On Leave] You may add this card to your hand.",5,2,4000,Ranoa University of Magic,GG,[Active],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA54BT_MST-1-064.png?v8
+[On Retire] You may add this card to your hand.",5,2,4000,Ranoa University of Magic,GG,[Active],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA54BT_MST-1-064.png?v8
 Fitz,UA54BT/MST-1-065,C,Green,Character,"This card is also treated as <Sylphiette>.
 [On Play] Look at the top 2 cards of your Deck, place up to 1 [Trait: Ranoa University of Magic] in Outside Area. Place the rest on top of your Deck in any order.",0,1,1500,Ranoa University of Magic,G,[Active],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA54BT_MST-1-065.png?v8
 Fitz,UA54BT/MST-1-066,U,Green,Character,"This card is also treated as <Sylphiette>.
@@ -123,7 +123,7 @@ Fitz,UA54BT/MST-1-066,U,Green,Character,"This card is also treated as <Sylphiett
 Fitz,UA54BT/MST-1-067,R,Green,Character,"This card is also treated as <Sylphiette>.
 [Raid] Set <Sylphiette> to Active; it can move to Front Line.
 [On Play] Choose up to 1 [Trait: Ranoa University of Magic] on your area with original Generate Energy 1 or more and grant it ""This Character cannot be chosen by the opponent's effects."" until the start of your next turn.
-[On Leave] Play up to 1 of this Character's Raid source cards to your area Rested, or add it to your hand.",4,1,4000,Ranoa University of Magic,G,[Raid],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA54BT_MST-1-067.png?v8
+[On Retire] Play up to 1 of this Character's Raid source cards to your area Rested, or add it to your hand.",4,1,4000,Ranoa University of Magic,G,[Raid],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA54BT_MST-1-067.png?v8
 Fitz,UA54BT/MST-1-068,SR,Green,Character,"This card is also treated as <Sylphiette>.
 [Raid] Set <Sylphiette> to Active; it can move to Front Line.
 If your Generate Energy is 7 or more, this Character gains [Impact (1)].
@@ -137,12 +137,12 @@ Rudeus,UA54BT/MST-1-072,U,Green,Character,"If this Character is Active, this Cha
 Rudeus,UA54BT/MST-1-073,R,Green,Character,"This card cannot [be played or move] to the Energy Line, and does not become Active except by your own effect.
 [Activate: Main] Can only be activated if your Generate Energy is 7 or more. Set this Character to Active. Draw 1 card. Choose up to 1 Character on your area; this turn, BP +2000. This Character gains ""At the end of your Attack Phase, set this Character to Active."" this turn. <Rudeus>'s this effect can only be activated once per turn.",4,1,4000+,Ranoa University of Magic,GGG,[Get],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA54BT_MST-1-073.png?v8
 Labyrinth of Transition,UA54BT/MST-1-074,U,Green,Field,"[On Play] You may retire 1 Character on your area. If you do, draw 2 cards.
-[On Leave] Choose one of the following:
+[On Retire] Choose one of the following:
 • You may discard 1 card from your hand. If you do, play up to 1 Green <Roxy> with Energy Cost 1 or less from your Outside Area to your area Rested.
 • Add up to 1 <Labyrinth Guardian Manatite Hydra> from your Outside Area to your hand.",2,1,-,-,G,[Get],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA54BT_MST-1-074.png?v8
 Labyrinth City Rapan,UA54BT/MST-1-075,C,Green,Field,"[On Play] Draw 1 card, then discard 1 card from your hand.
-[On Leave] Draw 1 card.",0,1,-,-,G,[Get],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA54BT_MST-1-075.png?v8
-Labyrinth Guardian Manatite Hydra,UA54BT/MST-1-076,U,Green,Field,"[On Leave] Play up to 1 Green Character card with no Trait with Energy Cost '1' or less and AP Cost 1 from your Outside Area to your area Rested, or Raid it. For each other Field card in your Outside Area, increase the Energy Cost range of the Character played by this effect by +1.",3,1,-,-,GG,[Special],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA54BT_MST-1-076.png?v8
+[On Retire] Draw 1 card.",0,1,-,-,G,[Get],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA54BT_MST-1-075.png?v8
+Labyrinth Guardian Manatite Hydra,UA54BT/MST-1-076,U,Green,Field,"[On Retire] Play up to 1 Green Character card with no Trait with Energy Cost '1' or less and AP Cost 1 from your Outside Area to your area Rested, or Raid it. For each other Field card in your Outside Area, increase the Energy Cost range of the Character played by this effect by +1.",3,1,-,-,GG,[Special],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA54BT_MST-1-076.png?v8
 Thank You for Everything,UA54BT/MST-1-077,U,Green,Event,Choose up to 2 of your AP cards and set them to Active.,3,1,-,-,-,[Final],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA54BT_MST-1-077.png?v8
 Guardian Mage Fitz,UA54BT/MST-1-078,U,Green,Event,"Choose 1 Character in the opponent's Front Line with 'BP 3000 or less' and retire it. If <Sylphiette> is on your area, replace it with 'BP 5000 or less'.",4,1,-,-,-,[Special],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA54BT_MST-1-078.png?v8
 Operation: Rescue Zenith,UA54BT/MST-1-079,U,Green,Event,Choose up to 2 of your AP cards and set them to Active.,3,1,-,-,-,[Final],https://www.unionarena-tcg.com/jp/images/cardlist/card/UA54BT_MST-1-079.png?v8
