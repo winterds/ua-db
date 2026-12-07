@@ -1051,8 +1051,8 @@ const HEXA_ICON_NUMS = {
 };
 const COLOR_ICON_SRC = {};
 for (const [c, names] of Object.entries(COLOR_ICON_NAMES)) {
-  COLOR_ICON_SRC[`circle_${c}`] = `icons/ico_circle_${c}.png`;
-  for (const n of HEXA_ICON_NUMS[c]) COLOR_ICON_SRC[`hexa_${c}${n}`] = `icons/ico_hexa_${c}${n}.png`;
+  COLOR_ICON_SRC[`circle_${c}`] = `icons/cost/ico_circle_${c}.png`;
+  for (const n of HEXA_ICON_NUMS[c]) COLOR_ICON_SRC[`hexa_${c}${n}`] = `icons/cost/ico_hexa_${c}${n}.png`;
   for (const name of names) {
     KW_STYLES.push({ re: new RegExp(`\\[${name} ?[x×]1\\]`, 'g'), cls: `icon:circle_${c}` });
     for (const n of HEXA_ICON_NUMS[c]) {
@@ -1122,13 +1122,13 @@ const COLOR_TRIGGER_DESC = {
   Green:  'Play 1 green character with 2 or less energy cost and 1 AP cost from your hand to your area as active.',
 };
 const TRIGGER_ICONS = {
-  Get:     'icons/ico_get_trigger.png',
-  Draw:    'icons/ico_draw_trigger.png',
-  Active:  'icons/ico_active_trigger.png',
-  Raid:    'icons/ico_raid_trigger.png',
-  Color:   'icons/ico_color_trigger.png',
-  Final:   'icons/ico_final_trigger.png',
-  Special: 'icons/ico_special_trigger.png',
+  Get:     'icons/trigger/ico_get_trigger.png',
+  Draw:    'icons/trigger/ico_draw_trigger.png',
+  Active:  'icons/trigger/ico_active_trigger.png',
+  Raid:    'icons/trigger/ico_raid_trigger.png',
+  Color:   'icons/trigger/ico_color_trigger.png',
+  Final:   'icons/trigger/ico_final_trigger.png',
+  Special: 'icons/trigger/ico_special_trigger.png',
 };
 const ICON_SRC = { ...TRIGGER_ICONS, ...COLOR_ICON_SRC };
 function triggerKey(card) {
@@ -1190,7 +1190,7 @@ function energyIconHtml(raw) {
     }
   }
   if (!file) return `⚡ ${escHtml(v)}`;
-  return `<img class="energy-icon" src="icons/ico_resource_energy_${file}.png" alt="${escHtml(v)}" title="${escHtml(v)}" onerror="this.replaceWith(document.createTextNode('⚡ ' + this.alt))">`;
+  return `<img class="energy-icon" src="icons/energy/ico_resource_energy_${file}.png" alt="${escHtml(v)}" title="${escHtml(v)}" onerror="this.replaceWith(document.createTextNode('⚡ ' + this.alt))">`;
 }
 
 // ── SELECT / DETAIL ──
