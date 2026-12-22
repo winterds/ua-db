@@ -12,6 +12,14 @@
       }
     },
     {
+      "id": "UA60BT_ICG-1",
+      "name": "UA60BT: Ichigo 100%",
+      "files": {
+        "en": "sets/ICG/ICG-1_EN.csv",
+        "th": "sets/ICG/ICG-1_TH.csv"
+      }
+    },
+    {
       "id": "UA59BT_UPD-1",
       "name": "UA59BT: Umamusume: Pretty Derby",
       "files": {

@@ -1,23 +1,41 @@
-// usage: node build-jba.mjs <cards.json> <ua-db/sets/JBA dir> [en translations dir, e.g. jba-en]
-// Builds JBA-1_TH.csv from the afterbrowser sheet rows, and JBA-1_EN.csv from en*.mjs files.
+// usage: node build-preview.mjs <cards.json> <ua-db dir> <set dir, e.g. preview/JBA>
+// Builds sets/<SERIES>/<SERIES>-<N>_TH.csv from the afterbrowser sheet rows (see sheet-to-json.mjs)
+// and <SERIES>-<N>_EN.csv from the set dir's en*.mjs translation files.
+//
+// The set dir holds:
+//   fixes.mjs  (optional) export default { TYPE_FIX, COST_FIX, RARITY_FIX, RAID_HEAD_FIX, ROW_FIX }
+//              ROW_FIX: { "<card number>": { <sheet column>: value, ... } } merged over a sheet row,
+//              for data the sheet lacks or gets wrong, checked against the card photo.
+//   en*.mjs    export default { "001": [name, effect, attributes], ... } keyed by the last 3 digits.
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
-const [, , jsonPath, outDir, enDir] = process.argv;
+const [, , jsonPath, dbDir, setDir] = process.argv;
+if (!jsonPath || !dbDir || !setDir) {
+  console.error("usage: node build-preview.mjs <cards.json> <ua-db dir> <set dir>");
+  process.exit(1);
+}
+const load = async f => (await import(pathToFileURL(path.resolve(f)).href + "?t=" + Date.now())).default;
+const fixesFile = path.join(setDir, "fixes.mjs");
+const FIX = fs.existsSync(fixesFile) ? await load(fixesFile) : {};
+const { TYPE_FIX = {}, COST_FIX = {}, RARITY_FIX = {}, RAID_HEAD_FIX = {}, ROW_FIX = {} } = FIX;
+
+const num = code => Number(code.split("-").pop());
 const rows = JSON.parse(fs.readFileSync(jsonPath, "utf8"))
+  .map(c => ({ ...c, ...(ROW_FIX[c.code] || {}) }))
   .filter(c => c.name && c.name.trim() !== "-")
   .sort((a, b) => num(a.code) - num(b.code));
-function num(code) { return Number(code.split("-").pop()); }
+if (!rows.length) throw new Error("no named cards in " + jsonPath);
+const volume = rows[0].code.split("/")[1].replace(/-\d+$/, ""); // "JBA-1"
+const series = volume.split("-")[0];                              // "JBA"
+const outDir = path.join(dbDir, "sets", series);
+fs.mkdirSync(outDir, { recursive: true });
 
 const COLOR = { "ม่วง": "Purple", "แดง": "Red", "เขียว": "Green", "ฟ้า": "Blue", "เหลือง": "Yellow" };
 const LETTER = { purple: "P", red: "R", green: "G", blue: "B", yellow: "Y" };
 const TYPE_TH = { "ตัวละคร": "คาแรคเตอร์", "ฟีลด์": "ฟิลด์", "อีเวนต์": "อีเวนต์" };
 const TYPE_EN = { "ตัวละคร": "Character", "ฟีลด์": "Field", "อีเวนต์": "Event" };
-const TYPE_FIX = { "UA62BT/JBA-1-025": "ตัวละคร" }; // blank in sheet; has BP/energy gen → Character
-const COST_FIX = { "UA62BT/JBA-1-005": "2" }; // sheet says 0; card photo shows 2
-const RAID_HEAD_FIX = { "<DIO>": "<DIO>/<ดิโอ แบรนโด>/<โจนาธาน โจสตาร์>" }; // 026 photo lists 3 Raid targets
-const RARITY_FIX = { "UA62BT/JBA-1-093": "U" }; // sheet says R; card photo shows U (matches set totals)
 const TRIGGER = { DRAW: "[Draw]", GET: "[Get]", ACTIVE: "[Active]", FINAL: "[Final]", COLOR: "[Color]", SPECIAL: "[Special]", RAID: "[Raid]" };
 const EMOJI = { "🟣": "ม่วง", "🟢": "เขียว", "🔴": "แดง", "🔵": "น้ำเงิน", "🟡": "เหลือง" };
 
@@ -44,6 +62,7 @@ const KEYWORDS = [
   [/\(Activate Main\)/g, "[สั่งใช้: เมน]"],
   [/\(เมื่อออกไปยัง Outside Area\)/g, "[เมื่อโดนรีไทร์]"],
   [/\(ในเทิร์นของเรา\)/g, "[เทิร์นของคุณ]"],
+  [/\(ในเทิร์นของฝ่ายตรงข้าม\)/g, "[เทิร์นของฝ่ายตรงข้าม]"],
   [/\(เมื่อโจมตี\)/g, "[เมื่อโจมตี]"],
   [/\(เมื่อบล็อก\)/g, "[เมื่อบล็อก]"],
   [/\[1\/Turn\]/g, "[1/เทิร์น]"],
@@ -62,17 +81,20 @@ function thEffect(text) {
   t = t.replace(/(\d)\s*ลงไป/g, "$1 หรือน้อยกว่า");
   t = t.replace(/ก้นกองการ์ด/g, "ใต้กองการ์ด").replace(/ไพ่/g, "การ์ด").replace(/รีไทล์/g, "รีไทร์");
   t = t.replace(/\][ \t]*\[/g, "] [").replace(/\)[ \t]*\[/g, ") [").replace(/\](?=[\u0E00-\u0E7F])/g, "] ");
+  t = t.replace(/>(?=[\u0E00-\u0E7F])/g, "> ").replace(/([\u0E00-\u0E7F])</g, "$1 <"); // space around <Name>
   t = t.replace(/([\u0E00-\u0E7F])([A-Za-z0-9])/g, "$1 $2").replace(/([A-Za-z0-9])([\u0E00-\u0E7F])/g, "$1 $2");
   // Drop keyword reminder text, e.g. "[Impact Cancel] (คาแรคเตอร์ที่ต่อสู้กับ...)"; real rules parentheticals stay.
-  t = t.replace(/[ \t]*\((?:คาแรคเตอร์ที่ต่อสู้กับ|เมื่อคาแรคเตอร์นี้ทำการโจมตีแล้วชนะ|เมื่อคาแรคเตอร์นี้สร้างความเสียหาย|ใน Movement Phase|ในครั้งแรกที่คาแรคเตอร์นี้ทำการบล็อก)[^)]*\)/g, "");
-  return t.split("\n").map(l => l.replace(/[ \t]+/g, " ").trim()).join("\n");
+  t = t.replace(/[ \t]*\((?:คาแรคเตอร์ที่ต่อสู้กับ|เมื่อคาแรคเตอร์นี้ทำการโจมตีแล้วชนะ|เมื่อคาแรคเตอร์นี้สร้างความเสียหาย|ใน Movement Phase|ในครั้งแรกที่คาแรคเตอร์นี้ทำการบล็อก|ในครั้งแรกที่คาแรคเตอร์นี้ทำการโจมตี)[^)]*\)/g, "");
+  // "- " list lines use the "•" bullet of the other TH files
+  return t.split("\n").map(l => l.replace(/[ \t]+/g, " ").trim().replace(/^-\s+/, "• ")).join("\n");
 }
 function withRaid(ability, abilityR, conv) {
   const parts = [];
   if (!isBlank(ability)) parts.push(conv(ability));
   if (!isBlank(abilityR)) {
-    const [head, ...rest] = clean(abilityR).split("<br>");
-    parts.push(`[Raid] ${RAID_HEAD_FIX[head.trim()] || head.trim()}\n` + conv(rest.join("<br>")));
+    const [rawHead, ...rest] = clean(abilityR).split("<br>");
+    const head = rawHead.trim().replace(/^Raid\s+/i, ""); // some rows write "Raid <Name>"
+    parts.push(`[Raid] ${RAID_HEAD_FIX[head] || head}\n` + conv(rest.join("<br>")));
   }
   return parts.length ? parts.join("\n") : "-";
 }
@@ -89,9 +111,18 @@ function base(c) {
     cost: COST_FIX[c.code] || energyCost(c["energy-req"]), ap: clean(c["ap-cost"]) || "-",
     power: type === "ตัวละคร" ? clean(c.BP) || "-" : "-",
     gen: genEnergy(c["energy-gen"]), trigger: TRIGGER[clean(c.trigger)] || "-",
-    image: `sets/JBA/images/${c.code.split("/")[0]}/${id}.png`,
+    image: `sets/${series}/images/${c.code.split("/")[0]}/${id}.png`,
   };
 }
+
+// Rows the CSV cannot represent are reported, not written with gaps
+const problems = [];
+for (const c of rows) {
+  const b = base(c);
+  const miss = [["rarity", b.rarity], ["color", b.color], ["type", TYPE_TH[b.type]]].filter(([, v]) => !v).map(([k]) => k);
+  if (miss.length) problems.push(`${c.code}: missing ${miss.join(", ")}`);
+}
+if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
 
 const th = rows.map(c => {
   const b = base(c);
@@ -99,21 +130,21 @@ const th = rows.map(c => {
   return [clean(c.name), b.number, b.rarity, b.color, TYPE_TH[b.type], withRaid(c.ability, c["ability-r"], thEffect),
     b.cost, b.ap, b.power, attr, b.gen, b.trigger, b.image];
 });
-write("JBA-1_TH.csv", th);
-console.log("TH rows", th.length);
+write(`${volume}_TH.csv`, th);
+console.log(`${volume} TH rows`, th.length);
 
-if (enDir) {
-  const en = {};
-  for (const f of fs.readdirSync(enDir).filter(f => /^en\d+\.mjs$/.test(f)).sort())
-    Object.assign(en, (await import(pathToFileURL(path.join(enDir, f)).href + "?t=" + Date.now())).default);
+const en = {};
+for (const f of fs.readdirSync(setDir).filter(f => /^en\d+\.mjs$/.test(f)).sort())
+  Object.assign(en, await load(path.join(setDir, f)));
+if (Object.keys(en).length) {
   const out = [], missing = [];
   for (const c of rows) {
-    const key = c.code.split("/")[1].replace("JBA-1-", "");
+    const key = c.code.split("-").pop();
     const t = en[key];
     if (!t) { missing.push(key); continue; }
     const b = base(c);
     out.push([t[0], b.number, b.rarity, b.color, TYPE_EN[b.type], t[1], b.cost, b.ap, b.power, t[2], b.gen, b.trigger, b.image]);
   }
-  write("JBA-1_EN.csv", out);
-  console.log("EN rows", out.length, "missing", missing.join(" ") || "none");
+  write(`${volume}_EN.csv`, out);
+  console.log(`${volume} EN rows`, out.length, "missing", missing.join(" ") || "none");
 }

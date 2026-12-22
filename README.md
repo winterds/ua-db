@@ -65,13 +65,22 @@ The deck panel's **TTS** button asks for a deck name and a profile card, then do
 
 ## Importing a preview set (tools/)
 
-For sets collected on afterbrowser.pages.dev/ua-preview (Thai text, photos of real cards):
+For sets collected on afterbrowser.pages.dev/ua-preview (Thai text, photos of real cards).
+`<SERIES>` is the 3-letter code (JBA, ICG…); `<work>` is any scratch folder.
 
 ```
 cd tools && npm install
-node preview/sheet-to-json.mjs JBA <work>/jba.json
-node preview/fetch-images.mjs <work>/jba.json .. <work>/cache
-node preview/build-jba.mjs <work>/jba.json ../sets/JBA preview/jba-en
+node preview/sheet-to-json.mjs <SERIES> <work>/cards.json
+node preview/fetch-images.mjs <work>/cards.json .. <work>/cache
+node preview/build-preview.mjs <work>/cards.json .. preview/<SERIES>
 ```
 
-`build-jba.mjs` holds the JBA-specific fixes (data errors in the sheet, checked against card photos) and the Thai keyword clean-up. `preview/jba-en/` holds the English translations.
+Then add the set to manifest.json.
+
+Each `preview/<SERIES>/` folder holds that set's data:
+- `fixes.mjs`: corrections and missing data for the sheet, each checked against the card photo
+  (`ROW_FIX` overrides sheet columns per card number, for example cards the sheet lists by name only).
+- `en*.mjs`: the English translations, keyed by the last 3 digits of the card number.
+
+Cards with no name in the sheet (not revealed yet) are skipped. Re-running the steps after the
+sheet adds cards rebuilds the CSVs; write English text for the new cards first.
