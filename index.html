@@ -1347,6 +1347,7 @@ const KW_STYLES = [
   { re: /\[Outside Area\]/g,    cls: 'kw-action' },
   { re: /\[Remove Area\]/g,     cls: 'kw-action' },
   { re: /\[Discard 1\]/g,       cls: 'kw-action' },
+  { re: /\[Pay 1 AP\]/g,        cls: 'kw-action' },
   { re: /\[Discard 2\]/g,       cls: 'kw-action' },
   { re: /\[Rest this card\]/g,   cls: 'kw-action' },
   { re: /\[Retire this card\]/g, cls: 'kw-action' },
@@ -1357,7 +1358,6 @@ const KW_STYLES = [
   { re: /\[Impact \(1\)\]/g,    cls: 'kw-mechanic' },
   { re: /\[Impact\]/g,          cls: 'kw-mechanic' },
   { re: /\[Damage \(2\)\]/g,    cls: 'kw-mechanic' },
-  { re: /\[Active\]/g,          cls: 'kw-mechanic' },
   { re: /\[Snipe\]/g,           cls: 'kw-mechanic' },
   { re: /\[Step\]/g,            cls: 'kw-mechanic' },
   { re: /\[Final\]/g,           cls: 'icon:Final' },
@@ -1365,8 +1365,10 @@ const KW_STYLES = [
   { re: /\[Raid\]/g,            cls: 'kw-raid' },
   { re: /\[Color Trigger\]/g,   cls: 'icon:Color' },
   { re: /\[Color\]/g,           cls: 'icon:Color' },
-  { re: /\[Draw\]/g,            cls: 'kw-trigger' },
-  { re: /\[Get\]/g,             cls: 'kw-trigger' },
+  // trigger names inside effect text (e.g. JBA-1-092 "a [Get], [Active] or [Final] trigger") show as their icons
+  { re: /\[Draw\]/g,            cls: 'icon:Draw' },
+  { re: /\[Get\]/g,             cls: 'icon:Get' },
+  { re: /\[Active\]/g,          cls: 'icon:Active' },
   // TH equivalents
   { re: /\[สั่งใช้: เมน\]/g,    cls: 'kw-timing' },
   { re: /\[เมื่อเข้าสู่สนาม\]/g, cls: 'kw-timing' },
@@ -1377,6 +1379,7 @@ const KW_STYLES = [
   { re: /\[เรสการ์ดใบนี้\]/g,      cls: 'kw-action' },
   { re: /\[รีไทร์การ์ดใบนี้\]/g,  cls: 'kw-action' },
   { re: /\[ทิ้งการ์ด 1 ใบ\]/g,   cls: 'kw-action' },
+  { re: /\[จ่าย (1 AP|AP 1)\]/g, cls: 'kw-action' },
 ];
 // Color cost markers → icons. [Blue] → circle, [Blue x3] / [Blue ×3] → hexa with number.
 // No hexa exists for 1, so x1 uses the circle. Counts without an icon file stay as text.
