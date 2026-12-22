@@ -53,6 +53,8 @@ A CSV that is not in the manifest (for example `sets/IMC/IMC-1_JP.csv`) is kept 
 
 - UTF-8 with BOM. Multi-line effects are quoted.
 - `Image` is the base art: a path in this repo (`sets/JBA/images/UA62BT/UA62BT_JBA-1-001.png`) or a full URL.
+  Keep the art in this repo rather than linking unionarena-tcg.com: that site sends
+  `Cross-Origin-Resource-Policy: same-site`, so browsers will not show its pictures on another site.
 - `Alt Images` lists parallel art, separated by `|`:
   `sets/IMC/images/UA55BT/UA55BT_IMC-1-006_p1.png|sets/IMC/images/UA55BT/UA55BT_IMC-1-006_p2.png`.
   The card detail view then shows Base / P1 / P2 buttons. Leave it empty, or leave the column out, when a card has none.
