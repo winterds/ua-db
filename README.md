@@ -31,6 +31,12 @@ Each set lists its CSVs. Keep `id` unchanged once published: saved decks are sto
   "files": { "en": "sets/JBA/JBA-1_EN.csv", "th": "sets/JBA/JBA-1_TH.csv" } }
 ```
 
+Optional `copyLimits` lists cards allowed more than 4 copies in a deck:
+
+```json
+"copyLimits": { "UA62BT/JBA-1-005": 10 }
+```
+
 A CSV that is not in the manifest (for example `sets/IMC/IMC-1_JP.csv`) is kept but not shown.
 
 ## CSV columns
@@ -43,6 +49,19 @@ A CSV that is not in the manifest (for example `sets/IMC/IMC-1_JP.csv`) is kept 
   `sets/IMC/images/UA55BT/UA55BT_IMC-1-006_p1.png|sets/IMC/images/UA55BT/UA55BT_IMC-1-006_p2.png`.
   The card detail view then shows Base / P1 / P2 buttons. Leave it empty, or leave the column out, when a card has none.
 - The same card number can appear once per product (for example `UA59BT/UPD-1-078` and `UA59ST/UPD-1-078`), each with its own picture.
+
+## Tabletop Simulator export
+
+The deck panel's **TTS** button asks for a deck name and a profile card, then downloads a ZIP with
+`<name>.json` and `<name>.png` (256×256 thumbnail). Unzip both into
+`Documents/My Games/Tabletop Simulator/Saves/Saved Objects`.
+
+- Card faces are public URLs on `https://winterds.github.io/ua-db/` (TTS downloads them), so the
+  pictures must be pushed before the deck is used.
+- Each card uses its translated picture (`translated/<lang>/`) when one exists, otherwise the art
+  chosen for it (Original / P1 / P2… in the card detail view).
+- Card name and effect text (current language) go into each TTS card's name and description.
+- The card back is a fixed Steam image (`TTS_BACK_URL` in index.html).
 
 ## Importing a preview set (tools/)
 

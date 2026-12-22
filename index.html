@@ -394,6 +394,16 @@
   .empty { text-align: center; padding: 60px 20px; color: var(--text-muted); }
 
   /* TOAST */
+  .tts-modal { position: fixed; inset: 0; z-index: 250; background: rgba(0,0,0,.65); display: none; align-items: center; justify-content: center; padding: 16px; }
+  .tts-modal.open { display: flex; }
+  .tts-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px; width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 12px; }
+  .tts-box h3 { margin: 0; font-size: 16px; }
+  .tts-field { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--text-muted); }
+  .tts-field input, .tts-field select { background: var(--surface2); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 8px; font: inherit; font-size: 14px; }
+  .tts-preview { width: 128px; height: 128px; object-fit: contain; align-self: center; }
+  .tts-note { font-size: 11px; color: var(--text-muted); text-align: center; line-height: 1.5; }
+  .tts-box .deck-actions { margin-top: 0; }
+  .tts-go { border-color: var(--accent); color: var(--accent); }
   .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px); z-index: 300; background: var(--surface); border: 1px solid var(--accent); border-radius: 8px; padding: 10px 18px; font-size: 13px; opacity: 0; transition: all .3s; pointer-events: none; white-space: nowrap; }
   .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
@@ -646,6 +656,7 @@
     </div>
     <div class="deck-actions">
       <button class="deck-clear-btn" onclick="exportDeck()">Export</button>
+      <button class="deck-clear-btn" onclick="openTtsDialog()">TTS</button>
       <button class="deck-clear-btn" onclick="clearDeck()">Clear Deck</button>
     </div>
   </aside>
@@ -653,6 +664,25 @@
 </div>
 
 <div class="toast" id="toast"></div>
+
+<!-- Tabletop Simulator export dialog -->
+<div class="tts-modal" id="tts-modal" onclick="if (event.target === this) closeTtsDialog()">
+  <div class="tts-box">
+    <h3>Export to Tabletop Simulator</h3>
+    <label class="tts-field">Deck name
+      <input id="tts-name" type="text" maxlength="60" autocomplete="off">
+    </label>
+    <label class="tts-field">Profile image (Saved Object thumbnail)
+      <select id="tts-profile" onchange="updateTtsPreview()"></select>
+    </label>
+    <img id="tts-preview" class="tts-preview" alt="">
+    <div class="tts-note">Unzip both files into<br><b>Documents/My Games/Tabletop Simulator/Saves/Saved Objects</b></div>
+    <div class="deck-actions">
+      <button class="deck-clear-btn" onclick="closeTtsDialog()">Cancel</button>
+      <button class="deck-clear-btn tts-go" id="tts-go" onclick="exportTts()">Download ZIP</button>
+    </div>
+  </div>
+</div>
 
 <nav class="mobile-nav" id="mobile-nav">
   <button id="nav-list" onclick="mobileTab('list')"><span class="nav-icon">🃏</span>Cards</button>
@@ -689,16 +719,31 @@ function cardArts(c) {
 }
 function setDetailArt(i) {
   if (!selectedCard) return;
-  detailArt = { num: selectedCard['Card Number'], idx: i };
+  const num = selectedCard['Card Number'];
+  detailArt = { num, idx: i };
+  // One art per card in the deck: picking an art for a card that is in the deck applies to all its copies
+  if (deck[num]) { deck[num].art = i; saveDeckToStorage(); renderDeck(); }
   renderDetail();
 }
-let deck = {};                // { cardNumber: { count, card } }
+// The art a deck entry uses (falls back to the base image if the chosen art no longer exists)
+function entryArt(entry) {
+  return cardArts(entry.card)[entry.art || 0] || entry.card['Image'] || '';
+}
+let deck = {};                // { cardNumber: { count, card, art } } — art: 0 = original, 1+ = Alt Images
 let currentSetId = null;
 
 const TYPE_NORMALIZE = { 'キャラクター': 'Character', 'フィールド': 'Field', 'イベント': 'Event', 'ตัวละคร': 'Character', 'สนาม': 'Field', 'อีเวนต์': 'Event' };
 const TYPE_ORDER = ['Character', 'Field', 'Event'];
 const DECK_MAX_COPIES = 4;
 const DECK_MAX_TOTAL = 50;
+
+// Copies allowed per card: 4, unless the set's manifest entry lists an exception in "copyLimits"
+// (e.g. Stone Mask: { "UA62BT/JBA-1-005": 10 })
+function maxCopies(c) {
+  const set = manifest && manifest.sets.find(s => s.id === currentSetId);
+  const limit = set && set.copyLimits && set.copyLimits[c['Card Number']];
+  return Number(limit) > 0 ? Number(limit) : DECK_MAX_COPIES;
+}
 
 // ── BOOT ──
 async function boot() {
@@ -755,7 +800,8 @@ function deckStorageKey() {
 function saveDeckToStorage() {
   if (!currentSetId) return;
   const plain = {};
-  Object.entries(deck).forEach(([num, e]) => { plain[num] = e.count; });
+  // count only for the original art (same format as before), { n, art } when a parallel art is chosen
+  Object.entries(deck).forEach(([num, e]) => { plain[num] = e.art ? { n: e.count, art: e.art } : e.count; });
   try { localStorage.setItem(deckStorageKey(), JSON.stringify(plain)); } catch (e) {}
 }
 function loadDeckFromStorage() {
@@ -767,9 +813,11 @@ function loadDeckFromStorage() {
     const plain = JSON.parse(raw);
     // allData may have jp/en/th — find card data from whichever lang is loaded
     const allCards = [...(allData.en||[]), ...(allData.jp||[]), ...(allData.th||[])];
-    Object.entries(plain).forEach(([num, count]) => {
+    Object.entries(plain).forEach(([num, v]) => {
+      const count = typeof v === 'number' ? v : Number(v && v.n) || 0;
+      const art = typeof v === 'number' ? 0 : Number(v && v.art) || 0;
       const card = allCards.find(c => c['Card Number'] === num);
-      if (card && count > 0) deck[num] = { count, card };
+      if (card && count > 0) deck[num] = { count, card, art };
     });
   } catch (e) {}
 }
@@ -803,6 +851,8 @@ function loadLang() {
     selectedCard = match || null;
     renderDetail();
   }
+  // point deck entries at the new language's cards so the deck list shows translated names
+  Object.entries(deck).forEach(([num, e]) => { const m = cards.find(c => c['Card Number'] === num); if (m) e.card = m; });
   renderDeck(); // refresh deck names in new language
 }
 
@@ -962,7 +1012,7 @@ function gridCard(c) {
       <div class="mini-stepper" onclick="event.stopPropagation()">
         <button class="mini-stepper-btn" onclick="quickRemove('${num}')" ${qty<=0?'disabled':''}>−</button>
         <div class="mini-stepper-val">${qty}</div>
-        <button class="mini-stepper-btn" onclick="quickAdd('${num}')" ${(qty>=DECK_MAX_COPIES || total>=DECK_MAX_TOTAL)?'disabled':''}>+</button>
+        <button class="mini-stepper-btn" onclick="quickAdd('${num}')" ${(qty>=maxCopies(c) || total>=DECK_MAX_TOTAL)?'disabled':''}>+</button>
       </div>
     </div>
   </div>`;
@@ -986,7 +1036,7 @@ function listCard(c) {
     <div class="mini-stepper" onclick="event.stopPropagation()">
       <button class="mini-stepper-btn" onclick="quickRemove('${num}')" ${qty<=0?'disabled':''}>−</button>
       <div class="mini-stepper-val">${qty}</div>
-      <button class="mini-stepper-btn" onclick="quickAdd('${num}')" ${(qty>=DECK_MAX_COPIES || total>=DECK_MAX_TOTAL)?'disabled':''}>+</button>
+      <button class="mini-stepper-btn" onclick="quickAdd('${num}')" ${(qty>=maxCopies(c) || total>=DECK_MAX_TOTAL)?'disabled':''}>+</button>
     </div>
   </div>`;
 }
@@ -1246,11 +1296,13 @@ function renderDetail() {
   const hasTrigger = c['Trigger'] && c['Trigger'] !== '-';
   const trig2 = ''; // fitTriggerBar() adds trigger-2line after render if the description overflows
   const arts = cardArts(c);
-  if (detailArt.num !== c['Card Number'] || detailArt.idx >= arts.length) detailArt = { num: c['Card Number'], idx: 0 };
+  // opening a card shows the art its deck entry uses (original if it is not in the deck)
+  if (detailArt.num !== c['Card Number']) detailArt = { num: c['Card Number'], idx: deck[c['Card Number']]?.art || 0 };
+  if (detailArt.idx >= arts.length) detailArt.idx = 0;
   const artSrc = arts[detailArt.idx];
   const artSwitch = arts.length > 1
     ? `<div class="art-switch">${arts.map((_, i) =>
-        `<button class="opt-btn${i === detailArt.idx ? ' active' : ''}" onclick="setDetailArt(${i})">${i === 0 ? 'Base' : 'P' + i}</button>`).join('')}</div>`
+        `<button class="opt-btn${i === detailArt.idx ? ' active' : ''}" onclick="setDetailArt(${i})">${i === 0 ? 'Original' : 'P' + i}</button>`).join('')}</div>`
     : '';
 
   panel.innerHTML = `
@@ -1273,8 +1325,8 @@ function renderDetail() {
     <div class="detail-add-row">
       <div class="qty-control">
         <button class="qty-btn" onclick="changeQty(-1)" ${qty<=0?'disabled':''}>−</button>
-        <div class="qty-val">${qty} / ${DECK_MAX_COPIES}</div>
-        <button class="qty-btn" onclick="changeQty(1)" ${(qty>=DECK_MAX_COPIES || totalInDeck>=DECK_MAX_TOTAL)?'disabled':''}>+</button>
+        <div class="qty-val">${qty} / ${maxCopies(c)}</div>
+        <button class="qty-btn" onclick="changeQty(1)" ${(qty>=maxCopies(c) || totalInDeck>=DECK_MAX_TOTAL)?'disabled':''}>+</button>
       </div>
     </div>
     <div class="detail-name">${escHtml(c['Card Name'])}</div>
@@ -1329,9 +1381,11 @@ function addCard(c, n) {
   const num = c['Card Number'];
   const total = deckTotal();
   const current = deck[num]?.count || 0;
-  if (current >= DECK_MAX_COPIES) { showToast(`Max ${DECK_MAX_COPIES} copies per card`); return; }
+  const limit = maxCopies(c);
+  if (current >= limit) { showToast(`Max ${limit} copies of this card`); return; }
   if (total >= DECK_MAX_TOTAL) { showToast(`Deck is full (${DECK_MAX_TOTAL} cards max)`); return; }
-  if (!deck[num]) deck[num] = { count: 0, card: c };
+  // a new deck entry takes the art currently shown for this card in the detail panel
+  if (!deck[num]) deck[num] = { count: 0, card: c, art: detailArt.num === num ? detailArt.idx : 0 };
   deck[num].count += n;
   deck[num].card = c; // keep current-language card reference for display
   saveDeckToStorage();
@@ -1390,6 +1444,21 @@ function switchDeckTab(tab) {
   document.getElementById('panel-stats').classList.toggle('active', tab === 'stats');
 }
 
+// sort by Type (Character, Field, Event) -> Energy Cost asc -> Card Number asc
+function sortDeckEntries(entries) {
+  return entries.sort((a,b) => {
+    const ta = TYPE_ORDER.indexOf(a[1].card['Type']); const tb = TYPE_ORDER.indexOf(b[1].card['Type']);
+    const tva = ta === -1 ? 999 : ta; const tvb = tb === -1 ? 999 : tb;
+    if (tva !== tvb) return tva - tvb;
+    const ea = (a[1].card['Energy Cost']||'').trim();
+    const eb = (b[1].card['Energy Cost']||'').trim();
+    const na = ea === '' || ea === '-' ? 999 : parseInt(ea);
+    const nb = eb === '' || eb === '-' ? 999 : parseInt(eb);
+    if (na !== nb) return na - nb;
+    return (a[1].card['Card Number']||'').localeCompare(b[1].card['Card Number']||'');
+  });
+}
+
 function renderDeck() {
   const total = deckTotal();
   const countEl = document.getElementById('deck-count');
@@ -1403,23 +1472,12 @@ function renderDeck() {
     document.getElementById('deck-stats').innerHTML = '';
     return;
   }
-  // sort by Type (Character, Field, Event) -> Energy Cost asc -> Card Number asc
-  entries.sort((a,b) => {
-    const ta = TYPE_ORDER.indexOf(a[1].card['Type']); const tb = TYPE_ORDER.indexOf(b[1].card['Type']);
-    const tva = ta === -1 ? 999 : ta; const tvb = tb === -1 ? 999 : tb;
-    if (tva !== tvb) return tva - tvb;
-    const ea = (a[1].card['Energy Cost']||'').trim();
-    const eb = (b[1].card['Energy Cost']||'').trim();
-    const na = ea === '' || ea === '-' ? 999 : parseInt(ea);
-    const nb = eb === '' || eb === '-' ? 999 : parseInt(eb);
-    if (na !== nb) return na - nb;
-    return (a[1].card['Card Number']||'').localeCompare(b[1].card['Card Number']||'');
-  });
+  sortDeckEntries(entries);
 
   listEl.innerHTML = entries.map(([num, entry]) => {
     const c = entry.card;
     return `<div class="deck-item" onclick="selectCard('${esc(num)}')">
-      <div class="deck-thumb">${c['Image'] ? `<img src="${c['Image']}" alt="">` : '🃏'}</div>
+      <div class="deck-thumb">${entryArt(entry) ? `<img src="${entryArt(entry)}" alt="">` : '🃏'}</div>
       <div class="deck-main">
         <div class="deck-name">${escHtml(c['Card Name'])}</div>
         <div class="deck-sub">${num.split('-').pop()} · ${c['Rarity']}</div>
@@ -1427,7 +1485,7 @@ function renderDeck() {
       <div class="mini-stepper">
         <button class="mini-stepper-btn" onclick="deckQtyChange('${esc(num)}', -1)">−</button>
         <div class="mini-stepper-val">${entry.count}</div>
-        <button class="mini-stepper-btn" onclick="deckQtyChange('${esc(num)}', 1)" ${(entry.count>=DECK_MAX_COPIES || total>=DECK_MAX_TOTAL)?'disabled':''}>+</button>
+        <button class="mini-stepper-btn" onclick="deckQtyChange('${esc(num)}', 1)" ${(entry.count>=maxCopies(entry.card) || total>=DECK_MAX_TOTAL)?'disabled':''}>+</button>
       </div>
     </div>`;
   }).join('');
@@ -1586,6 +1644,194 @@ function parseCSVText(text) {
       headers.forEach((h, i) => obj[h] = (vals[i] || '').trim());
       return obj;
     });
+}
+
+// ── TABLETOP SIMULATOR EXPORT ──
+// Builds a TTS "Saved Object": <name>.json (one Deck object) + <name>.png (256×256 thumbnail),
+// zipped together. TTS downloads card faces by URL, so every face must be a public URL.
+const TTS_PUBLIC_BASE = 'https://winterds.github.io/ua-db/';
+const TTS_BACK_URL = 'https://steamusercontent-a.akamaihd.net/ugc/2029471446790211349/55D57763932061EE55F5DFE188609C79C538F955/';
+
+// Repo-relative paths become absolute: the live site's own address when served from the web,
+// the public GitHub Pages address when the page is opened locally (file:// or localhost)
+function ttsPublicUrl(path) {
+  if (/^https?:\/\//i.test(path)) return path;
+  const onWeb = /^https?:$/.test(location.protocol) && !/^(localhost|127\.|\[::1\]|0\.0\.0\.0)/.test(location.hostname);
+  return new URL(path, onWeb ? location.href : TTS_PUBLIC_BASE).href;
+}
+
+// Card face: the translated picture (sets/<S>/translated/<lang>/...) when one exists for the
+// original art, otherwise the chosen art itself
+async function ttsFacePath(entry) {
+  const art = entry.art || 0;
+  const img = entry.card['Image'] || '';
+  if (art === 0 && lang !== 'jp' && !/^https?:/i.test(img) && img.includes('/images/')) {
+    const translated = img.replace('/images/', `/translated/${lang}/`);
+    try {
+      const r = await fetch(translated, { method: 'HEAD', cache: 'no-store' });
+      if (r.ok) return translated;
+    } catch (e) {}
+  }
+  return entryArt(entry);
+}
+
+function ttsDescription(c) {
+  const has = v => v && v.trim() && v.trim() !== '-';
+  const lines = [`${c['Card Number']} ${c['Rarity'] || ''}`.trim()];
+  lines.push(has(c['Attributes']) ? `${c['Type']} / ${c['Attributes']}` : c['Type']);
+  const stats = [];
+  if (has(c['Energy Cost'])) stats.push(`Energy ${c['Energy Cost']}`);
+  if (has(c['AP Cost'])) stats.push(`AP ${c['AP Cost']}`);
+  if (has(c['Power'])) stats.push(`BP ${c['Power']}`);
+  if (stats.length) lines.push(stats.join(' · '));
+  if (has(c['Effect'])) lines.push('', c['Effect']);
+  if (has(c['Trigger'])) lines.push('', `Trigger: ${triggerKey(c)}`);
+  return lines.join('\n');
+}
+
+function ttsGuid(used) {
+  let g;
+  do { g = Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, '0'); } while (used.has(g));
+  used.add(g);
+  return g;
+}
+
+// Fields shared by the Deck and its cards (values as TTS writes them)
+function ttsObjectBase(name, guid, nickname, description) {
+  return {
+    GUID: guid, Name: name,
+    Transform: { posX: 0, posY: 1, posZ: 0, rotX: 0, rotY: 180, rotZ: 0, scaleX: 2.3, scaleY: 1, scaleZ: 2.3 },
+    Nickname: nickname, Description: description, GMNotes: '',
+    AltLookAngle: { x: 0, y: 0, z: 0 },
+    ColorDiffuse: { r: 0.713235259, g: 0.713235259, b: 0.713235259 },
+    LayoutGroupSortIndex: 0, Value: 0, Locked: false, Grid: true, Snap: true, IgnoreFoW: false,
+    MeasureMovement: false, DragSelectable: true, Autoraise: true, Sticky: true, Tooltip: true,
+    GridProjection: false, HideWhenFaceDown: true,
+  };
+}
+
+function ttsCustomDeckEntry(faceUrl) {
+  return { FaceURL: faceUrl, BackURL: TTS_BACK_URL, NumWidth: 1, NumHeight: 1, BackIsHidden: true, UniqueBack: false, Type: 0 };
+}
+
+// Deck entries in deck-list order, each with the card in the current language
+function ttsEntries() {
+  return sortDeckEntries(Object.entries(deck)).map(([num, e]) => ({
+    num, count: e.count, art: e.art || 0,
+    card: cards.find(c => c['Card Number'] === num) || e.card,
+  }));
+}
+
+function ttsStorageKey() { return `ua_tts_${currentSetId}`; }
+
+function openTtsDialog() {
+  const entries = ttsEntries();
+  if (!entries.length) { showToast('Deck is empty'); return; }
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(ttsStorageKey()) || '{}'); } catch (e) {}
+  const set = manifest && manifest.sets.find(s => s.id === currentSetId);
+  document.getElementById('tts-name').value = saved.name || `${set ? (set.name || set.id) : 'UA'} Deck`;
+  const sel = document.getElementById('tts-profile');
+  sel.innerHTML = entries.map(e => `<option value="${escHtml(e.num)}">${escHtml(e.card['Card Name'])} (${escHtml(e.num)})</option>`).join('');
+  sel.value = entries.some(e => e.num === saved.profile) ? saved.profile : entries[0].num;
+  updateTtsPreview();
+  document.getElementById('tts-modal').classList.add('open');
+  document.getElementById('tts-name').focus();
+}
+function closeTtsDialog() { document.getElementById('tts-modal').classList.remove('open'); }
+function updateTtsPreview() {
+  const num = document.getElementById('tts-profile').value;
+  const e = deck[num];
+  document.getElementById('tts-preview').src = e ? entryArt(e) : '';
+}
+
+// 256×256 PNG with the card centred on a transparent background, like TTS's own thumbnails
+async function ttsThumbnail(src) {
+  const img = await loadImageElement(src);
+  const S = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = S; canvas.height = S;
+  const k = Math.min(S / img.naturalWidth, S / img.naturalHeight);
+  const w = img.naturalWidth * k, h = img.naturalHeight * k;
+  canvas.getContext('2d').drawImage(img, (S - w) / 2, (S - h) / 2, w, h);
+  return new Promise((resolve, reject) =>
+    canvas.toBlob(b => b ? resolve(b) : reject(new Error('thumbnail failed')), 'image/png'));
+}
+
+async function exportTts() {
+  if (typeof JSZip === 'undefined') { showToast('ZIP library failed to load'); return; }
+  const entries = ttsEntries();
+  if (!entries.length) { showToast('Deck is empty'); return; }
+  const deckName = document.getElementById('tts-name').value.trim() || 'UA Deck';
+  const profileNum = document.getElementById('tts-profile').value;
+  try { localStorage.setItem(ttsStorageKey(), JSON.stringify({ name: deckName, profile: profileNum })); } catch (e) {}
+
+  const btn = document.getElementById('tts-go');
+  const origText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Building...';
+  try {
+    // One CustomDeck slot per distinct card (1×1 sheets): CardID = slot × 100.
+    // A random starting slot keeps IDs from clashing with other decks on the same table.
+    let slot = 1000 + Math.floor(Math.random() * 8000) * 10;
+    const used = new Set();
+    const customDeck = {}, deckIds = [], contained = [];
+    let profileFace = null;
+    for (const e of entries) {
+      const facePath = await ttsFacePath(e);
+      if (e.num === profileNum) profileFace = facePath;
+      const key = String(slot++);
+      const cd = ttsCustomDeckEntry(ttsPublicUrl(facePath));
+      customDeck[key] = cd;
+      for (let i = 0; i < e.count; i++) {
+        deckIds.push(Number(key) * 100);
+        contained.push(Object.assign(ttsObjectBase('CardCustom', ttsGuid(used), e.card['Card Name'] || '', ttsDescription(e.card)), {
+          Hands: true, CardID: Number(key) * 100, SidewaysCard: false,
+          CustomDeck: { [key]: cd }, LuaScript: '', LuaScriptState: '', XmlUI: '',
+        }));
+      }
+    }
+
+    let object;
+    if (contained.length === 1) {
+      object = contained[0]; // TTS needs 2+ cards for a Deck object
+      object.Nickname = deckName;
+    } else {
+      object = Object.assign(ttsObjectBase('Deck', ttsGuid(used), deckName, ''), {
+        Hands: false, SidewaysCard: false, DeckIDs: deckIds, CustomDeck: customDeck,
+        LuaScript: '', LuaScriptState: '', XmlUI: '', ContainedObjects: contained,
+      });
+    }
+    const save = {
+      SaveName: deckName, Date: '', VersionNumber: '', GameMode: '', GameType: '', GameComplexity: '',
+      Tags: [], Gravity: 0.5, PlayArea: 0.5, Table: '', Sky: '', Note: '', TabStates: {},
+      LuaScript: '', LuaScriptState: '', XmlUI: '', ObjectStates: [object],
+    };
+
+    const fileBase = deckName.replace(/[\\/:*?"<>|]/g, '_');
+    const zip = new JSZip();
+    zip.file(`${fileBase}.json`, JSON.stringify(save, null, 2));
+    let thumbOk = false;
+    if (profileFace) {
+      try { zip.file(`${fileBase}.png`, await ttsThumbnail(profileFace)); thumbOk = true; } catch (err) {}
+    }
+    const blob = await zip.generateAsync({ type: 'blob' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${fileBase}.zip`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    closeTtsDialog();
+    showToast(thumbOk ? `TTS deck exported: ${contained.length} cards`
+                      : `TTS deck exported without thumbnail (profile image could not be read)`);
+  } catch (err) {
+    showToast('TTS export failed: ' + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = origText;
+  }
 }
 
 // ── TOAST ──

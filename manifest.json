@@ -6,6 +6,9 @@
       "files": {
         "en": "sets/JBA/JBA-1_EN.csv",
         "th": "sets/JBA/JBA-1_TH.csv"
+      },
+      "copyLimits": {
+        "UA62BT/JBA-1-005": 10
       }
     },
     {
