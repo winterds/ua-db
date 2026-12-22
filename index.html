@@ -126,6 +126,7 @@
   .adv-cb-row { display: flex; flex-wrap: wrap; gap: 6px; }
   .adv-cb-row label { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text); cursor: pointer; }
   .adv-trig-icon { height: 16px; width: auto; }
+  .adv-rarity-icon { height: 16px; width: auto; display: block; }
   .range-wrap { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
   .range-val { font-size: 11px; color: var(--text); min-width: 38px; text-align: center; border: 1px solid var(--border); border-radius: 4px; padding: 2px 4px; background: var(--surface); }
   .range-slider-wrap { position: relative; flex: 1; height: 20px; display: flex; align-items: center; }
@@ -547,10 +548,10 @@
         <div class="adv-group">
           <span class="adv-label">Rarity</span>
           <div class="adv-cb-row">
-            <label><input type="checkbox" onchange="advCbChange('rarities','SR',this)"> SR</label>
-            <label><input type="checkbox" onchange="advCbChange('rarities','R',this)"> R</label>
-            <label><input type="checkbox" onchange="advCbChange('rarities','U',this)"> U</label>
-            <label><input type="checkbox" onchange="advCbChange('rarities','C',this)"> C</label>
+            <label title="Super Rare"><input type="checkbox" onchange="advCbChange('rarities','SR',this)"> <svg class="adv-rarity-icon" viewBox="0 0 23.0 11.1" height="16" role="img" aria-label="Super Rare"><rect x="0.3" y="0.3" width="22.4" height="10.5" rx="5.25" fill="#e9c227" stroke="#a3860f" stroke-width="0.6"/><text x="11.50" y="5.8" fill="#141414" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="8.51" letter-spacing="-.2">SR</text></svg></label>
+            <label title="Rare"><input type="checkbox" onchange="advCbChange('rarities','R',this)"> <svg class="adv-rarity-icon" viewBox="0 0 19.5 11.1" height="16" role="img" aria-label="Rare"><rect x="0.3" y="0.3" width="18.9" height="10.5" rx="5.25" fill="#ffffff" stroke="#8d9298" stroke-width="0.6"/><text x="9.75" y="5.8" fill="#141414" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="8.51" letter-spacing="-.2">R</text></svg></label>
+            <label title="Uncommon"><input type="checkbox" onchange="advCbChange('rarities','U',this)"> <svg class="adv-rarity-icon" viewBox="0 0 19.5 11.1" height="16" role="img" aria-label="Uncommon"><rect x="0.3" y="0.3" width="18.9" height="10.5" rx="5.25" fill="#ffffff" stroke="#8d9298" stroke-width="0.6"/><text x="9.75" y="5.8" fill="#141414" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="8.51" letter-spacing="-.2">U</text></svg></label>
+            <label title="Common"><input type="checkbox" onchange="advCbChange('rarities','C',this)"> <svg class="adv-rarity-icon" viewBox="0 0 19.5 11.1" height="16" role="img" aria-label="Common"><rect x="0.3" y="0.3" width="18.9" height="10.5" rx="5.25" fill="#ffffff" stroke="#8d9298" stroke-width="0.6"/><text x="9.75" y="5.8" fill="#141414" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="8.51" letter-spacing="-.2">C</text></svg></label>
           </div>
         </div>
         <div class="adv-group">
