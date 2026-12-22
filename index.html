@@ -1708,7 +1708,8 @@ function parseCSVText(text) {
 // Builds a TTS "Saved Object": <name>.json (one Deck object) + <name>.png (256×256 thumbnail),
 // zipped together. TTS downloads card faces by URL, so every face must be a public URL.
 const TTS_PUBLIC_BASE = 'https://winterds.github.io/ua-db/';
-const TTS_BACK_URL = 'https://steamusercontent-a.akamaihd.net/ugc/2029471446790211349/55D57763932061EE55F5DFE188609C79C538F955/';
+const TTS_BACK_PATH = 'assets/card_back.png';
+const TTS_FACE_LANG = 'en'; // faces always use the English translated pictures, whatever language the page shows
 
 // Repo-relative paths become absolute: the live site's own address when served from the web,
 // the public GitHub Pages address when the page is opened locally (file:// or localhost)
@@ -1718,13 +1719,13 @@ function ttsPublicUrl(path) {
   return new URL(path, onWeb ? location.href : TTS_PUBLIC_BASE).href;
 }
 
-// Card face: the translated picture (sets/<S>/translated/<lang>/...) when one exists for the
+// Card face: the English translated picture (sets/<S>/translated/en/...) when one exists for the
 // original art, otherwise the chosen art itself
 async function ttsFacePath(entry) {
   const art = entry.art || 0;
   const img = entry.card['Image'] || '';
-  if (art === 0 && lang !== 'jp' && !/^https?:/i.test(img) && img.includes('/images/')) {
-    const translated = img.replace('/images/', `/translated/${lang}/`);
+  if (art === 0 && !/^https?:/i.test(img) && img.includes('/images/')) {
+    const translated = img.replace('/images/', `/translated/${TTS_FACE_LANG}/`);
     try {
       const r = await fetch(translated, { method: 'HEAD', cache: 'no-store' });
       if (r.ok) return translated;
@@ -1769,7 +1770,7 @@ function ttsObjectBase(name, guid, nickname, description) {
 }
 
 function ttsCustomDeckEntry(faceUrl) {
-  return { FaceURL: faceUrl, BackURL: TTS_BACK_URL, NumWidth: 1, NumHeight: 1, BackIsHidden: true, UniqueBack: false, Type: 0 };
+  return { FaceURL: faceUrl, BackURL: ttsPublicUrl(TTS_BACK_PATH), NumWidth: 1, NumHeight: 1, BackIsHidden: true, UniqueBack: false, Type: 0 };
 }
 
 // Deck entries in deck-list order, each with the card in the current language

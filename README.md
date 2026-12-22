@@ -7,7 +7,7 @@ Union Arena card database: a static page (`index.html`) that reads `manifest.jso
 ```
 index.html, manifest.json, favicon.ico
 icons/                     cost / energy / trigger icons used by the page
-assets/card_back.png       card back, shown for cards not revealed yet
+assets/card_back.png       card back: unrevealed cards in the page, and the back of TTS cards
 sets/<SERIES>/             one folder per series, named by its 3-letter code (JBA, UPD, MCR…)
   <SERIES>-<N>_<LANG>.csv  card data, e.g. JBA-1_EN.csv (LANG = JP, EN or TH)
   images/<PRODUCT>/        card art, e.g. images/UA62BT/UA62BT_JBA-1-001.png
@@ -66,10 +66,11 @@ The deck panel's **TTS** button asks for a deck name and a profile card, then do
 
 - Card faces are public URLs on `https://winterds.github.io/ua-db/` (TTS downloads them), so the
   pictures must be pushed before the deck is used.
-- Each card uses its translated picture (`translated/<lang>/`) when one exists, otherwise the art
-  chosen for it (Original / P1 / P2… in the card detail view).
+- Each card uses its English translated picture (`translated/en/`, whatever language the page
+  shows) when one exists, otherwise the art chosen for it (Original / P1 / P2… in the card detail
+  view).
 - Card name and effect text (current language) go into each TTS card's name and description.
-- The card back is a fixed Steam image (`TTS_BACK_URL` in index.html).
+- The card back is `assets/card_back.png` (`TTS_BACK_PATH` in index.html).
 
 ## Importing a preview set (tools/)
 
