@@ -2069,8 +2069,11 @@ async function downloadSetWithOverlay() {
     btn.textContent = `Exporting ${done + 1}/${cards.length}...`;
     try {
       const blob = await renderCardCanvas(card);
-      const safeName = (card['Card Number'] || 'card').replace(/[\\/:*?"<>|]/g, '_');
-      zip.file(`${safeName}.png`, blob);
+      // Same layout as the repo: unzip into sets/<SERIES>/ → translated/<lang>/<PRODUCT>/<PRODUCT>_<SERIES>-N-xxx.png
+      const num = card['Card Number'] || 'card';
+      const product = num.includes('/') ? num.split('/')[0].replace(/[\\:*?"<>|]/g, '_') : 'other';
+      const safeName = num.replace(/[\\/:*?"<>|]/g, '_');
+      zip.file(`translated/${lang}/${product}/${safeName}.png`, blob);
     } catch (e) {
       skipped.push(card['Card Number']);
     }
@@ -2089,7 +2092,7 @@ async function downloadSetWithOverlay() {
   const url = URL.createObjectURL(content);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `${currentSetId || 'cards'}_overlay.zip`;
+  a.download = `${currentSetId || 'cards'}_translated_${lang}.zip`;
   document.body.appendChild(a);
   a.click();
   a.remove();

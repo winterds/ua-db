@@ -11,7 +11,8 @@ sets/<SERIES>/             one folder per series, named by its 3-letter code (JB
   <SERIES>-<N>_<LANG>.csv  card data, e.g. JBA-1_EN.csv (LANG = JP, EN or TH)
   images/<PRODUCT>/        card art, e.g. images/UA62BT/UA62BT_JBA-1-001.png
   translated/<lang>/<PRODUCT>/
-                           cards with translated text on them ("Download Set (ZIP)" output)
+                           cards with translated text on them: the page's "Download Set (ZIP)"
+                           builds this folder structure, so unzip it straight into sets/<SERIES>/
 tools/                     import scripts (not used by the page)
 ```
 
