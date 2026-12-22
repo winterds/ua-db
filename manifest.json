@@ -1,6 +1,14 @@
 {
   "sets": [
     {
+      "id": "UA62BT_JBA-1",
+      "name": "UA62BT: JoJo's Bizarre Adventure",
+      "files": {
+        "en": "data/UA62BT_JBA-1_EN.csv",
+        "th": "data/UA62BT_JBA-1_TH.csv"
+      }
+    },
+    {
       "id": "UA59BT_UPD-1",
       "name": "UA59BT: Umamusume: Pretty Derby",
       "files": {
