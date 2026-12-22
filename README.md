@@ -1,0 +1,57 @@
+# ua-db
+
+Union Arena card database: a static page (`index.html`) that reads `manifest.json` and the set CSVs.
+
+## Folder layout
+
+```
+index.html, manifest.json, favicon.ico
+icons/                     cost / energy / trigger icons used by the page
+sets/<SERIES>/             one folder per series, named by its 3-letter code (JBA, UPD, MCR…)
+  <SERIES>-<N>_<LANG>.csv  card data, e.g. JBA-1_EN.csv (LANG = JP, EN or TH)
+  images/<PRODUCT>/        card art, e.g. images/UA62BT/UA62BT_JBA-1-001.png
+  translated/<lang>/<PRODUCT>/
+                           cards with translated text on them ("Download Set (ZIP)" output)
+tools/                     import scripts (not used by the page)
+```
+
+Naming rules:
+- **Series folder** = the 3 letters of the card number: `UA62BT/JBA-1-001` → `sets/JBA/`.
+- **CSV** = series + volume + language: `JBA-1_EN.csv`. A volume (`-1`, `-2`) has its own CSVs; BT and ST cards of the same volume share them.
+- **Product folder** = the product code: `UA62BT`, `UA62ST`, `EX14BT`.
+- **Picture file** = card number with `/` → `_`: `UA62ST_JBA-1-108.png`. Parallel art adds `_p1`, `_p2`…: `UA55BT_IMC-1-006_p1.png`, in the same folder as the base art.
+
+## manifest.json
+
+Each set lists its CSVs. Keep `id` unchanged once published: saved decks are stored in the browser under it.
+
+```json
+{ "id": "UA62BT_JBA-1", "name": "UA62BT: JoJo's Bizarre Adventure",
+  "files": { "en": "sets/JBA/JBA-1_EN.csv", "th": "sets/JBA/JBA-1_TH.csv" } }
+```
+
+A CSV that is not in the manifest (for example `sets/IMC/IMC-1_JP.csv`) is kept but not shown.
+
+## CSV columns
+
+`Card Name, Card Number, Rarity, Color, Type, Effect, Energy Cost, AP Cost, Power, Attributes, Generate Energy, Trigger, Image`, plus an optional `Alt Images`.
+
+- UTF-8 with BOM. Multi-line effects are quoted.
+- `Image` is the base art: a path in this repo (`sets/JBA/images/UA62BT/UA62BT_JBA-1-001.png`) or a full URL.
+- `Alt Images` lists parallel art, separated by `|`:
+  `sets/IMC/images/UA55BT/UA55BT_IMC-1-006_p1.png|sets/IMC/images/UA55BT/UA55BT_IMC-1-006_p2.png`.
+  The card detail view then shows Base / P1 / P2 buttons. Leave it empty, or leave the column out, when a card has none.
+- The same card number can appear once per product (for example `UA59BT/UPD-1-078` and `UA59ST/UPD-1-078`), each with its own picture.
+
+## Importing a preview set (tools/)
+
+For sets collected on afterbrowser.pages.dev/ua-preview (Thai text, photos of real cards):
+
+```
+cd tools && npm install
+node preview/sheet-to-json.mjs JBA <work>/jba.json
+node preview/fetch-images.mjs <work>/jba.json .. <work>/cache
+node preview/build-jba.mjs <work>/jba.json ../sets/JBA preview/jba-en
+```
+
+`build-jba.mjs` holds the JBA-specific fixes (data errors in the sheet, checked against card photos) and the Thai keyword clean-up. `preview/jba-en/` holds the English translations.

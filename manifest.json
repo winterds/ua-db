@@ -4,52 +4,52 @@
       "id": "UA62BT_JBA-1",
       "name": "UA62BT: JoJo's Bizarre Adventure",
       "files": {
-        "en": "data/UA62BT_JBA-1_EN.csv",
-        "th": "data/UA62BT_JBA-1_TH.csv"
+        "en": "sets/JBA/JBA-1_EN.csv",
+        "th": "sets/JBA/JBA-1_TH.csv"
       }
     },
     {
       "id": "UA59BT_UPD-1",
       "name": "UA59BT: Umamusume: Pretty Derby",
       "files": {
-        "jp": "data/UA59BT_UPD-1_JP.csv",
-        "en": "data/UA59BT_UPD-1_EN.csv"
+        "jp": "sets/UPD/UPD-1_JP.csv",
+        "en": "sets/UPD/UPD-1_EN.csv"
       }
     },
     {
       "id": "UA56BT_TTG-1",
       "name": "UA56BT: Tengen Toppa Gurren Lagann",
       "files": {
-        "jp": "data/UA56BT_TTG-1_JP.csv",
-        "en": "data/UA56BT_TTG-1_EN.csv",
-        "th": "data/UA56BT_TTG-1_TH.csv"
+        "jp": "sets/TTG/TTG-1_JP.csv",
+        "en": "sets/TTG/TTG-1_EN.csv",
+        "th": "sets/TTG/TTG-1_TH.csv"
       }
     },
     {
       "id": "EX14BT_MCR-2",
       "name": "EX14BT: Macross",
       "files": {
-        "jp": "data/EX14BT_MCR-2_JP.csv",
-        "en": "data/EX14BT_MCR-2_EN.csv",
-        "th": "data/EX14BT_MCR-2_TH.csv"
+        "jp": "sets/MCR/MCR-2_JP.csv",
+        "en": "sets/MCR/MCR-2_EN.csv",
+        "th": "sets/MCR/MCR-2_TH.csv"
       }
     },
     {
       "id": "UA54BT_MST-1",
       "name": "UA54BT: Mushoku Tensei",
       "files": {
-        "jp": "data/UA54BT_MST-1_JP.csv",
-        "en": "data/UA54BT_MST-1_EN.csv",
-        "th": "data/UA54BT_MST-1_TH.csv"
+        "jp": "sets/MST/MST-1_JP.csv",
+        "en": "sets/MST/MST-1_EN.csv",
+        "th": "sets/MST/MST-1_TH.csv"
       }
     },
     {
       "id": "UA50BT_IYS-1",
       "name": "UA50BT: Inuyasha",
       "files": {
-        "jp": "data/UA50BT_IYS-1_JP.csv",
-        "en": "data/UA50BT_IYS-1_EN.csv",
-        "th": "data/UA50BT_IYS-1_TH.csv"
+        "jp": "sets/IYS/IYS-1_JP.csv",
+        "en": "sets/IYS/IYS-1_EN.csv",
+        "th": "sets/IYS/IYS-1_TH.csv"
       }
     }
   ]

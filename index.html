@@ -338,6 +338,7 @@
   .detail-extra-chip .trigger-chip-icon { height: 16px; width: auto; vertical-align: middle; margin: -3px 0; }
   .detail-extra-chip .energy-icon { height: 20px; width: auto; vertical-align: middle; margin: -4px 0; }
 
+  .art-switch { display: flex; justify-content: center; gap: 6px; margin: -6px 0 12px; }
   .detail-add-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
   .qty-control { display: flex; align-items: center; gap: 10px; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; flex: 1; justify-content: center; }
   .qty-btn { background: var(--surface); border: 1px solid var(--border-glow); color: var(--text); border-radius: 6px; width: 30px; height: 30px; font-size: 16px; cursor: pointer; transition: all .15s; }
@@ -679,6 +680,18 @@ let advFilter = {
 };
 let manifest = null;
 let selectedCard = null;     // { cardNumber, ... } currently shown in detail panel
+let detailArt = { num: null, idx: 0 }; // which art (0 = base, 1+ = Alt Images) the detail panel shows
+
+// Base art plus parallel art from the optional "Alt Images" column ('|'-separated paths)
+function cardArts(c) {
+  const alts = (c['Alt Images'] || '').split('|').map(s => s.trim()).filter(Boolean);
+  return c['Image'] ? [c['Image'], ...alts] : alts;
+}
+function setDetailArt(i) {
+  if (!selectedCard) return;
+  detailArt = { num: selectedCard['Card Number'], idx: i };
+  renderDetail();
+}
 let deck = {};                // { cardNumber: { count, card } }
 let currentSetId = null;
 
@@ -1232,11 +1245,18 @@ function renderDetail() {
   const totalInDeck = deckTotal();
   const hasTrigger = c['Trigger'] && c['Trigger'] !== '-';
   const trig2 = ''; // fitTriggerBar() adds trigger-2line after render if the description overflows
+  const arts = cardArts(c);
+  if (detailArt.num !== c['Card Number'] || detailArt.idx >= arts.length) detailArt = { num: c['Card Number'], idx: 0 };
+  const artSrc = arts[detailArt.idx];
+  const artSwitch = arts.length > 1
+    ? `<div class="art-switch">${arts.map((_, i) =>
+        `<button class="opt-btn${i === detailArt.idx ? ' active' : ''}" onclick="setDetailArt(${i})">${i === 0 ? 'Base' : 'P' + i}</button>`).join('')}</div>`
+    : '';
 
   panel.innerHTML = `
     <div class="detail-img-wrap${cardOverlayVisible ? '' : ' overlays-hidden'}">
-      ${c['Image']
-        ? `<img src="${c['Image']}" alt="${esc(c['Card Name'])}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      ${artSrc
+        ? `<img src="${artSrc}" alt="${esc(c['Card Name'])}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
            <div class="card-img-placeholder" style="display:none;position:absolute;inset:0">🃏</div>`
         : `<div class="card-img-placeholder" style="height:100%">🃏</div>`}
       <div class="detail-img-name${c['Attributes'] && c['Attributes'] !== '-' ? ' has-attr' : ''}">${escHtml(c['Card Name'])}${c['Attributes'] && c['Attributes'] !== '-' ? `<span class="name-attr">${escHtml(c['Attributes'])}</span>` : ''}</div>
@@ -1249,6 +1269,7 @@ function renderDetail() {
            <div class="detail-img-overlay${hasTrigger ? ' has-trigger' : ''}${trig2}">${colorizeOverlayEffect(c['Effect'])}</div>`}
       ${hasTrigger ? `<div class="detail-img-trigger${trig2}">${triggerBarHtml(c)}</div>` : ''}
     </div>
+    ${artSwitch}
     <div class="detail-add-row">
       <div class="qty-control">
         <button class="qty-btn" onclick="changeQty(-1)" ${qty<=0?'disabled':''}>−</button>

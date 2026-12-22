@@ -1,0 +1,8 @@
+{
+  "name": "ua-db-tools",
+  "private": true,
+  "description": "Import scripts for ua-db card data and images",
+  "dependencies": {
+    "sharp": "^0.35.6"
+  }
+}
