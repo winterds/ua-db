@@ -149,7 +149,8 @@
   .card-img-wrap { height: 180px; flex-shrink: 0; overflow: hidden; background: var(--surface2); position: relative; }
   .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 24.05%; display: block; }
   .card-img-wrap.full-img img { object-fit: contain; object-position: center; }
-  .card-grid.img-crop { grid-auto-rows: auto; align-items: start; }
+  /* max-content, not auto: tiles have overflow:hidden, so auto rows shrink to ~0 once the grid scrolls */
+  .card-grid.img-crop { grid-auto-rows: max-content; align-items: start; }
   .card-grid.img-crop .card-item { height: auto; }
   .card-item.skeleton, .card-list-item.skeleton { opacity: .55; }
   .card-item.skeleton:hover, .card-list-item.skeleton:hover { opacity: .8; }
