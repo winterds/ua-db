@@ -54,7 +54,7 @@ const COST_MARKERS = [
   [/#\s*นำการ์ดใบนี้ออกไปยัง Outside Area\s*#/g, "[รีไทร์การ์ดใบนี้]"],
   [/#\s*จ่าย 1 AP\s*#/g, "[จ่าย 1 AP]"],
   [/#\s*เมื่อการ์ดใบนี้อยู่(?:ที่|ใน) (Front Line|Energy Line|Outside Area)\s*#/g, "[$1]"],
-  [/#\s*เมื่อการ์ดใบนี้อยู่(?:ที่|ใน) Remove Area\s*#/g, "[Remove Zone]"],
+  [/#\s*เมื่อการ์ดใบนี้อยู่(?:ที่|ใน) Remove Area\s*#/g, "[Remove Area]"],
   [/#\s*([^#\n]+?)\s*#/g, "[$1]"],
 ];
 const KEYWORDS = [
@@ -67,7 +67,6 @@ const KEYWORDS = [
   [/\(เมื่อบล็อก\)/g, "[เมื่อบล็อก]"],
   [/\[1\/Turn\]/g, "[1/เทิร์น]"],
   [/\[ลักษณะพิเศษ\s*:\s*([^\]]+)\]/g, "[ลักษณะ: $1]"],
-  [/Remove Area/g, "Remove Zone"],
 ];
 function thEffect(text) {
   let t = clean(text).replace(/<br>/g, "\n");

@@ -59,7 +59,7 @@ When this card is placed in the Outside Area by the effect of one of your Red [T
 ${LOOT(BT)}`, BT],
   "096": ["Joseph Joestar", `[On Play] Choose up to 1 Character with Energy Cost 4 or less in your area. It gains "This Character cannot be blocked by Characters with BP 4000 or more." this turn.`, BT],
   "097": ["Joseph Joestar", `This card is played Active.
-[Front Line] At the end of your Attack Phase, you may place 1 <Run Awaaaay~> from your Outside Area in the Remove Zone. If you do, choose up to 1 Character in your Energy Line and swap it with this Character.
+[Front Line] At the end of your Attack Phase, you may place 1 <Run Awaaaay~> from your Outside Area in the Remove Area. If you do, choose up to 1 Character in your Energy Line and swap it with this Character.
 [Activate: Main] [Front Line] [1/Turn] This can only be activated if you have not retired a Character with a [Color] trigger effect this turn. Draw 1 card, then place 1 card from your hand in the Outside Area. Choose up to 1 [Trait: Battle Tendency] card in your Front Line and activate its Trigger.`, BT],
   "098": ["Suzi Q", `[On Play] Draw 1 card.`, BT],
   "099": ["Smokey Brown", "-", BT],
@@ -68,7 +68,7 @@ ${LOOT(BT)}`, BT],
   "101": ["Lisa Lisa", `${IC}
 [On Play] You may return 1 [Trait: Battle Tendency] card with Energy Cost 0 in your area to your hand. If you do, look at the top 5 cards of your Deck, reveal up to 1 [Trait: Battle Tendency] card and add it to your hand. Place the rest on the bottom of your Deck in any order.`, BT],
   "102": ["Rudol von Stroheim", `If this Character has BP 7000 or more, it gains [Damage (2)].`, BT],
-  "103": ["Red Stone of Aja", `[Activate: Main] [Rest this card] [Retire this card] This can only be activated if all cards in your area are [Trait: Battle Tendency] cards and you have <Joseph Joestar> with BP 7000 or more in your area. Choose 1 Character with BP 4500 or more in your opponent's Front Line. It loses its original effects, then place it in the Remove Zone. This effect of <Red Stone of Aja> can only activate once per turn.`, BT],
+  "103": ["Red Stone of Aja", `[Activate: Main] [Rest this card] [Retire this card] This can only be activated if all cards in your area are [Trait: Battle Tendency] cards and you have <Joseph Joestar> with BP 7000 or more in your area. Choose 1 Character with BP 4500 or more in your opponent's Front Line. It loses its original effects, then place it in the Remove Area. This effect of <Red Stone of Aja> can only activate once per turn.`, BT],
   "104": ["Run Awaaaay~", AP2, BT],
   "105": ["Nice to Meet You, Little Rascal~", `Choose 1 Character in your opponent's Front Line and rest it.
 When this card is placed in the Outside Area by your effect, if you have <Joseph Joestar> in your area, draw 1 card.`, BT],

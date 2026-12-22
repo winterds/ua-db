@@ -1,45 +1,45 @@
 ﻿Card Name,Card Number,Rarity,Color,Type,Effect,Energy Cost,AP Cost,Power,Attributes,Generate Energy,Trigger,Image
-Satsuki Kitaoji,UA60BT/ICG-1-001,C,Green,Character,"[Your Turn] If there is a card in your Remove Zone, or you have placed a card from your Remove Zone in the Outside Area this turn, this Character gets BP+1000.",-,1,2000+,-,G,-,sets/ICG/images/UA60BT/UA60BT_ICG-1-001.png
+Satsuki Kitaoji,UA60BT/ICG-1-001,C,Green,Character,"[Your Turn] If there is a card in your Remove Area, or you have placed a card from your Remove Area in the Outside Area this turn, this Character gets BP+1000.",-,1,2000+,-,G,-,sets/ICG/images/UA60BT/UA60BT_ICG-1-001.png
 Satsuki Kitaoji,UA60BT/ICG-1-002,C,Green,Character,"[On Play] Return 1 other Character with Energy Cost 1 or less in your area to your hand. If you cannot, return this Character to your hand.",1,1,1500,-,GG,-,sets/ICG/images/UA60BT/UA60BT_ICG-1-002.png
-Satsuki Kitaoji,UA60BT/ICG-1-003,U,Green,Character,"[On Play] Place up to 2 cards from the top of your Deck in the Remove Zone.
-[Attacking] You may place 1 card from your Remove Zone in the Outside Area. If you do, this Character gets BP+1500 this turn.",3,1,3500+,-,G,-,sets/ICG/images/UA60BT/UA60BT_ICG-1-003.png
+Satsuki Kitaoji,UA60BT/ICG-1-003,U,Green,Character,"[On Play] Place up to 2 cards from the top of your Deck in the Remove Area.
+[Attacking] You may place 1 card from your Remove Area in the Outside Area. If you do, this Character gets BP+1500 this turn.",3,1,3500+,-,G,-,sets/ICG/images/UA60BT/UA60BT_ICG-1-003.png
 Satsuki Kitaoji,UA60BT/ICG-1-004,U,Green,Character,"This Character enters play Active.
-[Activate: Main] [Front Line] [1/Turn] Place 3 cards from your Remove Zone in the Outside Area. If you do, this Character gains [Double Attack] this turn.",5,2,4000,-,G,[Draw],sets/ICG/images/UA60BT/UA60BT_ICG-1-004.png
+[Activate: Main] [Front Line] [1/Turn] Place 3 cards from your Remove Area in the Outside Area. If you do, this Character gains [Double Attack] this turn.",5,2,4000,-,G,[Draw],sets/ICG/images/UA60BT/UA60BT_ICG-1-004.png
 Satsuki Kitaoji,UA60BT/ICG-1-005,R,Green,Character,"[Impact Cancel]
-[Activate: Main] [Front Line] [1/Turn] Place 1 or more cards from your Remove Zone in the Outside Area. Choose up to that many Characters in your area. They get BP+1000 this turn.
-[On Retire] Place this card in the Remove Zone.",3,1,3000+,-,GG,[Active],sets/ICG/images/UA60BT/UA60BT_ICG-1-005.png
-Satsuki Kitaoji,UA60BT/ICG-1-006,SR,Green,Character,"[Attacking] If your opponent has an Active Character in their Front Line, you may place 3 cards from your Remove Zone in the Outside Area. If you do, this Character gets BP+1000 and gains [Damage (2)] this turn.
-When this Character attacks and wins a battle, place up to 1 card from the top of your Deck in the Remove Zone.
-[On Play] You may place 2 cards from your Remove Zone in the Outside Area. If you do, make this Character Active. This effect of <Satsuki Kitaoji> can only activate once per turn.",4,1,4000+,-,G,[Get],sets/ICG/images/UA60BT/UA60BT_ICG-1-006.png
+[Activate: Main] [Front Line] [1/Turn] Place 1 or more cards from your Remove Area in the Outside Area. Choose up to that many Characters in your area. They get BP+1000 this turn.
+[On Retire] Place this card in the Remove Area.",3,1,3000+,-,GG,[Active],sets/ICG/images/UA60BT/UA60BT_ICG-1-005.png
+Satsuki Kitaoji,UA60BT/ICG-1-006,SR,Green,Character,"[Attacking] If your opponent has an Active Character in their Front Line, you may place 3 cards from your Remove Area in the Outside Area. If you do, this Character gets BP+1000 and gains [Damage (2)] this turn.
+When this Character attacks and wins a battle, place up to 1 card from the top of your Deck in the Remove Area.
+[On Play] You may place 2 cards from your Remove Area in the Outside Area. If you do, make this Character Active. This effect of <Satsuki Kitaoji> can only activate once per turn.",4,1,4000+,-,G,[Get],sets/ICG/images/UA60BT/UA60BT_ICG-1-006.png
 Shiori Kurokawa,UA60BT/ICG-1-007,U,Green,Character,"[Impact Cancel]
 [Your Turn] This Character gets BP+1000.",5,1,4000+,-,G,[Active],sets/ICG/images/UA60BT/UA60BT_ICG-1-007.png
 Misuzu Sotomura,UA60BT/ICG-1-009,R,Green,Character,[On Play] [On Retire] Place up to 3 cards other than <Misuzu Sotomura> from your Outside Area at the bottom of your Deck in any order.,-,1,2000,-,G,[Draw],sets/ICG/images/UA60BT/UA60BT_ICG-1-009.png
 Aya Tojo,UA60BT/ICG-1-013,U,Green,Character,"[On Play] Draw 1 card, then place 1 card from your hand in the Outside Area.",-,1,1500,-,G,[Draw],sets/ICG/images/UA60BT/UA60BT_ICG-1-013.png
-Aya Tojo,UA60BT/ICG-1-014,U,Green,Character,"[On Play] You may place 1 or more cards from your Remove Zone in the Outside Area. If you do, add up to 1 Character card without [Raid] with Energy Cost equal to or less than that number from your Outside Area to your hand.",3,1,2500,-,GG,-,sets/ICG/images/UA60BT/UA60BT_ICG-1-014.png
+Aya Tojo,UA60BT/ICG-1-014,U,Green,Character,"[On Play] You may place 1 or more cards from your Remove Area in the Outside Area. If you do, add up to 1 Character card without [Raid] with Energy Cost equal to or less than that number from your Outside Area to your hand.",3,1,2500,-,GG,-,sets/ICG/images/UA60BT/UA60BT_ICG-1-014.png
 Aya Tojo,UA60BT/ICG-1-015,R,Green,Character,"[On Play] Choose up to 1:
-• Place 1 card from the top of your Deck in the Remove Zone.
-• Place 1 card from your Remove Zone in the Outside Area. If you do, draw 1 card.",1,1,1500,-,G,[Draw],sets/ICG/images/UA60BT/UA60BT_ICG-1-015.png
+• Place 1 card from the top of your Deck in the Remove Area.
+• Place 1 card from your Remove Area in the Outside Area. If you do, draw 1 card.",1,1,1500,-,G,[Draw],sets/ICG/images/UA60BT/UA60BT_ICG-1-015.png
 Aya Tojo,UA60BT/ICG-1-016,SR,Green,Character,"[Raid] <Aya Tojo>
-[On Play] Draw 1 card. Place up to 2 cards from the top of your Deck in the Remove Zone. You may place 1 or more cards from your Remove Zone in the Outside Area. If you do, play up to 1 Green Character card with Energy Cost equal to or less than that number and AP Cost 1 from your hand to your area Rested.
-[Activate: Main] [Front Line] [1/Turn] Place 3 cards from your Remove Zone in the Outside Area. If you do, this Character gains ""This Character cannot be blocked by Characters with BP 4000 or more."" this turn.",4,1,4000,-,G,[Raid],sets/ICG/images/UA60BT/UA60BT_ICG-1-016.png
-Tsukasa Nishino,UA60BT/ICG-1-017,C,Green,Character,"[Opponent's Turn] If there is a card in your Remove Zone, or you have placed a card from your Remove Zone in the Outside Area this turn, this Character gains [Impact Cancel] and [Double Block].",2,1,3000,-,G,[Draw],sets/ICG/images/UA60BT/UA60BT_ICG-1-017.png
-Tsukasa Nishino,UA60BT/ICG-1-018,C,Green,Character,"[Your Turn] If there is a card in your Remove Zone, or you have placed a card from your Remove Zone in the Outside Area this turn, this Character gets BP+500.",3,1,3500+,-,G,[Active],sets/ICG/images/UA60BT/UA60BT_ICG-1-018.png
-Tsukasa Nishino,UA60BT/ICG-1-019,C,Green,Character,"[Activate: Main] [Front Line] [1/Turn] Place 2 cards from your Remove Zone in the Outside Area. If you do, this Character gains [Impact (1)] this turn.",4,1,4000,-,G,-,sets/ICG/images/UA60BT/UA60BT_ICG-1-019.png
+[On Play] Draw 1 card. Place up to 2 cards from the top of your Deck in the Remove Area. You may place 1 or more cards from your Remove Area in the Outside Area. If you do, play up to 1 Green Character card with Energy Cost equal to or less than that number and AP Cost 1 from your hand to your area Rested.
+[Activate: Main] [Front Line] [1/Turn] Place 3 cards from your Remove Area in the Outside Area. If you do, this Character gains ""This Character cannot be blocked by Characters with BP 4000 or more."" this turn.",4,1,4000,-,G,[Raid],sets/ICG/images/UA60BT/UA60BT_ICG-1-016.png
+Tsukasa Nishino,UA60BT/ICG-1-017,C,Green,Character,"[Opponent's Turn] If there is a card in your Remove Area, or you have placed a card from your Remove Area in the Outside Area this turn, this Character gains [Impact Cancel] and [Double Block].",2,1,3000,-,G,[Draw],sets/ICG/images/UA60BT/UA60BT_ICG-1-017.png
+Tsukasa Nishino,UA60BT/ICG-1-018,C,Green,Character,"[Your Turn] If there is a card in your Remove Area, or you have placed a card from your Remove Area in the Outside Area this turn, this Character gets BP+500.",3,1,3500+,-,G,[Active],sets/ICG/images/UA60BT/UA60BT_ICG-1-018.png
+Tsukasa Nishino,UA60BT/ICG-1-019,C,Green,Character,"[Activate: Main] [Front Line] [1/Turn] Place 2 cards from your Remove Area in the Outside Area. If you do, this Character gains [Impact (1)] this turn.",4,1,4000,-,G,-,sets/ICG/images/UA60BT/UA60BT_ICG-1-019.png
 Tsukasa Nishino,UA60BT/ICG-1-020,U,Green,Character,"[On Play] Look at the top 3 cards of your Deck, reveal up to 1 Character card among them, and add it to your hand. Place the rest at the bottom of your Deck in any order. If you added a card to your hand, place 1 card from your hand in the Outside Area.",1,1,2000,-,G,-,sets/ICG/images/UA60BT/UA60BT_ICG-1-020.png
 Tsukasa Nishino,UA60BT/ICG-1-021,U,Green,Character,"If this Character is Active, this Character's Generate Energy +[Green].",2,1,2500,-,G+,-,sets/ICG/images/UA60BT/UA60BT_ICG-1-021.png
-Tsukasa Nishino,UA60BT/ICG-1-022,R,Green,Character,[On Play] Look at the top 2 cards of your Deck and place up to 1 of them in the Remove Zone. Place the rest on top of your Deck in any order.,-,1,1500,-,G,[Active],sets/ICG/images/UA60BT/UA60BT_ICG-1-022.png
+Tsukasa Nishino,UA60BT/ICG-1-022,R,Green,Character,[On Play] Look at the top 2 cards of your Deck and place up to 1 of them in the Remove Area. Place the rest on top of your Deck in any order.,-,1,1500,-,G,[Active],sets/ICG/images/UA60BT/UA60BT_ICG-1-022.png
 Tsukasa Nishino,UA60BT/ICG-1-023,SR,Green,Character,"[Raid] <Tsukasa Nishino>
-[On Play] Place up to 3 cards from the top of your Deck in the Remove Zone. You may place 1 or more cards from your Remove Zone in the Outside Area. If you do, choose up to 1 Character in your opponent's Front Line with Energy Cost equal to or less than that number and return it to its owner's hand.
-[Activate: Main] [Front Line] [1/Turn] Place 3 cards from your Remove Zone in the Outside Area. If you do, this Character gains [Impact (1)] this turn.",4,1,4000,-,G,[Raid],sets/ICG/images/UA60BT/UA60BT_ICG-1-023.png
+[On Play] Place up to 3 cards from the top of your Deck in the Remove Area. You may place 1 or more cards from your Remove Area in the Outside Area. If you do, choose up to 1 Character in your opponent's Front Line with Energy Cost equal to or less than that number and return it to its owner's hand.
+[Activate: Main] [Front Line] [1/Turn] Place 3 cards from your Remove Area in the Outside Area. If you do, this Character gains [Impact (1)] this turn.",4,1,4000,-,G,[Raid],sets/ICG/images/UA60BT/UA60BT_ICG-1-023.png
 Chinami Hashimoto,UA60BT/ICG-1-024,U,Green,Character,"When this Active Character is chosen by an opponent's Character effect, Rest this Character.
 [Front Line] If this Character is Active, Characters in your Front Line other than <Chinami Hashimoto> cannot be chosen by your opponent's Character effects.",-,1,1500,-,G,[Draw],sets/ICG/images/UA60BT/UA60BT_ICG-1-024.png
 Yui Minamito,UA60BT/ICG-1-027,U,Green,Character,[Impact Cancel],-,1,1500,-,G,[Active],sets/ICG/images/UA60BT/UA60BT_ICG-1-027.png
-Yui Minamito,UA60BT/ICG-1-028,U,Green,Character,"[Activate: Main] [1/Turn] You may place 1 card from your Remove Zone in the Outside Area. If you do, this Character's Generate Energy +[Green] this turn.",2,1,3000,-,G+,[Draw],sets/ICG/images/UA60BT/UA60BT_ICG-1-028.png
-Yui Minamito,UA60BT/ICG-1-029,R,Green,Character,"[On Play] Look at the top 2 cards of your Deck, add 1 of them to your hand, and place the rest in the Remove Zone.",2,1,1500,-,G,-,sets/ICG/images/UA60BT/UA60BT_ICG-1-029.png
+Yui Minamito,UA60BT/ICG-1-028,U,Green,Character,"[Activate: Main] [1/Turn] You may place 1 card from your Remove Area in the Outside Area. If you do, this Character's Generate Energy +[Green] this turn.",2,1,3000,-,G+,[Draw],sets/ICG/images/UA60BT/UA60BT_ICG-1-028.png
+Yui Minamito,UA60BT/ICG-1-029,R,Green,Character,"[On Play] Look at the top 2 cards of your Deck, add 1 of them to your hand, and place the rest in the Remove Area.",2,1,1500,-,G,-,sets/ICG/images/UA60BT/UA60BT_ICG-1-029.png
 Yui Minamito,UA60BT/ICG-1-030,SR,Green,Character,"[On Play] [Energy Line] Make this Character Active.
 [Activate: Main] [Rest this card] Choose 1. You cannot choose an effect <Yui Minamito> has already chosen this turn.
-• Place 1 card from the top of your Deck in the Remove Zone.
-• Place 1 card from your Remove Zone in the Outside Area. If you do, choose up to 1 other Character in your area. It gets BP+1000 this turn.",3,1,3000,-,GG,[Color],sets/ICG/images/UA60BT/UA60BT_ICG-1-030.png
+• Place 1 card from the top of your Deck in the Remove Area.
+• Place 1 card from your Remove Area in the Outside Area. If you do, choose up to 1 other Character in your area. It gets BP+1000 this turn.",3,1,3000,-,GG,[Color],sets/ICG/images/UA60BT/UA60BT_ICG-1-030.png
 Kozue Mukai,UA60BT/ICG-1-031,U,Green,Character,"[Front Line] When this Character would leave the area or have its BP reduced by an opponent's effect, you may move it to the Energy Line instead.",-,1,1500,-,G,[Active],sets/ICG/images/UA60BT/UA60BT_ICG-1-031.png
 Satsuki Kitaoji,UA60BT/ICG-1-044,R,Red,Character,"[Attacking] You may make the direct damage dealt by this attack 0. If you do, choose up to 1 other <Satsuki Kitaoji> with Energy Cost 5 or less in your area and make it Active. This effect of <Satsuki Kitaoji> can only activate once per turn.",2,1,3000,-,R,[Color],sets/ICG/images/UA60BT/UA60BT_ICG-1-044.png
 Satsuki Kitaoji,UA60BT/ICG-1-046,SR,Red,Character,"This card can only Raid if you have 3 or more <Satsuki Kitaoji> in your area.

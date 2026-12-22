@@ -66,7 +66,7 @@ When this Character is Raided, place this card (the Raid source) face down under
   "031": ["Hol Horse", `[Impact Cancel]
 [Your Turn] If you have <DIO> or <Dio Brando> in your area, this Character gets BP+1000.`, "DIO's Minion"],
   "032": ["Mariah", `[Activate: Main] [1/Turn] Choose 1 <DIO>, <Dio Brando> or other Character with "DIO" in its traits and move it to the Energy Line.`, "DIO's Minion"],
-  "033": ["Vanilla Ice", `[Your Turn] Your opponent's Characters that lose a battle against this Character are placed in the Remove Zone instead of the Outside Area.
+  "033": ["Vanilla Ice", `[Your Turn] Your opponent's Characters that lose a battle against this Character are placed in the Remove Area instead of the Outside Area.
 [Your Turn] If you have <DIO> or <Dio Brando> in your area, this Character gets BP+500.
 [Activate: Main] Move this Character to the other Line. This effect of <Vanilla Ice> can only activate once per turn.`, "Vampire/DIO's Minion"],
   "034": ["WRYYYYYYYYYY~~~", `Choose up to 2 of your AP cards and make them Active.`, "Vampire"],

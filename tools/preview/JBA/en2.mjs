@@ -2,11 +2,11 @@
 const SC = "Stardust Crusaders";
 const AP2 = `Choose up to 2 of your AP cards and make them Active.`;
 const AVDOL_COLOR = `[Outside Area] When you would activate a Green [Color] trigger, you may instead "add this card from your Outside Area to your hand, and play up to 1 Green Character card with the "Stardust Crusaders" trait, Energy Cost 2 or less and AP Cost 1 from your hand to your area Active."`;
-const REMOVE_ZONE_MOVE = `[Activate: Main] [Remove Zone] Move 1 Character in your Front Line to the Energy Line. If you do, choose up to 1 Character in your area. It gets BP+1000 this turn. Place this card on the bottom of your Deck.`;
+const REMOVE_ZONE_MOVE = `[Activate: Main] [Remove Area] Move 1 Character in your Front Line to the Energy Line. If you do, choose up to 1 Character in your area. It gets BP+1000 this turn. Place this card on the bottom of your Deck.`;
 export default {
   "036": ["Anne", `[On Play] Return 1 other Character card with Energy Cost 1 or less in your area to your hand. If you cannot, return this Character to your hand.`, SC],
   "037": ["Iggy", `If there are no cards in your area, reduce the Energy Cost of this card in your hand by [Green ×2].
-[On Retire] Place this card in the Remove Zone.
+[On Retire] Place this card in the Remove Area.
 ${REMOVE_ZONE_MOVE}`, SC],
   "038": ["Iggy", `[On Play] Choose 1:
 • You may place 1 [Trait: Stardust Crusaders] card from your hand in the Outside Area. If you do, look at the top card of your Deck and place it on the top or bottom of your Deck, then draw 1 card.
@@ -19,20 +19,20 @@ ${REMOVE_ZONE_MOVE}`, SC],
 [On Play] Draw 1 card, then place 1 card from your hand in the Outside Area.`, SC],
   "042": ["Noriaki Kakyoin", `${AVDOL_COLOR}
 [On Play] Look at the top card of your Deck and place it on the top of your Deck or in the Outside Area.`, SC],
-  "043": ["Noriaki Kakyoin", `[Activate: Main] [Remove Zone] [Discard 1] Draw 1 card, or choose up to 1 Character in your area; it gains Generate Energy +[Green] this turn. Place this card on the bottom of your Deck. This effect of <Noriaki Kakyoin> can only activate once per turn.
+  "043": ["Noriaki Kakyoin", `[Activate: Main] [Remove Area] [Discard 1] Draw 1 card, or choose up to 1 Character in your area; it gains Generate Energy +[Green] this turn. Place this card on the bottom of your Deck. This effect of <Noriaki Kakyoin> can only activate once per turn.
 [Raid] <Noriaki Kakyoin>
 This Character also generates Energy while in the Front Line.
 [Activate: Main] [Front Line] [1/Turn] All Characters with BP 2500 or more in your opponent's Front Line get BP-2000 this turn.
-[On Retire] Place this card in the Remove Zone.`, SC],
+[On Retire] Place this card in the Remove Area.`, SC],
   "044": ["Jotaro Kujo", "-", SC],
   "045": ["Jotaro Kujo", "-", SC],
   "046": ["Jotaro Kujo", `When this Character is Raided, you may place 1 card from your hand in the Outside Area. If you do, draw 1 card, and the Raiding Character gains "This Character cannot be chosen by your opponent's effects." this turn. If the card placed in the Outside Area has "ORA ORA" in its card name, the Raiding Character also gains "[Attacking] [1/Turn] You may make this Character Active." this turn.`, SC],
   "047": ["Jotaro Kujo", `[Raid] <Jotaro Kujo>
 [1/Turn] When this Character is Rested while Active, you may make this Character Active.
 [On Play] Choose up to 1 Character in your opponent's Front Line and retire it.`, SC],
-  "048": ["Jean Pierre Polnareff", `[Your Turn] If you have <Iggy> or <Muhammad Avdol> in your Outside Area or Remove Zone, this Character gets BP+1500.`, SC],
+  "048": ["Jean Pierre Polnareff", `[Your Turn] If you have <Iggy> or <Muhammad Avdol> in your Outside Area or Remove Area, this Character gets BP+1500.`, SC],
   "049": ["Jean Pierre Polnareff", `[On Play] Look at the top 2 cards of your Deck and place up to 1 [Trait: Stardust Crusaders] card in the Outside Area. Return the rest to the top of your Deck in any order.`, SC],
-  "050": ["Jean Pierre Polnareff", `When this Character is Raided, if you have <Iggy> in your Outside Area or Remove Zone, choose up to 1 <Jean Pierre Polnareff> in your area. It gets BP+1000 and "This Character cannot be chosen by your opponent's effects." this turn. If you have <Muhammad Avdol> in your Outside Area or Remove Zone, draw 1 card.`, SC],
+  "050": ["Jean Pierre Polnareff", `When this Character is Raided, if you have <Iggy> in your Outside Area or Remove Area, choose up to 1 <Jean Pierre Polnareff> in your area. It gets BP+1000 and "This Character cannot be chosen by your opponent's effects." this turn. If you have <Muhammad Avdol> in your Outside Area or Remove Area, draw 1 card.`, SC],
   "051": ["Jean Pierre Polnareff", `If there is an open space in your Front Line, this Character can attack from the Energy Line.
 [Attacking] [Energy Line] Move this Character to the Front Line.
 [Raid] <Jean Pierre Polnareff>
@@ -45,7 +45,7 @@ At the end of this Character's attack, you may place this Character's Raid sourc
 [On Retire] If you have <Jean Pierre Polnareff> in your area, draw 1 card.`, SC],
   "056": ["Muhammad Avdol", `[On Play] Look at the top 4 cards of your Deck, reveal up to 1 Character card with the "Stardust Crusaders" trait and add it to your hand. Place the rest on the bottom of your Deck in any order. If a card was added to your hand, place 1 card from your hand in the Outside Area.`, SC],
   "057": ["Muhammad Avdol", `[Activate: Main] [Rest this card] [Retire this card] Play up to 1 Green Character card with the "Stardust Crusaders" trait and Energy Cost 1 or less from your Outside Area to your area Rested.
-[On Retire] Place this card in the Remove Zone.
+[On Retire] Place this card in the Remove Area.
 ${REMOVE_ZONE_MOVE}`, SC],
   "058": ["Holy Kujo", `This card is played Active.
 [Activate: Main] [Rest this card] [1/Turn] Rest 1 Active Character in your Front Line. If you do, this card gains Generate Energy +[Green] this turn.`, SC],
@@ -58,7 +58,7 @@ ${REMOVE_ZONE_MOVE}`, SC],
 Choose 1:
 • Choose 1 Character with BP 5000 or less in your opponent's Front Line and retire it.
 • If you have 8 or more Energy, draw 1 card, then choose up to 1 <Jotaro Kujo> in your area. It gets BP+1000 and gains "[Attacking] [1/Turn] You may make this Character Active." this turn.`, SC],
-  "062": ["\"I Shall Send You to the Depths of Despair\"", `Choose 1 Character with BP 2000 or less in your opponent's Front Line and retire it. If you have <Jean Pierre Polnareff> in your area, choose one with BP 5000 or less instead. If you have <Iggy> in your Outside Area or Remove Zone and <Muhammad Avdol> in your Outside Area or Remove Zone, choose up to 1 Character in your area. It gets BP+1000 this turn.`, SC],
+  "062": ["\"I Shall Send You to the Depths of Despair\"", `Choose 1 Character with BP 2000 or less in your opponent's Front Line and retire it. If you have <Jean Pierre Polnareff> in your area, choose one with BP 5000 or less instead. If you have <Iggy> in your Outside Area or Remove Area and <Muhammad Avdol> in your Outside Area or Remove Area, choose up to 1 Character in your area. It gets BP+1000 this turn.`, SC],
   "063": ["Stardust Crusaders", `Look at cards from the top of your Deck equal to your Energy, reveal up to 6 Character cards with the "Stardust Crusaders" trait, each with a different card name, and add them to your hand. Place the rest on the bottom of your Deck in any order.`, SC],
   "064": ["Bravo! Oh... Bravo!!", AP2, SC],
   "065": ["Merci Beaucoup, How Kind of You to Introduce Yourself.........", AP2, SC],
