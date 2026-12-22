@@ -353,10 +353,13 @@
   .qty-val { font-size: 18px; font-weight: 700; font-family: 'Share Tech Mono', monospace; min-width: 30px; text-align: center; }
 
   /* DECK PANEL */
-  .deck-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+  .deck-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
   .deck-header h3 { font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted); }
   .deck-count { font-family: 'Share Tech Mono', monospace; font-size: 18px; font-weight: 700; }
   .deck-count.full { color: var(--accent); }
+  .deck-select { flex: 1; min-width: 0; max-width: none; padding: 6px 28px 6px 10px; font-size: 13px; font-weight: 600; }
+  .deck-switcher { display: flex; gap: 4px; margin-bottom: 12px; }
+  .deck-switcher .deck-clear-btn { flex: 1; padding: 5px 4px; font-size: 11px; letter-spacing: .5px; }
   .deck-list { display: flex; flex-direction: column; gap: 6px; overflow-y: auto; flex: 1; }
   .deck-item { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; display: flex; align-items: center; gap: 8px; cursor: pointer; transition: border-color .15s, background .15s; }
   .deck-item:hover { border-color: var(--border-glow); background: var(--surface); }
@@ -390,6 +393,7 @@
   .vchart-label { font-size: 9px; color: var(--text-muted); margin-top: 5px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
   .deck-actions { display: flex; gap: 8px; margin-top: 10px; }
   .deck-clear-btn { flex: 1; background: var(--surface2); border: 1px solid var(--border); color: var(--text-muted); border-radius: 6px; padding: 8px; font-family: inherit; font-size: 12px; cursor: pointer; transition: all .15s; letter-spacing: 1px; }
+  .deck-panel .deck-actions .deck-clear-btn { padding: 8px 4px; letter-spacing: .5px; white-space: nowrap; }
   .deck-clear-btn:hover { border-color: var(--accent); color: var(--accent); }
 
   /* LOADING / ERROR / EMPTY */
@@ -410,6 +414,12 @@
   .tts-note { font-size: 11px; color: var(--text-muted); text-align: center; line-height: 1.5; }
   .tts-box .deck-actions { margin-top: 0; }
   .tts-go { border-color: var(--accent); color: var(--accent); }
+  .ui-dialog-msg { font-size: 13px; color: var(--text-muted); line-height: 1.5; margin: 0; white-space: pre-line; }
+  .ui-dialog-msg b { color: var(--text); }
+  .tts-field input:focus { outline: none; border-color: var(--accent); }
+  .import-text { background: var(--surface2); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 8px; font-family: 'Share Tech Mono', monospace; font-size: 13px; min-height: 200px; resize: vertical; }
+  .import-text:focus { outline: none; border-color: var(--accent); }
+  .ui-dialog-ok.danger { background: var(--accent); border-color: var(--accent); color: #fff; }
   .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px); z-index: 300; background: var(--surface); border: 1px solid var(--accent); border-radius: 8px; padding: 10px 18px; font-size: 13px; opacity: 0; transition: all .3s; pointer-events: none; white-space: nowrap; }
   .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
@@ -643,8 +653,14 @@
   <!-- RIGHT: DECK LIST -->
   <aside class="deck-panel panel">
     <div class="deck-header">
-      <h3>My Deck</h3>
+      <select class="set-select deck-select" id="deck-select" onchange="switchDeck(this.value)" title="Switch deck"></select>
       <div class="deck-count" id="deck-count">0 / 50</div>
+    </div>
+    <div class="deck-switcher">
+      <button class="deck-clear-btn" onclick="newDeck()" title="Start a new empty deck">New</button>
+      <button class="deck-clear-btn" onclick="renameDeck()" title="Rename this deck">Rename</button>
+      <button class="deck-clear-btn" onclick="duplicateDeck()" title="Copy this deck into a new one">Copy</button>
+      <button class="deck-clear-btn" onclick="deleteDeck()" title="Delete this deck">Delete</button>
     </div>
     <div class="deck-tabs">
       <button class="deck-tab active" id="tab-deck" onclick="switchDeckTab('deck')">Deck</button>
@@ -661,6 +677,7 @@
       </div>
     </div>
     <div class="deck-actions">
+      <button class="deck-clear-btn" onclick="openImportDialog()">Import</button>
       <button class="deck-clear-btn" onclick="exportDeck()">Export</button>
       <button class="deck-clear-btn" onclick="openTtsDialog()">TTS</button>
       <button class="deck-clear-btn" onclick="clearDeck()">Clear Deck</button>
@@ -670,6 +687,39 @@
 </div>
 
 <div class="toast" id="toast"></div>
+
+<!-- Themed confirm / text-input dialog (see uiDialog) -->
+<div class="tts-modal" id="ui-dialog" onclick="if (event.target === this) closeUiDialog(null)">
+  <div class="tts-box" role="dialog" aria-modal="true" aria-labelledby="ui-dialog-title">
+    <h3 id="ui-dialog-title"></h3>
+    <p class="ui-dialog-msg" id="ui-dialog-msg"></p>
+    <label class="tts-field" id="ui-dialog-field">
+      <input id="ui-dialog-input" type="text" maxlength="60" autocomplete="off">
+    </label>
+    <div class="deck-actions">
+      <button class="deck-clear-btn" onclick="closeUiDialog(null)">Cancel</button>
+      <button class="deck-clear-btn tts-go ui-dialog-ok" id="ui-dialog-ok" onclick="submitUiDialog()">OK</button>
+    </div>
+  </div>
+</div>
+
+<!-- Import a deck list from text -->
+<div class="tts-modal" id="import-modal" onclick="if (event.target === this) closeImportDialog()">
+  <div class="tts-box" role="dialog" aria-modal="true" aria-labelledby="import-title">
+    <h3 id="import-title">Import deck</h3>
+    <label class="tts-field">Deck name
+      <input id="import-name" type="text" maxlength="60" autocomplete="off">
+    </label>
+    <label class="tts-field"><span>Deck list — one card per line, e.g. <b>4 x UA62BT/JBA-1-010</b></span>
+      <textarea id="import-text" class="import-text" spellcheck="false" placeholder="// Main Deck&#10;4 x UA62BT/JBA-1-010&#10;4 x UA62BT/JBA-1-011"></textarea>
+    </label>
+    <div class="tts-note">The cards go into a new deck in this set.</div>
+    <div class="deck-actions">
+      <button class="deck-clear-btn" onclick="closeImportDialog()">Cancel</button>
+      <button class="deck-clear-btn tts-go" onclick="importDeck()">Import</button>
+    </div>
+  </div>
+</div>
 
 <!-- Tabletop Simulator export dialog -->
 <div class="tts-modal" id="tts-modal" onclick="if (event.target === this) closeTtsDialog()">
@@ -735,7 +785,9 @@ function setDetailArt(i) {
 function entryArt(entry) {
   return cardArts(entry.card)[entry.art || 0] || entry.card['Image'] || '';
 }
-let deck = {};                // { cardNumber: { count, card, art } } — art: 0 = original, 1+ = Alt Images
+let deck = {};                // the active deck: { cardNumber: { count, card, art } } — art: 0 = original, 1+ = Alt Images
+let decks = [];               // every deck of the current set: [{ id, name, cards }] — cards in storage form (see deckToPlain)
+let activeDeckId = null;
 let currentSetId = null;
 
 // Card type in any language → its English key (filters, deck sort). The Type text itself stays as
@@ -837,32 +889,182 @@ function addSkeletonCards(set) {
 }
 
 // ── DECK PERSISTENCE (localStorage) ──
-function deckStorageKey() {
-  return `ua_deck_${currentSetId}`;
+// Each set keeps a list of decks under ua_decks_<set>: { active, decks: [{ id, name, cards }] }.
+// cards: { cardNumber: count } or { cardNumber: { n, art } } when a parallel art is chosen.
+// A set saved before multiple decks existed (ua_deck_<set>) becomes its "Deck 1".
+function decksStorageKey() { return `ua_decks_${currentSetId}`; }
+function legacyDeckStorageKey() { return `ua_deck_${currentSetId}`; }
+function deckToPlain(d) {
+  const plain = {};
+  Object.entries(d).forEach(([num, e]) => { plain[num] = e.art ? { n: e.count, art: e.art } : e.count; });
+  return plain;
 }
+function plainToDeck(plain) {
+  const d = {};
+  // allData may have jp/en/th — find card data from whichever lang is loaded
+  const allCards = [...(allData[lang]||[]), ...(allData.en||[]), ...(allData.jp||[]), ...(allData.th||[])];
+  Object.entries(plain || {}).forEach(([num, v]) => {
+    const count = typeof v === 'number' ? v : Number(v && v.n) || 0;
+    const art = typeof v === 'number' ? 0 : Number(v && v.art) || 0;
+    const card = allCards.find(c => c['Card Number'] === num);
+    if (card && !isSkeleton(card) && count > 0) d[num] = { count, card, art };
+  });
+  return d;
+}
+function newDeckId() {
+  let id;
+  do { id = 'd' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); }
+  while (decks.some(d => d.id === id));
+  return id;
+}
+function activeDeckRecord() { return decks.find(d => d.id === activeDeckId); }
 function saveDeckToStorage() {
   if (!currentSetId) return;
-  const plain = {};
-  // count only for the original art (same format as before), { n, art } when a parallel art is chosen
-  Object.entries(deck).forEach(([num, e]) => { plain[num] = e.art ? { n: e.count, art: e.art } : e.count; });
-  try { localStorage.setItem(deckStorageKey(), JSON.stringify(plain)); } catch (e) {}
+  const rec = activeDeckRecord();
+  if (rec) rec.cards = deckToPlain(deck);
+  try { localStorage.setItem(decksStorageKey(), JSON.stringify({ active: activeDeckId, decks })); } catch (e) {}
 }
 function loadDeckFromStorage() {
-  deck = {};
+  deck = {}; decks = []; activeDeckId = null;
   if (!currentSetId) return;
   try {
-    const raw = localStorage.getItem(deckStorageKey());
-    if (!raw) return;
-    const plain = JSON.parse(raw);
-    // allData may have jp/en/th — find card data from whichever lang is loaded
-    const allCards = [...(allData.en||[]), ...(allData.jp||[]), ...(allData.th||[])];
-    Object.entries(plain).forEach(([num, v]) => {
-      const count = typeof v === 'number' ? v : Number(v && v.n) || 0;
-      const art = typeof v === 'number' ? 0 : Number(v && v.art) || 0;
-      const card = allCards.find(c => c['Card Number'] === num);
-      if (card && count > 0) deck[num] = { count, card, art };
-    });
+    const saved = JSON.parse(localStorage.getItem(decksStorageKey()) || 'null');
+    if (saved && Array.isArray(saved.decks)) {
+      decks = saved.decks.filter(d => d && d.id).map(d => ({ id: String(d.id), name: String(d.name || 'Deck'), cards: d.cards || {} }));
+      activeDeckId = saved.active;
+    } else {
+      const legacy = JSON.parse(localStorage.getItem(legacyDeckStorageKey()) || 'null');
+      if (legacy && Object.keys(legacy).length) decks = [{ id: 'd1', name: 'Deck 1', cards: legacy }];
+    }
   } catch (e) {}
+  if (!decks.length) decks = [{ id: 'd1', name: 'Deck 1', cards: {} }];
+  if (!decks.some(d => d.id === activeDeckId)) activeDeckId = decks[0].id;
+  deck = plainToDeck(activeDeckRecord().cards);
+}
+
+// ── MULTIPLE DECKS ──
+function renderDeckSelect() {
+  const sel = document.getElementById('deck-select');
+  if (!sel) return;
+  sel.innerHTML = decks.map(d => {
+    const n = d.id === activeDeckId ? deckTotal()
+      : Object.values(d.cards || {}).reduce((t, v) => t + (typeof v === 'number' ? v : Number(v && v.n) || 0), 0);
+    return `<option value="${escHtml(d.id)}">${escHtml(d.name)} (${n})</option>`;
+  }).join('');
+  sel.value = activeDeckId;
+}
+function afterDeckSwitch() {
+  saveDeckToStorage();
+  renderDeck();
+  if (selectedCard) renderDetail();
+  renderCardList();
+}
+function switchDeck(id) {
+  if (id === activeDeckId || !decks.some(d => d.id === id)) return;
+  saveDeckToStorage();               // keep the deck being left
+  activeDeckId = id;
+  deck = plainToDeck(activeDeckRecord().cards);
+  afterDeckSwitch();
+}
+function uniqueDeckName(base) {
+  const names = new Set(decks.map(d => d.name));
+  if (!names.has(base)) return base;
+  let i = 2;
+  while (names.has(`${base} (${i})`)) i++;
+  return `${base} (${i})`;
+}
+// ── THEMED DIALOG (replaces the browser's confirm/prompt) ──
+// uiDialog({ title, message, input, ok, danger }) → Promise: the typed text (input dialogs), true (confirm), or null when cancelled.
+let uiDialogState = null;
+function uiDialog({ title, message = "", input = null, ok = "OK", danger = false }) {
+  if (uiDialogState) closeUiDialog(null);
+  const el = id => document.getElementById(id);
+  el("ui-dialog-title").textContent = title;
+  el("ui-dialog-msg").innerHTML = message;
+  el("ui-dialog-msg").style.display = message ? "" : "none";
+  el("ui-dialog-field").style.display = input === null ? "none" : "";
+  el("ui-dialog-input").value = input === null ? "" : input;
+  el("ui-dialog-ok").textContent = ok;
+  el("ui-dialog-ok").classList.toggle("danger", danger);
+  el("ui-dialog").classList.add("open");
+  return new Promise(resolve => {
+    uiDialogState = { resolve, input: input !== null, prevFocus: document.activeElement };
+    setTimeout(() => { if (input !== null) { el("ui-dialog-input").focus(); el("ui-dialog-input").select(); } else el("ui-dialog-ok").focus(); }, 0);
+  });
+}
+function submitUiDialog() {
+  if (!uiDialogState) return;
+  closeUiDialog(uiDialogState.input ? document.getElementById("ui-dialog-input").value : true);
+}
+function closeUiDialog(result) {
+  const st = uiDialogState;
+  if (!st) return;
+  uiDialogState = null;
+  document.getElementById("ui-dialog").classList.remove("open");
+  if (st.prevFocus && st.prevFocus.focus) try { st.prevFocus.focus(); } catch (e) {}
+  st.resolve(result);
+}
+document.addEventListener("keydown", e => {
+  if (!uiDialogState) return;
+  if (e.key === "Escape") { e.preventDefault(); closeUiDialog(null); }
+  else if (e.key === "Enter") { e.preventDefault(); submitUiDialog(); }
+});
+
+// Asks for a deck name; null when cancelled, empty or already used by another deck of this set
+async function askDeckName(title, def, ownId, ok = "Save") {
+  const name = await uiDialog({ title, input: def, ok });
+  if (name === null) return null;
+  const n = name.trim().slice(0, 60);
+  if (!n) return null;
+  if (decks.some(d => d.id !== ownId && d.name === n)) { showToast(`A deck named "${n}" already exists`); return null; }
+  return n;
+}
+async function newDeck() {
+  saveDeckToStorage();
+  let i = decks.length + 1;
+  while (decks.some(d => d.name === `Deck ${i}`)) i++;
+  const name = await askDeckName('New deck', `Deck ${i}`, null, 'Create');
+  if (!name) return;
+  const rec = { id: newDeckId(), name, cards: {} };
+  decks.push(rec);
+  activeDeckId = rec.id;
+  deck = {};
+  afterDeckSwitch();
+  showToast(`Created "${rec.name}"`);
+}
+async function renameDeck() {
+  const rec = activeDeckRecord();
+  if (!rec) return;
+  const name = await askDeckName('Rename deck', rec.name, rec.id);
+  if (!name || name === rec.name) return;
+  rec.name = name;
+  saveDeckToStorage();
+  renderDeckSelect();
+}
+function duplicateDeck() {
+  saveDeckToStorage();
+  const src = activeDeckRecord();
+  if (!src) return;
+  const rec = { id: newDeckId(), name: uniqueDeckName(`${src.name} copy`), cards: JSON.parse(JSON.stringify(src.cards || {})) };
+  decks.splice(decks.indexOf(src) + 1, 0, rec);
+  activeDeckId = rec.id;
+  deck = plainToDeck(rec.cards);
+  afterDeckSwitch();
+  showToast(`Copied to "${rec.name}"`);
+}
+async function deleteDeck() {
+  const rec = activeDeckRecord();
+  if (!rec) return;
+  if (!await uiDialog({ title: 'Delete deck', message: `Delete <b>${escHtml(rec.name)}</b>? This cannot be undone.`, ok: 'Delete', danger: true })) return;
+  if (activeDeckRecord() !== rec) return; // switched decks while the dialog was open
+  const i = decks.indexOf(rec);
+  decks.splice(i, 1);
+  try { localStorage.removeItem(ttsStorageKey(rec.id)); } catch (e) {}
+  if (!decks.length) decks.push({ id: newDeckId(), name: 'Deck 1', cards: {} });
+  activeDeckId = decks[Math.min(i, decks.length - 1)].id;
+  deck = plainToDeck(activeDeckRecord().cards);
+  afterDeckSwitch();
+  showToast(`Deleted "${rec.name}"`);
 }
 
 async function fetchCSV(path) {
@@ -1512,9 +1714,9 @@ function deckQtyChange(cardNumber, delta) {
   renderCardList();
 }
 
-function clearDeck() {
+async function clearDeck() {
   if (!Object.keys(deck).length) return;
-  if (!confirm('Clear the entire deck?')) return;
+  if (!await uiDialog({ title: 'Clear deck', message: `Remove every card from <b>${escHtml(activeDeckRecord() ? activeDeckRecord().name : 'this deck')}</b>?`, ok: 'Clear', danger: true })) return;
   deck = {};
   saveDeckToStorage();
   renderDeck();
@@ -1538,6 +1740,68 @@ function exportDeck() {
   });
 }
 
+
+// ── IMPORT FROM TEXT ──
+// Reads lines like "4 x UA62BT/JBA-1-010" (the Export format; "4x", "4 ×" and "UA62BT/JBA-1-010 x4" work too).
+// Blank lines and "//" comments are skipped.
+function parseDeckText(text) {
+  const counts = new Map(), bad = [];
+  text.split(/\r?\n/).forEach(raw => {
+    const line = raw.trim();
+    if (!line || line.startsWith("//") || line.startsWith("#")) return;
+    let m = line.match(/^(\d+)\s*[x×*]?\s+(\S+)$/i) || line.match(/^(\d+)\s*[x×*]\s*(\S+)$/i);
+    let n, num;
+    if (m) { n = +m[1]; num = m[2]; }
+    else if ((m = line.match(/^(\S+)\s+[x×*]\s*(\d+)$/i))) { n = +m[2]; num = m[1]; }
+    else { bad.push(line); return; }
+    if (n > 0) counts.set(num, (counts.get(num) || 0) + n);
+  });
+  return { counts, bad };
+}
+function openImportDialog() {
+  let i = decks.length + 1;
+  while (decks.some(d => d.name === `Imported ${i}`)) i++;
+  document.getElementById("import-name").value = `Imported ${i}`;
+  document.getElementById("import-text").value = "";
+  document.getElementById("import-modal").classList.add("open");
+  document.getElementById("import-text").focus();
+}
+function closeImportDialog() { document.getElementById("import-modal").classList.remove("open"); }
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && document.getElementById("import-modal").classList.contains("open")) closeImportDialog();
+});
+function importDeck() {
+  const name = document.getElementById("import-name").value.trim().slice(0, 60);
+  if (!name) { showToast("Enter a deck name"); return; }
+  if (decks.some(d => d.name === name)) { showToast(`A deck named "${name}" already exists`); return; }
+  const { counts, bad } = parseDeckText(document.getElementById("import-text").value);
+  if (!counts.size) { showToast(bad.length ? "No card lines found — use \"4 x CARD-NUMBER\"" : "Paste a deck list first"); return; }
+  const imported = {}, notFound = [], trimmed = [];
+  let total = 0;
+  for (const [num, want] of counts) {
+    const c = cards.find(x => x["Card Number"] === num) || cards.find(x => x["Card Number"].toUpperCase() === num.toUpperCase());
+    if (!c || isSkeleton(c)) { notFound.push(num); continue; }
+    let n = Math.min(want, maxCopies(c), DECK_MAX_TOTAL - total);
+    if (n < want) trimmed.push(c["Card Number"]);
+    if (n <= 0) continue;
+    const key = c["Card Number"];
+    imported[key] = { count: (imported[key]?.count || 0) + n, card: c, art: 0 };
+    total += n;
+  }
+  if (!total) { showToast(`None of these cards are in this set (${notFound.slice(0, 3).join(", ")}${notFound.length > 3 ? "…" : ""})`); return; }
+  saveDeckToStorage();
+  const rec = { id: newDeckId(), name, cards: {} };
+  decks.push(rec);
+  activeDeckId = rec.id;
+  deck = imported;
+  afterDeckSwitch();
+  closeImportDialog();
+  const notes = [];
+  if (notFound.length) notes.push(`${notFound.length} not in this set`);
+  if (trimmed.length) notes.push(`${trimmed.length} cut to the copy/deck limit`);
+  if (bad.length) notes.push(`${bad.length} unreadable line${bad.length > 1 ? "s" : ""}`);
+  showToast(`Imported ${total} cards into "${name}"` + (notes.length ? ` — ${notes.join(", ")}` : ""));
+}
 
 function switchDeckTab(tab) {
   document.getElementById('tab-deck').classList.toggle('active', tab === 'deck');
@@ -1567,6 +1831,7 @@ function renderDeck() {
   const countEl = document.getElementById('deck-count');
   countEl.textContent = `${total} / ${DECK_MAX_TOTAL}`;
   countEl.classList.toggle('full', total >= DECK_MAX_TOTAL);
+  renderDeckSelect();
 
   const listEl = document.getElementById('deck-list');
   const entries = Object.entries(deck);
@@ -1827,15 +2092,15 @@ function ttsEntries() {
   }));
 }
 
-function ttsStorageKey() { return `ua_tts_${currentSetId}`; }
+function ttsStorageKey(id = activeDeckId) { return `ua_tts_${currentSetId}_${id}`; }
 
 function openTtsDialog() {
   const entries = ttsEntries();
   if (!entries.length) { showToast('Deck is empty'); return; }
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(ttsStorageKey()) || '{}'); } catch (e) {}
-  const set = manifest && manifest.sets.find(s => s.id === currentSetId);
-  document.getElementById('tts-name').value = saved.name || `${set ? (set.name || set.id) : 'UA'} Deck`;
+  const rec = activeDeckRecord();
+  document.getElementById('tts-name').value = saved.name || (rec ? rec.name : 'UA Deck');
   const sel = document.getElementById('tts-profile');
   sel.innerHTML = entries.map(e => `<option value="${escHtml(e.num)}">${escHtml(e.card['Card Name'])} (${escHtml(e.num)})</option>`).join('');
   sel.value = entries.some(e => e.num === saved.profile) ? saved.profile : entries[0].num;

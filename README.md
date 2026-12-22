@@ -58,6 +58,16 @@ A CSV that is not in the manifest (for example `sets/IMC/IMC-1_JP.csv`) is kept 
   The card detail view then shows Base / P1 / P2 buttons. Leave it empty, or leave the column out, when a card has none.
 - The same card number can appear once per product (for example `UA59BT/UPD-1-078` and `UA59ST/UPD-1-078`), each with its own picture.
 
+## Decks
+
+Each set can hold any number of decks. The menu at the top of the deck panel switches between them, and
+**New / Rename / Copy / Delete** manage them. Decks are saved in the browser per set
+(`localStorage` key `ua_decks_<set id>`); a deck saved before multiple decks existed opens as "Deck 1".
+
+**Import** pastes a deck list in the format **Export** copies (one card per line, `4 x UA62BT/JBA-1-010`;
+`//` lines are skipped) into a new deck. Cards from other sets are left out, and counts over the copy limit
+or the 50-card total are cut down.
+
 ## Tabletop Simulator export
 
 The deck panel's **TTS** button asks for a deck name and a profile card, then downloads a ZIP with
