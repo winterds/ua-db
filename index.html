@@ -574,13 +574,13 @@
         <div class="adv-group adv-full">
           <span class="adv-label">Trigger</span>
           <div class="adv-cb-row">
-            <label><input type="checkbox" onchange="advCbChange('triggers','Draw',this)"> <img class="adv-trig-icon" src="icons/trigger/ico_draw_trigger.png" alt=""> Draw</label>
-            <label><input type="checkbox" onchange="advCbChange('triggers','Get',this)"> <img class="adv-trig-icon" src="icons/trigger/ico_get_trigger.png" alt=""> Get</label>
-            <label><input type="checkbox" onchange="advCbChange('triggers','Active',this)"> <img class="adv-trig-icon" src="icons/trigger/ico_active_trigger.png" alt=""> Active</label>
-            <label><input type="checkbox" onchange="advCbChange('triggers','Color',this)"> <img class="adv-trig-icon" src="icons/trigger/ico_color_trigger.png" alt=""> Color</label>
-            <label><input type="checkbox" onchange="advCbChange('triggers','Final',this)"> <img class="adv-trig-icon" src="icons/trigger/ico_final_trigger.png" alt=""> Final</label>
-            <label><input type="checkbox" onchange="advCbChange('triggers','Special',this)"> <img class="adv-trig-icon" src="icons/trigger/ico_special_trigger.png" alt=""> Special</label>
-            <label><input type="checkbox" onchange="advCbChange('triggers','Raid',this)"> <img class="adv-trig-icon" src="icons/trigger/ico_raid_trigger.png" alt=""> Raid</label>
+            <label title="Draw"><input type="checkbox" onchange="advCbChange('triggers','Draw',this)"> <img class="adv-trig-icon" src="icons/trigger/ico_draw_trigger.png" alt="Draw"></label>
+            <label title="Get"><input type="checkbox" onchange="advCbChange('triggers','Get',this)"> <img class="adv-trig-icon" src="icons/trigger/ico_get_trigger.png" alt="Get"></label>
+            <label title="Active"><input type="checkbox" onchange="advCbChange('triggers','Active',this)"> <img class="adv-trig-icon" src="icons/trigger/ico_active_trigger.png" alt="Active"></label>
+            <label title="Color"><input type="checkbox" onchange="advCbChange('triggers','Color',this)"> <img class="adv-trig-icon" src="icons/trigger/ico_color_trigger.png" alt="Color"></label>
+            <label title="Final"><input type="checkbox" onchange="advCbChange('triggers','Final',this)"> <img class="adv-trig-icon" src="icons/trigger/ico_final_trigger.png" alt="Final"></label>
+            <label title="Special"><input type="checkbox" onchange="advCbChange('triggers','Special',this)"> <img class="adv-trig-icon" src="icons/trigger/ico_special_trigger.png" alt="Special"></label>
+            <label title="Raid"><input type="checkbox" onchange="advCbChange('triggers','Raid',this)"> <img class="adv-trig-icon" src="icons/trigger/ico_raid_trigger.png" alt="Raid"></label>
             <label><input type="checkbox" onchange="advCbChange('triggers','None',this)"> None</label>
           </div>
         </div>
@@ -975,7 +975,8 @@ function applyFilters() {
     if (advFilter.triggers.size && !advFilter.triggers.has(triggerKey(c) || 'None')) return false;
     if (search && !(c['Card Name'] || '').toLowerCase().includes(search)) return false;
     if (advFilter.energyMin !== '' || advFilter.energyMax !== '') {
-      const v = parseInt(c['Energy Cost']);
+      const rawE = String(c['Energy Cost'] || '').trim();
+      const v = rawE === '-' ? 0 : parseInt(rawE); // newer sets write 0 energy as "-"
       if (isNaN(v)) return false;
       if (advFilter.energyMin !== '' && v < +advFilter.energyMin) return false;
       if (advFilter.energyMax !== '' && v > +advFilter.energyMax) return false;
@@ -1510,8 +1511,9 @@ function sortDeckEntries(entries) {
     if (tva !== tvb) return tva - tvb;
     const ea = (a[1].card['Energy Cost']||'').trim();
     const eb = (b[1].card['Energy Cost']||'').trim();
-    const na = ea === '' || ea === '-' ? 999 : parseInt(ea);
-    const nb = eb === '' || eb === '-' ? 999 : parseInt(eb);
+    // newer sets write 0 energy as "-"
+    const na = ea === '-' ? 0 : ea === '' ? 999 : parseInt(ea);
+    const nb = eb === '-' ? 0 : eb === '' ? 999 : parseInt(eb);
     if (na !== nb) return na - nb;
     return (a[1].card['Card Number']||'').localeCompare(b[1].card['Card Number']||'');
   });
@@ -1559,7 +1561,7 @@ function renderDeckStats(entries, total) {
   const costRaw = {};
   entries.forEach(([num, entry]) => {
     const raw = (entry.card['Energy Cost'] || '').trim();
-    const n = parseInt(raw);
+    const n = raw === '-' ? 0 : parseInt(raw); // newer sets write 0 energy as "-"
     if (!isNaN(n) && n >= 0) costRaw[n] = (costRaw[n] || 0) + entry.count;
   });
   const costKeysExisting = Object.keys(costRaw).map(Number);
