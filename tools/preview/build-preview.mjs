@@ -84,7 +84,7 @@ function thEffect(text) {
   t = t.replace(/>(?=[\u0E00-\u0E7F])/g, "> ").replace(/([\u0E00-\u0E7F])</g, "$1 <"); // space around <Name>
   t = t.replace(/([\u0E00-\u0E7F])([A-Za-z0-9])/g, "$1 $2").replace(/([A-Za-z0-9])([\u0E00-\u0E7F])/g, "$1 $2");
   // Drop keyword reminder text, e.g. "[Impact Cancel] (คาแรคเตอร์ที่ต่อสู้กับ...)"; real rules parentheticals stay.
-  t = t.replace(/[ \t]*\((?:คาแรคเตอร์ที่ต่อสู้กับ|เมื่อคาแรคเตอร์นี้ทำการโจมตีแล้วชนะ|เมื่อคาแรคเตอร์นี้สร้างความเสียหาย|ใน Movement Phase|ในครั้งแรกที่คาแรคเตอร์นี้ทำการบล็อก|ในครั้งแรกที่คาแรคเตอร์นี้ทำการโจมตี)[^)]*\)/g, "");
+  t = t.replace(/[ \t]*\((?:คาแรคเตอร์ที่ต่อสู้กับ|เมื่อคาแรคเตอร์นี้ทำการโจมตีแล้วชนะ|เมื่อคาแรคเตอร์นี้สร้างความเสียหาย|ใน Movement Phase|ในครั้งแรกที่คาแรคเตอร์นี้ทำการบล็อก|ในครั้งแรกที่คาแรคเตอร์นี้ทำการโจมตี|ทำงานความสามารถ \[เมื่อเข้าสู่สนาม\] ของคาแรคเตอร์ที่ Raid)[^)]*\)/g, "");
   // "- " list lines use the "•" bullet of the other TH files
   return t.split("\n").map(l => l.replace(/[ \t]+/g, " ").trim().replace(/^-\s+/, "• ")).join("\n");
 }

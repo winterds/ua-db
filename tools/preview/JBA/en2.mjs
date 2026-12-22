@@ -32,7 +32,7 @@ This Character also generates Energy while in the Front Line.
 [On Play] Choose up to 1 Character in your opponent's Front Line and retire it.`, SC],
   "048": ["Jean Pierre Polnareff", `[Your Turn] If you have <Iggy> or <Muhammad Avdol> in your Outside Area or Remove Zone, this Character gets BP+1500.`, SC],
   "049": ["Jean Pierre Polnareff", `[On Play] Look at the top 2 cards of your Deck and place up to 1 [Trait: Stardust Crusaders] card in the Outside Area. Return the rest to the top of your Deck in any order.`, SC],
-  "050": ["Jean Pierre Polnareff", `When this Character is Raided, if you have <Iggy> in your Outside Area or Remove Zone, choose up to 1 <Jean Pierre Polnareff> in your area. It gets BP+1000 and "This Character cannot be chosen by your opponent's effects." this turn. If you have <Muhammad Avdol> in your Outside Area or Remove Zone, draw 1 card. (Resolve the Raiding Character's [On Play] effect and this effect in any order.)`, SC],
+  "050": ["Jean Pierre Polnareff", `When this Character is Raided, if you have <Iggy> in your Outside Area or Remove Zone, choose up to 1 <Jean Pierre Polnareff> in your area. It gets BP+1000 and "This Character cannot be chosen by your opponent's effects." this turn. If you have <Muhammad Avdol> in your Outside Area or Remove Zone, draw 1 card.`, SC],
   "051": ["Jean Pierre Polnareff", `If there is an open space in your Front Line, this Character can attack from the Energy Line.
 [Attacking] [Energy Line] Move this Character to the Front Line.
 [Raid] <Jean Pierre Polnareff>
