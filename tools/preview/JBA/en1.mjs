@@ -60,7 +60,7 @@ When this Character's attack is not blocked, your opponent places 1 card from th
 The [On Play] effects of Characters that Raid onto this Character do not activate.
 When this Character is Raided, place this card (the Raid source) face down under the Raiding Character, then draw 2 cards.
 [On Play] Look at the top 4 cards of your Deck and return them to the top of your Deck in any order.`, "DIO's Minion"],
-  "029": ["Daniel J. D'Arby", `[On Play] Place up to 1 card from your hand on the top of your Deck. Your opponent places up to 1 card from their hand on the top of their Deck. Each player places the top card of their own Deck in the Outside Area. The player whose cards placed in the Outside Area by this effect have the higher total Energy Cost draws 2 cards. A player who placed 1 card from their hand on top of their Deck places 1 additional card from the top of their Deck in the Outside Area.`, "DIO's Minion"],
+  "029": ["Daniel J. D'Arby", `[On Play] Place up to 1 card from your hand on top of your Deck. Your opponent places up to 1 card from their hand on top of their Deck. You and your opponent each place "1 card" from the top of your own Decks in the Outside Area. The player with the higher total Energy Cost among the cards placed in the Outside Area by this effect draws 2 cards. A player who placed 1 card from their hand on top of their Deck places +1 card from their Deck in the Outside Area.`, "DIO's Minion"],
   "030": ["Pet Shop", `[Impact Cancel]
 [On Retire] Draw 1 card, then place 1 card from your hand in the Outside Area.`, "DIO's Minion"],
   "031": ["Hol Horse", `[Impact Cancel]

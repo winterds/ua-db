@@ -128,6 +128,7 @@
   .adv-trig-icon { height: 16px; width: auto; }
   .adv-rarity-icon { height: 16px; width: auto; display: block; }
   .rarity-icon { height: 22px; width: auto; display: block; }
+  .detail-img-wrap .detail-color-icon, .detail-color-icon { height: 22px; width: 22px; display: block; }
   .range-wrap { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
   .range-val { font-size: 11px; color: var(--text); min-width: 38px; text-align: center; border: 1px solid var(--border); border-radius: 4px; padding: 2px 4px; background: var(--surface); }
   .range-slider-wrap { position: relative; flex: 1; height: 20px; display: flex; align-items: center; }
@@ -323,7 +324,7 @@
   .kw-trigger  { background: #000000;         color: #fff; border-radius: 3px; padding: 1px 5px; font-weight: 700; font-size: .9em; white-space: nowrap; text-shadow: none; -webkit-text-stroke: 0; }
   .detail-name { font-size: 18px; font-weight: 700; line-height: 1.25; margin-bottom: 4px; }
   .detail-num { font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--text-muted); }
-  .detail-badges { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .detail-badges { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; align-items: center; }
   .badge { padding: 4px 9px; border-radius: 4px; font-size: 10px; font-weight: 700; letter-spacing: 1px; }
   .badge-color-Yellow { background: rgba(240,192,64,.15); color: var(--yellow); border: 1px solid rgba(240,192,64,.3); }
   .badge-color-Purple { background: rgba(155,93,229,.15); color: var(--purple); border: 1px solid rgba(155,93,229,.3); }
@@ -549,10 +550,10 @@
         <div class="adv-group">
           <span class="adv-label">Rarity</span>
           <div class="adv-cb-row">
-            <label title="Super Rare"><input type="checkbox" onchange="advCbChange('rarities','SR',this)"> <svg class="adv-rarity-icon" viewBox="0 0 23.0 11.1" height="16" role="img" aria-label="Super Rare"><rect x="0.3" y="0.3" width="22.4" height="10.5" rx="5.25" fill="#e9c227" stroke="#a3860f" stroke-width="0.6"/><text x="11.50" y="5.8" fill="#141414" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="8.51" letter-spacing="-.2">SR</text></svg></label>
-            <label title="Rare"><input type="checkbox" onchange="advCbChange('rarities','R',this)"> <svg class="adv-rarity-icon" viewBox="0 0 19.5 11.1" height="16" role="img" aria-label="Rare"><rect x="0.3" y="0.3" width="18.9" height="10.5" rx="5.25" fill="#ffffff" stroke="#8d9298" stroke-width="0.6"/><text x="9.75" y="5.8" fill="#141414" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="8.51" letter-spacing="-.2">R</text></svg></label>
-            <label title="Uncommon"><input type="checkbox" onchange="advCbChange('rarities','U',this)"> <svg class="adv-rarity-icon" viewBox="0 0 19.5 11.1" height="16" role="img" aria-label="Uncommon"><rect x="0.3" y="0.3" width="18.9" height="10.5" rx="5.25" fill="#ffffff" stroke="#8d9298" stroke-width="0.6"/><text x="9.75" y="5.8" fill="#141414" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="8.51" letter-spacing="-.2">U</text></svg></label>
-            <label title="Common"><input type="checkbox" onchange="advCbChange('rarities','C',this)"> <svg class="adv-rarity-icon" viewBox="0 0 19.5 11.1" height="16" role="img" aria-label="Common"><rect x="0.3" y="0.3" width="18.9" height="10.5" rx="5.25" fill="#ffffff" stroke="#8d9298" stroke-width="0.6"/><text x="9.75" y="5.8" fill="#141414" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="8.51" letter-spacing="-.2">C</text></svg></label>
+            <label title="Super Rare"><input type="checkbox" onchange="advCbChange('rarities','SR',this)"> <svg class="adv-rarity-icon" viewBox="0 0 23.0 11.1" height="16" role="img" aria-label="Super Rare"><rect x="0.3" y="0.3" width="22.4" height="10.5" rx="2" fill="#e9c227" stroke="#a3860f" stroke-width="0.6"/><text x="11.50" y="5.8" fill="#141414" text-anchor="middle" dominant-baseline="middle" font-family="Barlow, sans-serif" font-weight="700" font-size="8.51" letter-spacing=".3">SR</text></svg></label>
+            <label title="Rare"><input type="checkbox" onchange="advCbChange('rarities','R',this)"> <svg class="adv-rarity-icon" viewBox="0 0 19.5 11.1" height="16" role="img" aria-label="Rare"><rect x="0.3" y="0.3" width="18.9" height="10.5" rx="2" fill="#ffffff" stroke="#8d9298" stroke-width="0.6"/><text x="9.75" y="5.8" fill="#141414" text-anchor="middle" dominant-baseline="middle" font-family="Barlow, sans-serif" font-weight="700" font-size="8.51" letter-spacing=".3">R</text></svg></label>
+            <label title="Uncommon"><input type="checkbox" onchange="advCbChange('rarities','U',this)"> <svg class="adv-rarity-icon" viewBox="0 0 19.5 11.1" height="16" role="img" aria-label="Uncommon"><rect x="0.3" y="0.3" width="18.9" height="10.5" rx="2" fill="#ffffff" stroke="#8d9298" stroke-width="0.6"/><text x="9.75" y="5.8" fill="#141414" text-anchor="middle" dominant-baseline="middle" font-family="Barlow, sans-serif" font-weight="700" font-size="8.51" letter-spacing=".3">U</text></svg></label>
+            <label title="Common"><input type="checkbox" onchange="advCbChange('rarities','C',this)"> <svg class="adv-rarity-icon" viewBox="0 0 19.5 11.1" height="16" role="img" aria-label="Common"><rect x="0.3" y="0.3" width="18.9" height="10.5" rx="2" fill="#ffffff" stroke="#8d9298" stroke-width="0.6"/><text x="9.75" y="5.8" fill="#141414" text-anchor="middle" dominant-baseline="middle" font-family="Barlow, sans-serif" font-weight="700" font-size="8.51" letter-spacing=".3">C</text></svg></label>
           </div>
         </div>
         <div class="adv-group">
@@ -576,13 +577,13 @@
         <div class="adv-group adv-full">
           <span class="adv-label">Trigger</span>
           <div class="adv-cb-row">
-            <label title="Draw"><input type="checkbox" onchange="advCbChange('triggers','Draw',this)"> <img class="adv-trig-icon" src="icons/trigger/ico_draw_trigger.png" alt="Draw"></label>
             <label title="Get"><input type="checkbox" onchange="advCbChange('triggers','Get',this)"> <img class="adv-trig-icon" src="icons/trigger/ico_get_trigger.png" alt="Get"></label>
+            <label title="Draw"><input type="checkbox" onchange="advCbChange('triggers','Draw',this)"> <img class="adv-trig-icon" src="icons/trigger/ico_draw_trigger.png" alt="Draw"></label>
             <label title="Active"><input type="checkbox" onchange="advCbChange('triggers','Active',this)"> <img class="adv-trig-icon" src="icons/trigger/ico_active_trigger.png" alt="Active"></label>
+            <label title="Raid"><input type="checkbox" onchange="advCbChange('triggers','Raid',this)"> <img class="adv-trig-icon" src="icons/trigger/ico_raid_trigger.png" alt="Raid"></label>
             <label title="Color"><input type="checkbox" onchange="advCbChange('triggers','Color',this)"> <img class="adv-trig-icon" src="icons/trigger/ico_color_trigger.png" alt="Color"></label>
             <label title="Final"><input type="checkbox" onchange="advCbChange('triggers','Final',this)"> <img class="adv-trig-icon" src="icons/trigger/ico_final_trigger.png" alt="Final"></label>
             <label title="Special"><input type="checkbox" onchange="advCbChange('triggers','Special',this)"> <img class="adv-trig-icon" src="icons/trigger/ico_special_trigger.png" alt="Special"></label>
-            <label title="Raid"><input type="checkbox" onchange="advCbChange('triggers','Raid',this)"> <img class="adv-trig-icon" src="icons/trigger/ico_raid_trigger.png" alt="Raid"></label>
             <label><input type="checkbox" onchange="advCbChange('triggers','None',this)"> None</label>
           </div>
         </div>
@@ -737,7 +738,14 @@ function entryArt(entry) {
 let deck = {};                // { cardNumber: { count, card, art } } — art: 0 = original, 1+ = Alt Images
 let currentSetId = null;
 
-const TYPE_NORMALIZE = { 'キャラクター': 'Character', 'フィールド': 'Field', 'イベント': 'Event', 'ตัวละคร': 'Character', 'สนาม': 'Field', 'อีเวนต์': 'Event' };
+// Card type in any language → its English key (filters, deck sort). The Type text itself stays as
+// written in the CSV, so TH/JP pages show their own type names.
+const TYPE_NORMALIZE = {
+  'キャラクター': 'Character', 'フィールド': 'Field', 'イベント': 'Event',
+  'คาแรคเตอร์': 'Character', 'ฟิลด์': 'Field', 'อีเวนต์': 'Event',
+  'ตัวละคร': 'Character', 'สนาม': 'Field',
+};
+function typeKey(c) { const t = (c['Type'] || '').trim(); return TYPE_NORMALIZE[t] || t; }
 const TYPE_ORDER = ['Character', 'Field', 'Event'];
 const DECK_MAX_COPIES = 4;
 const DECK_MAX_TOTAL = 50;
@@ -862,7 +870,6 @@ async function fetchCSV(path) {
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${path}`);
   const text = await res.text();
   const rows = parseCSVText(text);
-  rows.forEach(r => { if (TYPE_NORMALIZE[r['Type']]) r['Type'] = TYPE_NORMALIZE[r['Type']]; });
   return rows;
 }
 
@@ -972,7 +979,7 @@ function applyFilters() {
 
   filteredCards = cards.filter(c => {
     if (advFilter.rarities.size && !advFilter.rarities.has(c['Rarity'])) return false;
-    if (advFilter.types.size    && !advFilter.types.has(c['Type']))       return false;
+    if (advFilter.types.size    && !advFilter.types.has(typeKey(c)))       return false;
     if (advFilter.colors.size && !advFilter.colors.has(c['Color'])) return false;
     if (advFilter.triggers.size && !advFilter.triggers.has(triggerKey(c) || 'None')) return false;
     if (search && !(c['Card Name'] || '').toLowerCase().includes(search)) return false;
@@ -1135,6 +1142,7 @@ const KW_STYLES = [
   { re: /\[Front Line\]/g,      cls: 'kw-action' },
   { re: /\[Energy Line\]/g,     cls: 'kw-action' },
   { re: /\[Outside Area\]/g,    cls: 'kw-action' },
+  { re: /\[Remove Zone\]/g,     cls: 'kw-action' },
   { re: /\[Discard 1\]/g,       cls: 'kw-action' },
   { re: /\[Discard 2\]/g,       cls: 'kw-action' },
   { re: /\[Rest this card\]/g,   cls: 'kw-action' },
@@ -1314,8 +1322,14 @@ function rarityIconHtml(r, cls = "rarity-icon") {
   if (!RARITY_NAMES[r]) return `<span class="rarity-badge rarity-${escHtml(r)}">${escHtml(r)}</span>`;
   const sr = r === "SR", w = sr ? 22.4 : 18.9, vw = (w + 0.6).toFixed(1);
   return `<svg class="${cls}" viewBox="0 0 ${vw} 11.1" role="img" aria-label="${RARITY_NAMES[r]}"><title>${RARITY_NAMES[r]}</title>` +
-    `<rect x="0.3" y="0.3" width="${w}" height="10.5" rx="5.25" fill="${sr ? "#e9c227" : "#ffffff"}" stroke="${sr ? "#a3860f" : "#8d9298"}" stroke-width="0.6"/>` +
-    `<text x="${(vw / 2).toFixed(2)}" y="5.8" fill="#141414" text-anchor="middle" dominant-baseline="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="8.51" letter-spacing="-.2">${r}</text></svg>`;
+    `<rect x="0.3" y="0.3" width="${w}" height="10.5" rx="2" fill="${sr ? "#e9c227" : "#ffffff"}" stroke="${sr ? "#a3860f" : "#8d9298"}" stroke-width="0.6"/>` +
+    `<text x="${(vw / 2).toFixed(2)}" y="5.8" fill="#141414" text-anchor="middle" dominant-baseline="middle" font-family="Barlow, sans-serif" font-weight="700" font-size="8.51" letter-spacing=".3">${r}</text></svg>`;
+}
+// Card color as its circle icon (icons/cost/ico_circle_<color>.png); unknown colors keep the text badge
+function colorIconHtml(color) {
+  const c = (color || '').trim();
+  if (!['Red', 'Blue', 'Yellow', 'Green', 'Purple'].includes(c)) return `<span class="badge badge-color-${escHtml(c)}">${escHtml(c)}</span>`;
+  return `<img class="detail-color-icon" src="icons/cost/ico_circle_${c.toLowerCase()}.png" alt="${c}" title="${c}">`;
 }
 function triggerIconHtml(card) {
   const key = triggerKey(card);
@@ -1419,7 +1433,7 @@ function renderDetail() {
     <div class="detail-num">${c['Card Number']}</div>
     <div class="detail-badges">
       ${rarityIconHtml(c['Rarity'])}
-      <span class="badge badge-color-${c['Color']}">${c['Color']}</span>
+      ${colorIconHtml(c['Color'])}
       <span class="badge badge-type">${c['Type']}</span>
     </div>
     <div class="detail-stats">
@@ -1535,7 +1549,7 @@ function switchDeckTab(tab) {
 // sort by Type (Character, Field, Event) -> Energy Cost asc -> Card Number asc
 function sortDeckEntries(entries) {
   return entries.sort((a,b) => {
-    const ta = TYPE_ORDER.indexOf(a[1].card['Type']); const tb = TYPE_ORDER.indexOf(b[1].card['Type']);
+    const ta = TYPE_ORDER.indexOf(typeKey(a[1].card)); const tb = TYPE_ORDER.indexOf(typeKey(b[1].card));
     const tva = ta === -1 ? 999 : ta; const tvb = tb === -1 ? 999 : tb;
     if (tva !== tvb) return tva - tvb;
     const ea = (a[1].card['Energy Cost']||'').trim();
