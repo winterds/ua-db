@@ -148,6 +148,9 @@
   .card-img-wrap.full-img img { object-fit: contain; object-position: center; }
   .card-grid.img-crop { grid-auto-rows: auto; align-items: start; }
   .card-grid.img-crop .card-item { height: auto; }
+  .card-item.skeleton, .card-list-item.skeleton { opacity: .55; }
+  .card-item.skeleton:hover, .card-list-item.skeleton:hover { opacity: .8; }
+  .skeleton-num { font-size: 10px; color: var(--text-muted); }
   .card-grid.img-crop .card-img-wrap { height: auto; }
   .card-grid.img-crop .card-img-wrap img { height: auto; aspect-ratio: 420 / 301; }
   .card-grid.img-crop .card-img-wrap .card-img-placeholder { height: auto; aspect-ratio: 420 / 301; }
@@ -782,6 +785,7 @@ async function loadSet(setId) {
   if (!allData[lang]?.length) {
     lang = allData.en?.length ? 'en' : allData.jp?.length ? 'jp' : allData.th?.length ? 'th' : lang;
   }
+  addSkeletonCards(set);
 
   currentSetId = setId;
   selectedCard = null;
@@ -791,6 +795,35 @@ async function loadSet(setId) {
   rebuildFilterOptions();
   loadLang();
   if (isMobile()) mobileTab('list');
+}
+
+// ── UNREVEALED CARDS (skeletons) ──
+// A set's manifest entry may list its full card-number ranges, e.g. "cardRanges": { "UA60BT/ICG-1": "001-080" }.
+// Every number in a range that has no row in a language's CSV is shown as a card back, not addable to a deck.
+const CARD_BACK = 'assets/card_back.png';
+function isSkeleton(c) { return !!(c && c._skeleton); }
+function displayName(c) { return isSkeleton(c) ? 'Not revealed' : (c['Card Name'] || ''); }
+function addSkeletonCards(set) {
+  const ranges = set.cardRanges || {};
+  for (const l of Object.keys(allData)) {
+    const rows = allData[l];
+    if (!rows || !rows.length) continue;
+    const have = new Set(rows.map(c => c['Card Number']));
+    for (const [prefix, range] of Object.entries(ranges)) {
+      const m = String(range).match(/^(\d+)\s*-\s*(\d+)$/);
+      if (!m) continue;
+      const width = m[1].length;
+      for (let n = Number(m[1]); n <= Number(m[2]); n++) {
+        const num = `${prefix}-${String(n).padStart(width, '0')}`;
+        if (have.has(num)) continue;
+        rows.push({
+          'Card Name': '', 'Card Number': num, 'Rarity': '', 'Color': '', 'Type': '', 'Effect': '',
+          'Energy Cost': '', 'AP Cost': '', 'Power': '', 'Attributes': '', 'Generate Energy': '',
+          'Trigger': '', 'Image': CARD_BACK, _skeleton: true,
+        });
+      }
+    }
+  }
 }
 
 // ── DECK PERSISTENCE (localStorage) ──
@@ -972,7 +1005,8 @@ function applyFilters() {
 // ── CARD LIST RENDER (scrollable, 5 per row in grid mode) ──
 function renderCardList() {
   const container = document.getElementById('card-container');
-  document.getElementById('result-count').innerHTML = `Showing <strong>${filteredCards.length}</strong> of <strong>${cards.length}</strong> cards`;
+  const unrevealed = cards.filter(isSkeleton).length;
+  document.getElementById('result-count').innerHTML = `Showing <strong>${filteredCards.length}</strong> of <strong>${cards.length}</strong> cards` + (unrevealed ? ` (${unrevealed} not revealed)` : '');
 
   if (!filteredCards.length) {
     container.innerHTML = `<div class="empty">No cards found</div>`;
@@ -996,7 +1030,21 @@ function deckQty(c) {
   return e ? e.count : 0;
 }
 
+function skeletonCard(c, list) {
+  const num = esc(c['Card Number']);
+  const label = `<div class="card-name">Not revealed</div><div class="skeleton-num">${escHtml(c['Card Number'])}</div>`;
+  if (list) return `<div class="card-list-item skeleton ${isSelected(c)?'selected':''}" onclick="selectCard('${num}')">
+    <div class="list-thumb"><img src="${CARD_BACK}" alt="" loading="lazy"></div>
+    <div class="list-main"><div class="list-name">Not revealed</div><div class="skeleton-num">${escHtml(c['Card Number'])}</div></div>
+  </div>`;
+  return `<div class="card-item skeleton ${isSelected(c)?'selected':''}" onclick="selectCard('${num}')">
+    <div class="card-img-wrap ${imgMode === 'full' ? 'full-img' : ''}"><img src="${CARD_BACK}" alt="" loading="lazy"></div>
+    <div class="card-info">${label}</div>
+  </div>`;
+}
+
 function gridCard(c) {
+  if (isSkeleton(c)) return skeletonCard(c, false);
   const qty = deckQty(c);
   const total = deckTotal();
   const num = esc(c['Card Number']);
@@ -1019,6 +1067,7 @@ function gridCard(c) {
 }
 
 function listCard(c) {
+  if (isSkeleton(c)) return skeletonCard(c, true);
   const qty = deckQty(c);
   const total = deckTotal();
   const num = esc(c['Card Number']);
@@ -1285,6 +1334,14 @@ function renderDetail() {
     panel.innerHTML = `<div class="detail-empty">Select a card to view details</div>`;
     return;
   }
+  if (isSkeleton(selectedCard)) {
+    panel.innerHTML = `
+      <div class="detail-img-wrap"><img src="${CARD_BACK}" alt=""></div>
+      <div class="detail-name">Not revealed</div>
+      <div class="detail-num">${escHtml(selectedCard['Card Number'])}</div>
+      <div class="detail-effect">This card has not been revealed yet.</div>`;
+    return;
+  }
   const c = selectedCard;
   const extras = [];
   if (c['Trigger'] && c['Trigger'] !== '-') extras.push(`<div class="detail-extra-chip"><span>Trigger</span>${triggerIconHtml(c)}</div>`);
@@ -1378,6 +1435,7 @@ function changeQty(delta) {
 }
 
 function addCard(c, n) {
+  if (isSkeleton(c)) return; // unrevealed cards cannot go in a deck
   const num = c['Card Number'];
   const total = deckTotal();
   const current = deck[num]?.count || 0;
@@ -2311,8 +2369,9 @@ async function downloadSetWithOverlay() {
   const zip = new JSZip();
   let done = 0;
   const skipped = [];
-  for (const card of cards) {
-    btn.textContent = `Exporting ${done + 1}/${cards.length}...`;
+  const exportCards = cards.filter(c => !isSkeleton(c)); // unrevealed cards have nothing to translate
+  for (const card of exportCards) {
+    btn.textContent = `Exporting ${done + 1}/${exportCards.length}...`;
     try {
       const blob = await renderCardCanvas(card);
       // Same layout as the repo: unzip into sets/<SERIES>/ → translated/<lang>/<PRODUCT>/<PRODUCT>_<SERIES>-N-xxx.png

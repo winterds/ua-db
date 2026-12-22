@@ -7,6 +7,7 @@ Union Arena card database: a static page (`index.html`) that reads `manifest.jso
 ```
 index.html, manifest.json, favicon.ico
 icons/                     cost / energy / trigger icons used by the page
+assets/card_back.png       card back, shown for cards not revealed yet
 sets/<SERIES>/             one folder per series, named by its 3-letter code (JBA, UPD, MCR…)
   <SERIES>-<N>_<LANG>.csv  card data, e.g. JBA-1_EN.csv (LANG = JP, EN or TH)
   images/<PRODUCT>/        card art, e.g. images/UA62BT/UA62BT_JBA-1-001.png
@@ -35,6 +36,13 @@ Optional `copyLimits` lists cards allowed more than 4 copies in a deck:
 
 ```json
 "copyLimits": { "UA62BT/JBA-1-005": 10 }
+```
+
+Optional `cardRanges` lists every card number of the set per product. Numbers in a range with no
+row in the CSV show as "Not revealed" cards (card back, cannot be added to a deck):
+
+```json
+"cardRanges": { "UA62BT/JBA-1": "001-106", "UA62ST/JBA-1": "107-119" }
 ```
 
 A CSV that is not in the manifest (for example `sets/IMC/IMC-1_JP.csv`) is kept but not shown.
