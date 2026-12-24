@@ -13,7 +13,12 @@ When this Character attacks and wins a battle, place up to 1 card from the top o
 [On Play] You may place 2 cards from your Remove Area in the Outside Area. If you do, make this Character Active. This effect of <Satsuki Kitaoji> can only activate once per turn.",4,1,4000+,-,G,[Get],sets/ICG/images/UA60BT/UA60BT_ICG-1-006.png
 Shiori Kurokawa,UA60BT/ICG-1-007,U,Green,Character,"[Impact Cancel]
 [Your Turn] This Character gets BP+1000.",5,1,4000+,-,G,[Active],sets/ICG/images/UA60BT/UA60BT_ICG-1-007.png
+Misuzu Sotomura,UA60BT/ICG-1-008,U,Green,Character,[Step],1,1,2500,-,G,-,sets/ICG/images/UA60BT/UA60BT_ICG-1-008.png
 Misuzu Sotomura,UA60BT/ICG-1-009,R,Green,Character,[On Play] [On Retire] Place up to 3 cards other than <Misuzu Sotomura> from your Outside Area at the bottom of your Deck in any order.,-,1,2000,-,G,[Draw],sets/ICG/images/UA60BT/UA60BT_ICG-1-009.png
+Aya Tojo,UA60BT/ICG-1-010,C,Green,Character,"[Impact Cancel]
+[On Retire] Place this card in the Remove Area.",1,1,2000,-,G,-,sets/ICG/images/UA60BT/UA60BT_ICG-1-010.png
+Aya Tojo,UA60BT/ICG-1-011,C,Green,Character,"[Activate: Main] [Front Line] [1/Turn] Place 2 cards from your Remove Area in the Outside Area. If you do, draw 1 card.",2,1,3000,-,G,[Active],sets/ICG/images/UA60BT/UA60BT_ICG-1-011.png
+Aya Tojo,UA60BT/ICG-1-012,C,Green,Character,"[Activate: Main] [Front Line] [1/Turn] Place 2 cards from your Remove Area in the Outside Area. If you do, this Character gains ""This Character cannot be blocked by Characters with BP 4000 or more."" this turn.",4,1,4000,-,G,-,sets/ICG/images/UA60BT/UA60BT_ICG-1-012.png
 Aya Tojo,UA60BT/ICG-1-013,U,Green,Character,"[On Play] Draw 1 card, then place 1 card from your hand in the Outside Area.",-,1,1500,-,G,[Draw],sets/ICG/images/UA60BT/UA60BT_ICG-1-013.png
 Aya Tojo,UA60BT/ICG-1-014,U,Green,Character,"[On Play] You may place 1 or more cards from your Remove Area in the Outside Area. If you do, add up to 1 Character card without [Raid] with Energy Cost equal to or less than that number from your Outside Area to your hand.",3,1,2500,-,GG,-,sets/ICG/images/UA60BT/UA60BT_ICG-1-014.png
 Aya Tojo,UA60BT/ICG-1-015,R,Green,Character,"[On Play] Choose up to 1:
@@ -33,6 +38,8 @@ Tsukasa Nishino,UA60BT/ICG-1-023,SR,Green,Character,"[Raid] <Tsukasa Nishino>
 [Activate: Main] [Front Line] [1/Turn] Place 3 cards from your Remove Area in the Outside Area. If you do, this Character gains [Impact (1)] this turn.",4,1,4000,-,G,[Raid],sets/ICG/images/UA60BT/UA60BT_ICG-1-023.png
 Chinami Hashimoto,UA60BT/ICG-1-024,U,Green,Character,"When this Active Character is chosen by an opponent's Character effect, Rest this Character.
 [Front Line] If this Character is Active, Characters in your Front Line other than <Chinami Hashimoto> cannot be chosen by your opponent's Character effects.",-,1,1500,-,G,[Draw],sets/ICG/images/UA60BT/UA60BT_ICG-1-024.png
+Yui Minamito,UA60BT/ICG-1-025,C,Green,Character,"[Activate: Main] [Rest this card] [1/Turn] This turn, this Character's Generate Energy +[Green], and it gains ""At the end of the Main Phase, retire this Character.""",-,1,1000,-,G+,-,sets/ICG/images/UA60BT/UA60BT_ICG-1-025.png
+Yui Minamito,UA60BT/ICG-1-026,C,Green,Character,"[On Play] You may place 1 or more cards from your Remove Area in the Outside Area. If you do, for each card placed in the Outside Area by this effect, choose up to 1 other Character in your area. They get BP+1000 this turn.",1,1,2000,-,G,[Draw],sets/ICG/images/UA60BT/UA60BT_ICG-1-026.png
 Yui Minamito,UA60BT/ICG-1-027,U,Green,Character,[Impact Cancel],-,1,1500,-,G,[Active],sets/ICG/images/UA60BT/UA60BT_ICG-1-027.png
 Yui Minamito,UA60BT/ICG-1-028,U,Green,Character,"[Activate: Main] [1/Turn] You may place 1 card from your Remove Area in the Outside Area. If you do, this Character's Generate Energy +[Green] this turn.",2,1,3000,-,G+,[Draw],sets/ICG/images/UA60BT/UA60BT_ICG-1-028.png
 Yui Minamito,UA60BT/ICG-1-029,R,Green,Character,"[On Play] Look at the top 2 cards of your Deck, add 1 of them to your hand, and place the rest in the Remove Area.",2,1,1500,-,G,-,sets/ICG/images/UA60BT/UA60BT_ICG-1-029.png
@@ -41,7 +48,27 @@ Yui Minamito,UA60BT/ICG-1-030,SR,Green,Character,"[On Play] [Energy Line] Make t
 • Place 1 card from the top of your Deck in the Remove Area.
 • Place 1 card from your Remove Area in the Outside Area. If you do, choose up to 1 other Character in your area. It gets BP+1000 this turn.",3,1,3000,-,GG,[Color],sets/ICG/images/UA60BT/UA60BT_ICG-1-030.png
 Kozue Mukai,UA60BT/ICG-1-031,U,Green,Character,"[Front Line] When this Character would leave the area or have its BP reduced by an opponent's effect, you may move it to the Energy Line instead.",-,1,1500,-,G,[Active],sets/ICG/images/UA60BT/UA60BT_ICG-1-031.png
+Film Research Club Room,UA60BT/ICG-1-032,C,Green,Field,"If you have Characters with 3 or more different card names in your area, this Field's Generate Energy +[Green].",2,1,-,-,G+,[Draw],sets/ICG/images/UA60BT/UA60BT_ICG-1-032.png
+Ichigo 100%,UA60BT/ICG-1-033,U,Green,Event,Choose up to 2 of your AP cards and make them Active.,3,1,-,-,-,[Final],sets/ICG/images/UA60BT/UA60BT_ICG-1-033.png
+Santa Clauses Everywhere!!,UA60BT/ICG-1-034,C,Green,Event,"Look at the top 4 cards of your Deck, reveal up to 4 Character cards with different card names among them (1 of each), and add them to your hand. Place the rest at the bottom of your Deck in any order.",3,1,-,-,-,[Draw],sets/ICG/images/UA60BT/UA60BT_ICG-1-034.png
+Date ×4,UA60BT/ICG-1-035,U,Green,Event,"Choose 1:
+• Choose 1 Character with BP 4000 or less in your opponent's Front Line and retire it. Place this card in the Remove Area.
+• Place 1 card from your Remove Area in the Outside Area. If you do, choose up to 1 Character with BP 5000 or less in your opponent's Front Line and retire it. If you chose an opponent's Character with BP 4000 or less, choose up to 1 Character in your area. It gets BP+1000 this turn.",4,1,-,-,-,[Special],sets/ICG/images/UA60BT/UA60BT_ICG-1-035.png
+Satsuki Kitaoji,UA60BT/ICG-1-036,C,Red,Character,-,-,1,2000,-,R,[Active],sets/ICG/images/UA60BT/UA60BT_ICG-1-036.png
+Satsuki Kitaoji,UA60BT/ICG-1-037,C,Red,Character,"[Attacking] If <Satsuki Kitaoji> has attacked 3 or more times this turn, this Character gets BP+1000 this turn.",-,1,2000+,-,R,-,sets/ICG/images/UA60BT/UA60BT_ICG-1-037.png
+Satsuki Kitaoji,UA60BT/ICG-1-038,C,Red,Character,"[Front Line] If you have another <Satsuki Kitaoji> in your Front Line, this Character gets BP+1000.",1,1,2000+,-,R,[Active],sets/ICG/images/UA60BT/UA60BT_ICG-1-038.png
+Satsuki Kitaoji,UA60BT/ICG-1-039,C,Red,Character,"[On Play] [Attacking] Choose up to 1. You cannot choose an effect this Character has already chosen this turn.
+• Draw 1 card.
+• Choose 1 Character in your area. It gets BP+2000 this turn.",4,2,4000+,-,R,[Draw],sets/ICG/images/UA60BT/UA60BT_ICG-1-039.png
+Satsuki Kitaoji,UA60BT/ICG-1-040,U,Red,Character,"[On Play] Look at the top 3 cards of your Deck, reveal up to 1 <Satsuki Kitaoji> among them, and add it to your hand. Place the rest at the bottom of your Deck in any order. If you added a card to your hand, place 1 card from your hand in the Outside Area.",1,1,2000,-,R,-,sets/ICG/images/UA60BT/UA60BT_ICG-1-040.png
+Satsuki Kitaoji,UA60BT/ICG-1-041,U,Red,Character,"If you have another <Satsuki Kitaoji> in your Front Line, this Character's Generate Energy +[Red].",2,1,2000,-,R+,-,sets/ICG/images/UA60BT/UA60BT_ICG-1-041.png
+Satsuki Kitaoji,UA60BT/ICG-1-042,U,Red,Character,"[Attacking] If you have 2 or more other <Satsuki Kitaoji> in your Front Line, choose up to 1 Character in your area. It gets BP+1000 this turn.",3,1,3000+,-,RR,[Active],sets/ICG/images/UA60BT/UA60BT_ICG-1-042.png
+Satsuki Kitaoji,UA60BT/ICG-1-043,R,Red,Character,"[Activate: Main] [Rest this card] [1/Turn] Choose 1 other <Satsuki Kitaoji> without [Raid] in your area and make it Active. This Character gains ""At the end of the Main Phase, retire this Character."" this turn.",-,1,1000,-,R,[Draw],sets/ICG/images/UA60BT/UA60BT_ICG-1-043.png
 Satsuki Kitaoji,UA60BT/ICG-1-044,R,Red,Character,"[Attacking] You may make the direct damage dealt by this attack 0. If you do, choose up to 1 other <Satsuki Kitaoji> with Energy Cost 5 or less in your area and make it Active. This effect of <Satsuki Kitaoji> can only activate once per turn.",2,1,3000,-,R,[Color],sets/ICG/images/UA60BT/UA60BT_ICG-1-044.png
+Satsuki Kitaoji,UA60BT/ICG-1-045,R,Red,Character,"[Front Line] When a <Satsuki Kitaoji> in your area attacks, if <Satsuki Kitaoji> has attacked 3 or more times this turn, choose up to 1. You cannot choose an effect this Character has already chosen this turn.
+• Draw 1 card, then place 1 card from your hand in the Outside Area.
+• Choose 1 <Satsuki Kitaoji> in your area. It gets BP+1000 this turn.
+• Choose 1 <Satsuki Kitaoji> in your area. It gains [Impact Cancel] until the start of your next turn.",4,1,4000+,-,R,[Get],sets/ICG/images/UA60BT/UA60BT_ICG-1-045.png
 Satsuki Kitaoji,UA60BT/ICG-1-046,SR,Red,Character,"This card can only Raid if you have 3 or more <Satsuki Kitaoji> in your area.
 [Raid] <Satsuki Kitaoji>
 [Front Line] [1/Turn] When a <Satsuki Kitaoji> in your area attacks, if <Satsuki Kitaoji> has attacked 3 or more times this turn, draw up to 1 card.
@@ -51,14 +78,41 @@ Satsuki Kitaoji,UA60BT/ICG-1-047,SR,Red,Character,"This card can only Raid if yo
 This Character gets BP+500.
 [1/Turn] When this Character attacks and wins a battle, you may make this Character Active.
 [On Play] This Character gains ""This Character cannot be chosen by your opponent's effects."" and ""[Attacking] [1/Turn] Choose up to 1 Character with BP 1000 or less in your opponent's Front Line and retire it. For each time <Satsuki Kitaoji> has attacked this turn, the BP limit of Characters this effect can choose is +1000."" this turn.",6,1,4000+,-,R,[Raid],sets/ICG/images/UA60BT/UA60BT_ICG-1-047.png
+Aya Tojo,UA60BT/ICG-1-048,C,Red,Character,"[Activate: Main] [Rest this card] [1/Turn] This turn, this Character's Generate Energy +[Red], and it gains ""At the end of the Main Phase, retire this Character.""",-,1,1000,-,R+,-,sets/ICG/images/UA60BT/UA60BT_ICG-1-048.png
 Aya Tojo,UA60BT/ICG-1-049,C,Red,Character,"[Activate: Main] [Rest this card] [Retire this card] Draw 2 cards, then place 1 card from your hand in the Outside Area.",-,1,1500,-,R,[Active],sets/ICG/images/UA60BT/UA60BT_ICG-1-049.png
+Aya Tojo,UA60BT/ICG-1-050,C,Red,Character,"[On Play] Choose up to 1 other <Aya Tojo> in your area. It gains ""This Character gets BP+500 for each card you have drawn by <Aya Tojo> effects this turn."" this turn.",1,1,2000,-,R,[Active],sets/ICG/images/UA60BT/UA60BT_ICG-1-050.png
+Aya Tojo,UA60BT/ICG-1-051,C,Red,Character,[On Play] Draw 1 card.,2,1,2000,-,R,-,sets/ICG/images/UA60BT/UA60BT_ICG-1-051.png
+Aya Tojo,UA60BT/ICG-1-052,U,Red,Character,"[Impact Cancel]
+This Character can only attack if you have drawn 1 or more cards by <Aya Tojo> effects this turn.",-,1,2000,-,R,[Active],sets/ICG/images/UA60BT/UA60BT_ICG-1-052.png
+Aya Tojo,UA60BT/ICG-1-053,U,Red,Character,"[On Play] Look at the top 2 cards of your Deck, reveal up to 1 <Aya Tojo> among them, and place it on top of your Deck. Place the rest at the bottom of your Deck in any order. Draw 1 card, then place 1 card from your hand in the Outside Area.",1,1,1500,-,R,[Draw],sets/ICG/images/UA60BT/UA60BT_ICG-1-053.png
 Aya Tojo,UA60BT/ICG-1-054,U,Red,Character,"[Your Turn] If you have drawn 2 or more cards in total by <Aya Tojo> effects this turn, this Character cannot be blocked by Characters with BP 4000 or more.",3,1,3000,-,R,[Draw],sets/ICG/images/UA60BT/UA60BT_ICG-1-054.png
+Aya Tojo,UA60BT/ICG-1-055,R,Red,Character,"[Impact Cancel]
+[Your Turn] This Character gets BP+500 for each card you have drawn by <Aya Tojo> effects this turn.",2,1,3000+,-,R,-,sets/ICG/images/UA60BT/UA60BT_ICG-1-055.png
+Aya Tojo,UA60BT/ICG-1-056,R,Red,Character,"[Activate: Main] [Rest this card] This ability can only be used if you have 4 or more <Aya Tojo> in your area. Draw 1 card, then place 1 card from your hand in the Outside Area. This effect of <Aya Tojo> can only activate once per turn.",3,1,2000,-,RR,[Color],sets/ICG/images/UA60BT/UA60BT_ICG-1-056.png
+Aya Tojo,UA60BT/ICG-1-057,R,Red,Character,"[On Play] If you have 4 or more <Aya Tojo> in your area, draw 1 card.
+[On Retire] You may place 2 cards from your hand in the Outside Area. If you do, choose up to 1 Character in your opponent's area. It gains ""This Character cannot attack."" this turn. This effect of <Aya Tojo> can only activate once per turn.",4,1,4000+,-,R,-,sets/ICG/images/UA60BT/UA60BT_ICG-1-057.png
+Aya Tojo,UA60BT/ICG-1-058,SR,Red,Character,"This card can only Raid if you have 3 or more <Aya Tojo> in your area.
+[Raid] <Aya Tojo>
+[On Play] Draw 2 cards. Choose 1 or 2:
+• Place 1 card from your hand in the Outside Area. If you do, choose up to 1 <Aya Tojo> in your area. It gets BP+2000 this turn.
+• Place 2 cards from your hand in the Outside Area. If you do, choose up to 1 Raided card in your opponent's Front Line and place its top card in the Outside Area.",4,1,4000+,-,R,[Raid],sets/ICG/images/UA60BT/UA60BT_ICG-1-058.png
 Aya Tojo,UA60BT/ICG-1-059,SR,Red,Character,"This card can only Raid if you have 3 or more <Aya Tojo> in your area.
 [Raid] <Aya Tojo>
 [Activate: Main] [Front Line] [1/Turn] Draw 1 card.
 [Attacking] Activate all of the following according to the total number of cards you have drawn by <Aya Tojo> effects this turn.
 • 2 or more: Choose up to 1 <Aya Tojo> in your area. It gains [Impact (1)] this turn.
 • 4 or more: Choose up to 1 Character in your opponent's Front Line and Rest it. It does not become Active during this Attack Phase. This effect of <Aya Tojo> can only activate once per turn.",5,1,4000,-,R,[Raid],sets/ICG/images/UA60BT/UA60BT_ICG-1-059.png
+Tsukasa Nishino,UA60BT/ICG-1-060,C,Red,Character,[On Play] Look at the top card of your Deck and place it on the top or bottom of your Deck.,-,1,1500,-,R,[Active],sets/ICG/images/UA60BT/UA60BT_ICG-1-060.png
+Tsukasa Nishino,UA60BT/ICG-1-061,C,Red,Character,"[Activate: Main] [Front Line] [1/Turn] This ability can only be used if this Character is Active. Draw 1 card, then place 1 card from your hand on top of your Deck.",-,1,2000,-,R,-,sets/ICG/images/UA60BT/UA60BT_ICG-1-061.png
+Tsukasa Nishino,UA60BT/ICG-1-062,C,Red,Character,[Activate: Main] [1/Turn] Look at the top card of your Deck and place it on top of your Deck.,1,1,2000,-,R,[Draw],sets/ICG/images/UA60BT/UA60BT_ICG-1-062.png
+Tsukasa Nishino,UA60BT/ICG-1-063,C,Red,Character,"[On Play] If this Character was played from your Deck, choose up to 1 other <Tsukasa Nishino> in your area. It gets BP+1000 and gains ""This Character cannot be blocked by Characters with BP 4000 or more."" this turn.",2,1,3000,-,R,[Draw],sets/ICG/images/UA60BT/UA60BT_ICG-1-063.png
+Tsukasa Nishino,UA60BT/ICG-1-064,U,Red,Character,"[On Play] Look at the top 3 cards of your Deck, reveal up to 1 <Tsukasa Nishino> among them, and place it on top of your Deck or add it to your hand. Place the rest at the bottom of your Deck in any order. If you added a card to your hand, place 1 card from your hand in the Outside Area.",1,1,1500,-,R,-,sets/ICG/images/UA60BT/UA60BT_ICG-1-064.png
+Tsukasa Nishino,UA60BT/ICG-1-065,U,Red,Character,"If this Character is Active, this Character's Generate Energy +[Red].",2,1,2500,-,R+,-,sets/ICG/images/UA60BT/UA60BT_ICG-1-065.png
+Tsukasa Nishino,UA60BT/ICG-1-066,U,Red,Character,[On Play] Look at the top 3 cards of your Deck and place them on top of your Deck in any order.,3,1,3000,-,RR,[Active],sets/ICG/images/UA60BT/UA60BT_ICG-1-066.png
+Tsukasa Nishino,UA60BT/ICG-1-067,R,Red,Character,"[Activate: Main] [Energy Line] [Rest this card] Place this card at the bottom of your Deck. If you do, reveal the top card of your Deck and add it to your hand. If the revealed card is a <Tsukasa Nishino> whose required Energy you meet, you may instead play it to your area Rested or Raid with it.",-,1,1500,-,R,[Active],sets/ICG/images/UA60BT/UA60BT_ICG-1-067.png
+Tsukasa Nishino,UA60BT/ICG-1-068,R,Red,Character,"[Impact Cancel]
+[Your Turn] If a <Tsukasa Nishino> was played from your Deck this turn, this Character gets BP+500.
+[Activate: Main] [Front Line] [Discard 1] [Pay 1 AP] [1/Turn] Reveal the top card of your Deck and add it to your hand. If the revealed card is a <Tsukasa Nishino> whose required Energy you meet, you may instead play it to your area Rested or Raid with it.",3,1,3500+,-,R,[Color],sets/ICG/images/UA60BT/UA60BT_ICG-1-068.png
 Tsukasa Nishino,UA60BT/ICG-1-069,R,Red,Character,"[On Play] If this Character was played from your Deck and your opponent has a Character in their Front Line, make this Character Active.
 [Activate: Main] [Front Line] Place 1 <Tsukasa Nishino> with Energy Cost 4 or less in your Front Line that is not Raided on top of your Deck. If you do, make 1 of your AP cards Active. This effect of <Tsukasa Nishino> can only activate once per turn.",4,1,4000,-,R,[Get],sets/ICG/images/UA60BT/UA60BT_ICG-1-069.png
 Tsukasa Nishino,UA60BT/ICG-1-070,SR,Red,Character,"This card can only Raid if you have 3 or more <Tsukasa Nishino> in your area.
@@ -72,3 +126,12 @@ Yui Minamito,UA60BT/ICG-1-072,C,Red,Character,"[On Play] Return 1 other Characte
 Yui Minamito,UA60BT/ICG-1-073,SR,Red,Character,"[On Play] Draw 1 card, then place 1 card from your hand in the Outside Area.
 [Activate: Main] [Rest this card] [Retire this card] Play up to 1 Red Character card with Energy Cost 1 or less other than <Yui Minamito> from your Outside Area to your area Rested. The [On Play] effects of a Character played by this effect do not activate.",-,1,1000,-,R,[Draw],sets/ICG/images/UA60BT/UA60BT_ICG-1-073.png
 Yui Minamito,UA60BT/ICG-1-074,SR,Red,Character,"[On Play] Look at the top 2 cards of your Deck. Choose 1: ""Reveal up to 1 Character card other than <Yui Minamito> among them and add it to your hand, then place the rest at the bottom of your Deck in any order"" or ""Place them on the top and/or bottom of your Deck in any number and any order.""",3,1,2000,-,RR,[Draw],sets/ICG/images/UA60BT/UA60BT_ICG-1-074.png
+Izumizaka High School,UA60BT/ICG-1-075,C,Red,Field,"[On Play] Choose up to 1 Character in your area. It gets BP+1000 this turn.
+[Activate: Main] [Rest this card] [Retire this card] Draw 1 card. Choose up to 2 Characters in your area. They get BP+1000 this turn.",3,1,-,-,RR,[Get],sets/ICG/images/UA60BT/UA60BT_ICG-1-075.png
+Ichigo 100%,UA60BT/ICG-1-076,U,Red,Event,Choose up to 2 of your AP cards and make them Active.,3,1,-,-,-,[Final],sets/ICG/images/UA60BT/UA60BT_ICG-1-076.png
+"Goodbye, Izumizaka",UA60BT/ICG-1-077,C,Red,Event,"All Characters in your area get BP+1000 and gain ""If all Characters in your Front Line are Rested, this Character gains [Impact (1)]."" this turn.",3,1,-,-,-,[Active],sets/ICG/images/UA60BT/UA60BT_ICG-1-077.png
+"But I Love You... I've Always, Always Loved You......!",UA60BT/ICG-1-078,U,Red,Event,"Choose 1 Character with ""BP 2000 or less"" in your opponent's Front Line and retire it. If you have an <Aya Tojo> in your area, it becomes ""BP 5000 or less"" instead. If you have drawn 4 or more cards in total by <Aya Tojo> effects this turn, choose up to 1 <Aya Tojo> in your area. It gets BP+1000 this turn.",4,1,-,-,-,[Special],sets/ICG/images/UA60BT/UA60BT_ICG-1-078.png
+Manaka Is Completely Defenseless.........,UA60BT/ICG-1-079,U,Red,Event,"Choose 1 Character with ""BP 3000 or less"" in your opponent's Front Line and retire it. Draw 1 card, then place 1 card from your hand in the Outside Area. If you have a <Satsuki Kitaoji> in your area, it becomes ""BP 5000 or less"" instead.",5,1,-,-,-,[Special],sets/ICG/images/UA60BT/UA60BT_ICG-1-079.png
+Please Make Me Junpei's Girlfriend Once More......!!,UA60BT/ICG-1-080,U,Red,Event,"Choose 1:
+• If a <Tsukasa Nishino> was played from your Deck this turn, choose 1 Character with BP 5000 or less in your opponent's Front Line and retire it.
+• Draw 2 cards, then place 2 cards from your hand on the top and/or bottom of your Deck in any number and any order. Then, reveal the top card of your Deck and add it to your hand. If the revealed card is a <Tsukasa Nishino> whose required Energy you meet, you may instead play it to your area Rested or Raid with it.",4,1,-,-,-,[Special],sets/ICG/images/UA60BT/UA60BT_ICG-1-080.png
